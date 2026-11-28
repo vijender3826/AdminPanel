@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | Collab Skool</title>
+    <meta
+      name="description"
+      content="Contact Collab Skool for collaborations, partnerships, and support. Connect with creators, brands, influencers, and videographers."
+    />
+    <meta
+      name="keywords"
+      content="Collab Skool, contact, collaboration platform, creators, influencers, videographers, brands, partnerships, support"
+    />
+    <link rel="icon" href="favcion.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#04100f",
+              deep: "#010807",
+              card: "#0e2f2a",
+              muted: "#9bbab4",
+              panel: "#0b2420",
+              accent: "#3fe0c8",
+              accentDark: "#1ec5ac",
+            },
+            boxShadow: {
+              glow: "0 24px 80px rgba(6, 120, 104, 0.45)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        font-family: "Space Grotesk", "Cabin", sans-serif;
+        background: #010807;
+      }
+
+      .bg-grid {
+        background-image:
+          linear-gradient(rgba(18, 56, 50, 0.2) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(18, 56, 50, 0.2) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: radial-gradient(
+          circle at center,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.4) 55%,
+          transparent 80%
+        );
+      }
+
+      .shadow-core {
+        background: radial-gradient(
+          circle at 50% 20%,
+          rgba(10, 28, 25, 0.95) 0%,
+          rgba(10, 28, 25, 0.6) 35%,
+          rgba(4, 12, 11, 0.25) 60%,
+          transparent 82%
+        );
+      }
+
+      .input-field {
+        background: rgba(14, 47, 42, 0.85);
+        border: 1px solid rgba(57, 163, 144, 0.2);
+      }
+
+      .input-field:focus {
+        outline: none;
+        border-color: rgba(63, 224, 200, 0.6);
+        box-shadow: 0 0 0 3px rgba(63, 224, 200, 0.15);
+      }
+
+      .error-field {
+        border-color: rgba(244, 63, 94, 0.7);
+        box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+      }
+
+      .error-text {
+        color: rgba(251, 113, 133, 0.9);
+      }
+
+      .social-box {
+        margin-top: 24px;
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .social-title {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .social-icons {
+        margin-top: 12px;
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.7);
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .social-icon:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+      }
+
+      .footer-link {
+        display: inline-block;
+        color: rgba(255, 255, 255, 0.7);
+        transition:
+          color 0.25s ease,
+          transform 0.25s ease,
+          text-shadow 0.25s ease;
+      }
+
+      /* pure text highlight */
+      .footer-link:hover {
+        color: #3fe0c8; /* theme accent */
+        transform: translateY(-4px);
+        text-shadow: 0 0 8px rgba(63, 224, 200, 0.35);
+      }
+
+      .social-follow a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 18px;
+
+        transition: all 0.35s ease;
+        text-decoration: none;
+      }
+
+      .social-follow {
+        margin-top: 16px;
+        display: flex;
+        gap: 18px;
+      }
+
+      .social-follow a:hover {
+        color: #3fe0c8; /* accent color */
+        border-color: rgba(63, 224, 200, 0.4);
+        background: rgba(63, 224, 200, 0.08);
+
+        transform: translateY(-6px) scale(1.08);
+
+        box-shadow:
+          0 0 14px rgba(63, 224, 200, 0.45),
+          inset 0 0 10px rgba(63, 224, 200, 0.15);
+      }
+
+      header nav a,
+      header nav button {
+        font-size: 1rem; /* readable size */
+        padding: 0.5rem 0.9rem; /* thoda space andar */
+        margin: 0 0.2rem; /* thoda dur, zyada nahi */
+        border-radius: 0.5rem;
+        transition: all 0.35s ease;
+      }
+
+      /* Hover effect with glowing background */
+      header nav a:hover,
+      header nav button:hover {
+        background: rgba(16, 185, 129, 0.1); /* soft glowing background */
+        box-shadow:
+          0 0 8px rgba(16, 185, 129, 0.6),
+          0 0 16px rgba(16, 185, 129, 0.5),
+          0 0 30px rgba(16, 185, 129, 0.4),
+          0 0 60px rgba(16, 185, 129, 0.3);
+        transform: translateY(-2px); /* small lift */
+        color: #00ffd9; /* text bright on hover */
+      }
+
+      /* Optional: thoda gap nav items me */
+      header nav {
+        gap: 0.8rem; /* perfect spacing, na zyada na kam */
+      }
+
+      /* Mobile menu links hover */
+      #mobile-menu a:hover {
+        background: rgba(16, 185, 129, 0.1);
+        box-shadow:
+          0 0 8px rgba(16, 185, 129, 0.6),
+          0 0 16px rgba(16, 185, 129, 0.5),
+          0 0 30px rgba(16, 185, 129, 0.4),
+          0 0 60px rgba(16, 185, 129, 0.3);
+        transform: translateY(-1px);
+        color: #00ffd9;
+      }
+      footer img {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+        height: 70px !important;
+      }
+
+      footer .grid {
+        gap: 40px !important;
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const FM =
+        window.framerMotion ||
+        window["framer-motion"] ||
+        window.FramerMotion ||
+        {};
+
+      const motion =
+        FM.motion ||
+        new Proxy(
+          {},
+          {
+            get: (_, tag) => (props) =>
+              React.createElement(tag, props, props.children),
+          },
+        );
+
+      const App = () => {
+        const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+
+        const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+        const closeMenu = () => setIsMenuOpen(false);
+
+        return (
+          <div className="relative min-h-screen overflow-x-hidden bg-deep">
+            <div className="absolute inset-0 shadow-core"></div>
+            <div className="absolute inset-0 bg-grid opacity-40"></div>
+            <div className="pointer-events-none absolute left-1/2 top-[18%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-emerald-400/10 blur-[130px]"></div>
+            <div className="pointer-events-none absolute left-[12%] top-[25%] h-44 w-44 rounded-full bg-emerald-400/10 blur-[90px]"></div>
+            <div className="pointer-events-none absolute right-[12%] bottom-[18%] h-52 w-52 rounded-full bg-emerald-400/10 blur-[110px]"></div>
+
+            <motion.header
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="fixed top-4 left-1/2 -translate-x-1/2 z-50 relative flex w-[90vw] max-w-[1680px] items-center justify-between rounded-full border border-white/10 bg-[#0a1f1c]/70 px-6 py-3 backdrop-blur"
+            >
+              <a href="index.html" className="flex items-center gap-3">
+                <img
+                  alt="Collab Skool"
+                  src="public/images/logo2.png"
+                  className="h-16  w-auto object-contain"
+                />
+              </a>
+              <nav className="hidden items-center gap-8 text-sm text-white/80 md:flex">
+                <a href="index.html" className="transition hover:text-white">
+                  Home
+                </a>
+                <a href="about-us.html" className="transition hover:text-white">
+                  About Us
+                </a>
+                <a href="blogs.html" className="transition hover:text-white">
+                  Blogs
+                </a>
+                <a href="enquiry.html" className="transition hover:text-white">
+                  Enquiry
+                </a>
+                <button className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30">
+                  <span className="text-lg">&#128241;</span> Get The Mobile App
+                </button>
+                <a
+                  href="contact-us.html"
+                  className="rounded-full bg-accent px-5 py-2 text-xs font-semibold text-ink shadow-lg shadow-emerald-400/30 transition hover:bg-accentDark"
+                >
+                  Contact Us
+                </a>
+              </nav>
+              <div className="relative md:hidden">
+                <button
+                  type="button"
+                  onClick={toggleMenu}
+                  aria-expanded={isMenuOpen}
+                  aria-controls="mobile-menu"
+                  className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30"
+                >
+                  <span className="text-lg">&#9776;</span> Menu
+                </button>
+                <div
+                  id="mobile-menu"
+                  className={`absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#071c18]/95 p-4 text-sm text-white/80 shadow-glow backdrop-blur ${
+                    isMenuOpen ? "flex" : "hidden"
+                  } flex-col`}
+                >
+                  <a
+                    href="index.html"
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+                  >
+                    Home
+                  </a>
+                  <a
+                    href="about-us.html"
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+                  >
+                    About Us
+                  </a>
+                  <a
+                    href="blogs.html"
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+                  >
+                    Blogs
+                  </a>
+                  <a
+                    href="enquiry.html"
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+                  >
+                    Enquiry
+                  </a>
+                  <a
+                    href="privacy-policy.html"
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+                  >
+                    Privacy Policy
+                  </a>
+                  <a
+                    href="terms-and-conditions.html"
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+                  >
+                    Terms &amp; Conditions
+                  </a>
+                  <a
+                    href="refund-policy.html"
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+                  >
+                    Refund Policy
+                  </a>
+                  <a
+                    href="contact-us.html"
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+                  >
+                    Contact Us
+                  </a>
+                  <a
+                    href="#"
+                    onClick={closeMenu}
+                    className="mt-2 flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/80 hover:border-white/30"
+                  >
+                    <span>Get The Mobile App</span>
+                    <span className="text-lg">&#128241;</span>
+                  </a>
+                </div>
+              </div>
+            </motion.header>
+
+            <main className="relative z-10 mx-auto flex w-[80vw] max-w-[1680px] flex-col items-center pb-16 pt-28">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="text-center"
+              >
+                <h1 className="text-3xl font-semibold md:text-6xl">
+                  Get in <span className="text-accent">Touch</span>
+                </h1>
+                <p className="mt-4 max-w-2xl text-sm text-muted md:text-base">
+                  Have questions or ideas? We are here to help you connect,
+                  collaborate, and grow with CollabSkool.
+                </p>
+              </motion.div>
+
+              <div className="mt-12 grid w-full grid-cols-1 gap-8 md:grid-cols-[0.9fr_1.1fr]">
+                <motion.section
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.2 }}
+                  className="rounded-2xl border border-emerald-400/10 bg-card/90 p-6 shadow-glow"
+                >
+                  <h2 className="text-xl font-semibold text-accent">
+                    Contact Details
+                  </h2>
+                  <p className="mt-2 text-xs text-white/60">
+                    We are here to help you connect, collaborate, and grow.
+                    Reach out anytime and we will respond within 24 hours.
+                  </p>
+                  <div className="mt-5 space-y-4 text-sm text-white/80">
+                    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                      <span className="text-lg">&#9742;</span>
+                      <div>
+                        <p className="text-xs text-white/60">Contact no</p>
+                        <p className="text-sm font-semibold text-white">
+                          +91 9010187125
+                        </p>
+                        <p className="text-[11px] text-white/50">
+                          Mon - Sat, 10:00 AM - 7:00 PM IST
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                      <span className="text-lg">&#9993;</span>
+                      <div>
+                        <p className="text-xs text-white/60">Email</p>
+                        <p className="text-sm font-semibold text-white">
+                          team@collabskool.com
+                        </p>
+                        <p className="text-[11px] text-white/50">
+                          For partnerships: hello@collabskool.com
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                      <span className="text-lg">&#128205;</span>
+                      <div>
+                        <p className="text-xs text-white/60">Office</p>
+                        <p className="text-sm font-semibold text-white">
+                          office-1-41 vivek nagar
+                          jillelaguda,hyderabad,telangana
+                        </p>
+                        <p className="text-[11px] text-white/50">
+                          Serving creators & brands pan-India.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-6 social-box">
+                    <p class="social-title">Social Media</p>
+
+                    <div class="social-follow">
+                      <a
+                        href="https://www.instagram.com/collabskool/"
+                        aria-label="Instagram"
+                      >
+                        <i class="fa-brands fa-instagram"></i>
+                      </a>
+
+                      <a href="#" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                      </a>
+
+                      <a href="#" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                      </a>
+                    </div>
+                  </div>
+                </motion.section>
+
+                <motion.section
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.25 }}
+                  className="rounded-2xl border border-white/10 bg-panel/80 p-6"
+                >
+                  <form
+                    id="contactForm"
+                    className="js-validate space-y-5"
+                    noValidate
+                  >
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="text-xl font-semibold text-accent">
+                          Send a Message
+                        </h3>
+                        <p className="mt-1 text-xs text-white/1000">
+                          Fill in the details and we will get back quickly.
+                        </p>
+                      </div>
+                      <span className="text-xs text-white/50">*Required</span>
+                    </div>
+
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <label
+                          className="text-xs text-white/100"
+                          htmlFor="contactName"
+                        >
+                          Your Name<span className="text-accent">*</span>
+                        </label>
+                        <input
+                          id="contactName"
+                          name="contactName"
+                          type="text"
+                          placeholder="Enter full name"
+                          className="input-field mt-2 w-full rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/40"
+                          data-required="true"
+                          data-min-length="2"
+                          aria-describedby="contactNameError"
+                        />
+                        <p
+                          id="contactNameError"
+                          className="error-text mt-1 text-xs"
+                        ></p>
+                      </div>
+                      <div>
+                        <label
+                          className="text-xs text-white/100"
+                          htmlFor="contactEmail"
+                        >
+                          Email<span className="text-accent">*</span>
+                        </label>
+                        <input
+                          id="contactEmail"
+                          name="contactEmail"
+                          type="email"
+                          placeholder="Enter email"
+                          className="input-field mt-2 w-full rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/40"
+                          data-required="true"
+                          data-type="email"
+                          aria-describedby="contactEmailError"
+                        />
+                        <p
+                          id="contactEmailError"
+                          className="error-text mt-1 text-xs"
+                        ></p>
+                      </div>
+                      <div className="md:col-span-2">
+                        <label
+                          className="text-xs text-white/100"
+                          htmlFor="contactPhone"
+                        >
+                          Contact Number<span className="text-accent">*</span>
+                        </label>
+                        <input
+                          id="contactPhone"
+                          name="contactPhone"
+                          type="tel"
+                          placeholder="+91 00000 00000"
+                          className="input-field mt-2 w-full rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/40"
+                          data-required="true"
+                          data-type="phone"
+                          aria-describedby="contactPhoneError"
+                        />
+                        <p
+                          id="contactPhoneError"
+                          className="error-text mt-1 text-xs"
+                        ></p>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        className="text-xs text-white/100"
+                        htmlFor="contactMessage"
+                      >
+                        Message<span className="text-accent">*</span>
+                      </label>
+                      <textarea
+                        id="contactMessage"
+                        name="contactMessage"
+                        rows="4"
+                        placeholder="Tell us what you are looking for"
+                        className="input-field mt-2 w-full resize-none rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/40"
+                        data-required="true"
+                        data-min-length="10"
+                        aria-describedby="contactMessageError"
+                      ></textarea>
+                      <p
+                        id="contactMessageError"
+                        className="error-text mt-1 text-xs"
+                      ></p>
+                    </div>
+                    <button
+                      type="submit"
+                      className="mt-2 w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-emerald-400/30 transition hover:bg-accentDark"
+                    >
+                      Submit
+                    </button>
+                    <p
+                      id="contactStatus"
+                      className="mt-2 text-center text-xs text-accent"
+                      role="status"
+                      aria-live="polite"
+                    ></p>
+                  </form>
+                </motion.section>
+              </div>
+            </main>
+
+            <footer className="relative z-10 border-t border-white/10 bg-[#050f0e]">
+              <div className="mx-auto flex w-[90vw] max-w-[1280px] shadow-core flex-col gap-8 py-14 md:flex-row md:items-start md:justify-between">
+                <div className="max-w-sm">
+                  <div className="flex items-center gap-3">
+                    <img
+                      alt="Collab Skool"
+                      src="public/images/logo2.png"
+                      className="h-20 -mt-4 -ml-10 w-auto object-contain"
+                    />
+                  </div>
+                  <p className="mt-3 text-lg text-white/1000">
+                    Connecting creators, brands & fans through meaningful
+                    collaborations.
+                  </p>
+                </div>
+                <div className="grid gap-20 text-xs text-white/80 sm:grid-cols-3">
+                  <div>
+                    <p class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70">
+                      Quick Links
+                    </p>
+
+                    <div class="mt-6 flex flex-col text-base gap-2">
+                      <a href="index.html" class="footer-link">
+                        Home
+                      </a>
+                      <a href="about-us.html" class="footer-link">
+                        About Us
+                      </a>
+                      <a href="contact-us.html" class="footer-link">
+                        Contact Us
+                      </a>
+                      <a href="privacy-policy.html" class="footer-link">
+                        Privacy Policy
+                      </a>
+                      <a href="terms-and-conditions.html" class="footer-link">
+                        Terms &amp; Conditions
+                      </a>
+                      <a href="refund-policy.html" class="footer-link">
+                        Refund Policy
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-lg font-semibold uppercase tracking-[0.2em] text-white/70">
+                      Who It is For
+                    </p>
+                    <div className="mt-6 flex flex-col text-base gap-2">
+                      <span>For Influencers</span>
+                      <span>For Videographers/Editor</span>
+                      <span>For Brands</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-lg font-semibold uppercase tracking-[0.2em] text-white/70">
+                      Follow us on
+                    </p>
+                    <div className="mt-6 flex flex-col text-base gap-2">
+                      <a
+                        href="https://www.instagram.com/collabskool/"
+                        className="hover:text-white"
+                      >
+                        Instagram
+                      </a>
+                      <a href="#" className="hover:text-white">
+                        YouTube
+                      </a>
+                      <a href="#" className="hover:text-white">
+                        LinkedIn
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="border-t border-white/10 py-4 text-center text-base text-white/100">
+                © {new Date().getFullYear()} CollabSkool. All Rights Reserved.
+              </div>
+            </footer>
+          </div>
+        );
+      };
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+
+    <script src="./contact-us.js"></script>
+  </body>
+</html>

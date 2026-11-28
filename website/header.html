@@ -1,0 +1,147 @@
+<header
+  class="fixed top-4 left-1/2 -translate-x-1/2 z-50 relative flex w-[90vw] max-w-[1680px] items-center justify-between rounded-full border border-white/10 bg-[#0a1f1c]/70 px-6 py-3 backdrop-blur"
+>
+  <a href="index.html" class="flex items-center gap-3">
+    <img
+      src="public/images/logo2.png"
+      alt="Collab Skool"
+      class="h-16 w-auto object-contain"
+    />
+  </a>
+  <nav class="hidden items-center gap-8 text-sm text-white/100 md:flex">
+    <a href="index.html" class="transition hover:text-white">Home</a>
+    <a href="about-us.html" class="transition hover:text-white">About Us</a>
+    <a href="blogs.html" class="transition hover:text-white">Blogs</a>
+    <a href="enquiry.html" class="transition hover:text-white">Enquiry</a>
+    <button
+      class="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/"
+    >
+      <span class="text-lg">&#128241;</span> Get The Mobile App
+    </button>
+    <a
+      href="contact-us.html"
+      class="rounded-full bg-accent px-5 py-2 text-xs font-semibold text-ink shadow-lg shadow-emerald-400/30 transition hover:bg-accentDark"
+    >
+      Contact Us
+    </a>
+  </nav>
+  <div class="relative md:hidden">
+    <button
+      type="button"
+      class="js-nav-toggle flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="text-lg">&#9776;</span> Menu
+    </button>
+    <div
+      id="mobile-menu"
+      class="js-nav-panel absolute right-0 mt-3 hidden w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#071c18]/95 p-4 text-sm text-white/80 shadow-glow backdrop-blur"
+    >
+      <a
+        href="index.html"
+        class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+        >Home</a
+      >
+      <a
+        href="about-us.html"
+        class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+        >About Us</a
+      >
+      <a
+        href="blogs.html"
+        class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+        >Blogs</a
+      >
+      <a
+        href="enquiry.html"
+        class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+        >Enquiry</a
+      >
+      <a
+        href="privacy-policy.html"
+        class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+        >Privacy Policy</a
+      >
+      <a
+        href="terms-and-conditions.html"
+        class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+        >Terms &amp; Conditions</a
+      >
+      <a
+        href="refund-policy.html"
+        class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+        >Refund Policy</a
+      >
+      <a
+        href="contact-us.html"
+        class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+        >Contact Us</a
+      >
+      <a
+        href="#"
+        class="mt-2 flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/80 hover:border-white/30"
+      >
+        <span>Get The Mobile App</span>
+        <span class="text-lg">&#128241;</span>
+      </a>
+    </div>
+  </div>
+</header>
+<style>
+  /* Hover effect with glowing background */
+  header nav a:hover,
+  header nav button:hover {
+    background: rgba(16, 185, 129, 0.1); /* soft glowing background */
+    box-shadow:
+      0 0 8px rgba(16, 185, 129, 0.6),
+      0 0 16px rgba(16, 185, 129, 0.5),
+      0 0 30px rgba(16, 185, 129, 0.4),
+      0 0 60px rgba(16, 185, 129, 0.3);
+    transform: translateY(-2px); /* small lift */
+    color: #00ffd9; /* text bright on hover */
+  }
+
+  /* Optional: thoda gap nav items me */
+  header nav {
+    gap: 0.8rem; /* perfect spacing, na zyada na kam */
+  }
+
+  /* Mobile menu links hover */
+  #mobile-menu a:hover {
+    background: rgba(16, 185, 129, 0.1);
+    box-shadow:
+      0 0 8px rgba(16, 185, 129, 0.6),
+      0 0 16px rgba(16, 185, 129, 0.5),
+      0 0 30px rgba(16, 185, 129, 0.4),
+      0 0 60px rgba(16, 185, 129, 0.3);
+    transform: translateY(-1px);
+    color: #00ffd9;
+  }
+  /* Desktop nav glow */
+  header nav a:hover,
+  header nav button:hover {
+    background: rgba(16, 185, 129, 0.15); /* thoda zyada bright */
+    box-shadow:
+      0 0 12px rgba(16, 185, 129, 0.7),
+      0 0 24px rgba(16, 185, 129, 0.5),
+      0 0 48px rgba(16, 185, 129, 0.35),
+      0 0 80px rgba(16, 185, 129, 0.25); /* bigger spread */
+    transform: translateY(-2px) scale(1.03); /* thoda scale bhi add kiya */
+    color: #00ffd9; /* text bright */
+    transition: all 0.35s ease;
+  }
+
+  /* Mobile menu links glow */
+  #mobile-menu a:hover {
+    background: rgba(16, 185, 129, 0.15);
+    box-shadow:
+      0 0 12px rgba(16, 185, 129, 0.7),
+      0 0 24px rgba(16, 185, 129, 0.5),
+      0 0 48px rgba(16, 185, 129, 0.35),
+      0 0 80px rgba(16, 185, 129, 0.25);
+    transform: translateY(-1px) scale(1.02);
+    color: #00ffd9;
+    transition: all 0.35s ease;
+  }
+</style>

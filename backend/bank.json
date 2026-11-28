@@ -1,0 +1,959 @@
+{
+    "statusCode": 200,
+    "success": true,
+    "message": "Banks fetched successfully",
+    "data": {
+        "result": [
+            {
+                "_id": "69a15d697effdb1683dce5df",
+                "name": "National Bank for Agriculture and Rural Development",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e1",
+                "name": "Saraswat Cooperative Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5dd",
+                "name": "Uttar Bihar Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d0",
+                "name": "Paschim Banga Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d1",
+                "name": "Prathama UP Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d2",
+                "name": "Puduvai Bharathiar Grama Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d3",
+                "name": "Punjab Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d4",
+                "name": "Rajasthan Marudhara Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d6",
+                "name": "Sarva Haryana Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d5",
+                "name": "Saptagiri Grameena Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d7",
+                "name": "Saurashtra Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d8",
+                "name": "Tamil Nadu Grama Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e0",
+                "name": "National Cooperative Development Corporation Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5d9",
+                "name": "Telangana Grameena Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5db",
+                "name": "Utkal Grameen Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e8",
+                "name": "Kalupur Commercial Cooperative Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e9",
+                "name": "Mehsana Urban Cooperative Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e7",
+                "name": "NKGSB Cooperative Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5de",
+                "name": "Vidharbha Konkan Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e6",
+                "name": "TJSB Sahakari Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5da",
+                "name": "Tripura Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e5",
+                "name": "Abhyudaya Cooperative Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e4",
+                "name": "Bombay Mercantile Cooperative Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e3",
+                "name": "Bharat Cooperative Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5e2",
+                "name": "Cosmos Cooperative Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5dc",
+                "name": "Uttarakhand Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.195Z",
+                "updatedAt": "2026-02-27T09:01:29.195Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c0",
+                "name": "Dakshin Bihar Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5be",
+                "name": "Chaitanya Godavari Grameena Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b9",
+                "name": "Assam Gramin Vikash Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b8",
+                "name": "Aryavart Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5bc",
+                "name": "Baroda Rajasthan Kshetriya Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5bb",
+                "name": "Baroda Gujarat Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b6",
+                "name": "Andhra Pragathi Grameena Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5ba",
+                "name": "Bangiya Gramin Vikash Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b2",
+                "name": "India Post Payments Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b7",
+                "name": "Arunachal Pradesh Rural Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b3",
+                "name": "Fino Payments Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b5",
+                "name": "Andhra Pradesh Grameena Vikas Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b1",
+                "name": "Airtel Payments Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5b4",
+                "name": "Paytm Payments Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c1",
+                "name": "Ellaquai Dehati Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5bf",
+                "name": "Chhattisgarh Rajya Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c2",
+                "name": "Himachal Pradesh Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c3",
+                "name": "Jammu & Kashmir Grameen Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c4",
+                "name": "Jharkhand Rajya Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c7",
+                "name": "Kerala Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c8",
+                "name": "Madhya Pradesh Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c6",
+                "name": "Karnataka Vikas Grameena Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c5",
+                "name": "Karnataka Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5c9",
+                "name": "Madhyanchal Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5ca",
+                "name": "Maharashtra Gramin Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5cd",
+                "name": "Mizoram Rural Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5cc",
+                "name": "Meghalaya Rural Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5cb",
+                "name": "Manipur Rural Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5ce",
+                "name": "Nagaland Rural Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5cf",
+                "name": "Odisha Gramya Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15d697effdb1683dce5bd",
+                "name": "Baroda UP Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T09:01:29.194Z",
+                "updatedAt": "2026-02-27T09:01:29.194Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce544",
+                "name": "First Abu Dhabi Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce545",
+                "name": "Qatar National Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce53d",
+                "name": "JP Morgan Chase Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce53f",
+                "name": "Sumitomo Mitsui Banking Corporation India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce53e",
+                "name": "Mizuho Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce540",
+                "name": "Industrial Bank of Korea India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce542",
+                "name": "Woori Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce541",
+                "name": "Shinhan Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce543",
+                "name": "Doha Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce546",
+                "name": "Abu Dhabi Commercial Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.335Z",
+                "updatedAt": "2026-02-27T08:59:25.335Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce52d",
+                "name": "Utkarsh Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce527",
+                "name": "Suryoday Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce526",
+                "name": "Jana Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce525",
+                "name": "Equitas Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce529",
+                "name": "ESAF Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce524",
+                "name": "Ujjivan Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce523",
+                "name": "AU Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce522",
+                "name": "Bandhan Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce521",
+                "name": "RBL Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce520",
+                "name": "City Union Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce519",
+                "name": "IDBI Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce518",
+                "name": "Punjab & Sind Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce51b",
+                "name": "IndusInd Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce51e",
+                "name": "South Indian Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce51f",
+                "name": "Karur Vysya Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce51d",
+                "name": "Federal Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce51c",
+                "name": "Kotak Mahindra Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce51a",
+                "name": "Yes Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce52a",
+                "name": "North East Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce53c",
+                "name": "Bank of America India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce53b",
+                "name": "Credit Suisse India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce53a",
+                "name": "BNP Paribas India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce539",
+                "name": "Barclays Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce538",
+                "name": "Deutsche Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce537",
+                "name": "Citibank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce536",
+                "name": "Standard Chartered Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce535",
+                "name": "HSBC Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce534",
+                "name": "DBS Bank India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce533",
+                "name": "Lakshmi Vilas Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce532",
+                "name": "Karnataka Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce530",
+                "name": "Nainital Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce52f",
+                "name": "Tamilnad Mercantile Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce531",
+                "name": "Jammu & Kashmir Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce52e",
+                "name": "Dhanlaxmi Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce52c",
+                "name": "Shivalik Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce52b",
+                "name": "Capital Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce528",
+                "name": "Fincare Small Finance Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.334Z",
+                "updatedAt": "2026-02-27T08:59:25.334Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce514",
+                "name": "Central Bank of India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce515",
+                "name": "Indian Overseas Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce50a",
+                "name": "State Bank of India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce516",
+                "name": "UCO Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce517",
+                "name": "Bank of Maharashtra",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce50e",
+                "name": "Axis Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce50f",
+                "name": "Bank of Baroda",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce513",
+                "name": "Bank of India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce50d",
+                "name": "Punjab National Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce50b",
+                "name": "HDFC Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce510",
+                "name": "Canara Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce512",
+                "name": "Indian Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce511",
+                "name": "Union Bank of India",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            },
+            {
+                "_id": "69a15ced7effdb1683dce50c",
+                "name": "ICICI Bank",
+                "isActive": true,
+                "createdAt": "2026-02-27T08:59:25.333Z",
+                "updatedAt": "2026-02-27T08:59:25.333Z",
+                "__v": 0
+            }
+        ],
+        "pagination": {
+            "currentPage": 1,
+            "itemsPerPage": 500,
+            "totalItems": 118,
+            "totalPages": 1
+        }
+    }
+}

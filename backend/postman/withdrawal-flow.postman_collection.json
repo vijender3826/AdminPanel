@@ -1,0 +1,207 @@
+{
+  "info": {
+    "_postman_id": "6d1d9e4d-7d17-4c7f-9dc0-2d5c3b8a6c31",
+    "name": "Collab Withdrawal Flow",
+    "description": "User withdrawal request flow and admin payout management for Collab.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "User - Wallet Withdrawals",
+      "item": [
+        {
+          "name": "Get Wallet Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wallet/balance",
+              "host": ["{{baseUrl}}"],
+              "path": ["wallet", "balance"]
+            }
+          }
+        },
+        {
+          "name": "Get Wallet Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wallet/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["wallet", "summary"]
+            }
+          }
+        },
+        {
+          "name": "Create Withdrawal Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/wallet/withdraw",
+              "host": ["{{baseUrl}}"],
+              "path": ["wallet", "withdraw"]
+            }
+          }
+        },
+        {
+          "name": "Get Current Withdrawal Request",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wallet/withdraw-request",
+              "host": ["{{baseUrl}}"],
+              "path": ["wallet", "withdraw-request"]
+            }
+          }
+        },
+        {
+          "name": "Get Withdrawal Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wallet/withdraw-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["wallet", "withdraw-requests"]
+            }
+          }
+        },
+        {
+          "name": "Get Transaction History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wallet/history",
+              "host": ["{{baseUrl}}"],
+              "path": ["wallet", "history"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Withdrawal Management",
+      "item": [
+        {
+          "name": "List Withdrawal Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/rewards/withdrawals",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "rewards", "withdrawals"]
+            }
+          }
+        },
+        {
+          "name": "Get Withdrawal Request By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/rewards/withdrawals/{{withdrawalId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "rewards", "withdrawals", "{{withdrawalId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Withdrawal Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\",\n  \"method\": \"bank\",\n  \"destination\": \"HDFC ****1234\",\n  \"paymentReference\": \"UTR123456789\",\n  \"transactionId\": \"TXN987654321\",\n  \"notes\": \"Paid manually\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/rewards/withdrawals/{{withdrawalId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "rewards", "withdrawals", "{{withdrawalId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "authToken",
+      "value": "your-user-jwt"
+    },
+    {
+      "key": "adminToken",
+      "value": "your-admin-jwt"
+    },
+    {
+      "key": "withdrawalId",
+      "value": "replace-with-withdrawal-request-id"
+    }
+  ]
+}

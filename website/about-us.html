@@ -1,0 +1,1239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | Collab Skool</title>
+    <meta
+      name="description"
+      content="Learn about Collab Skool, a collaboration platform connecting creators, brands, influencers, and videographers. Meet the founder and our journey."
+    />
+    <meta
+      name="keywords"
+      content="Collab Skool, about us, creator platform, collaboration, influencers, videographers, brands, founder, journey"
+    />
+    <link rel="icon" href="favcion.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#04100f",
+              deep: "#010807",
+              card: "#0e2f2a",
+              panel: "#0b2420",
+              muted: "#9bbab4",
+              accent: "#3fe0c8",
+              accentDark: "#1ec5ac",
+            },
+            boxShadow: {
+              glow: "0 24px 80px rgba(6, 120, 104, 0.45)",
+            },
+          },
+        },
+      };
+    </script>
+    <style ="">
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        font-family: "Space Grotesk", "Cabin", sans-serif;
+        background: #010807;
+      }
+
+      .bg-grid {
+        background-image:
+          linear-gradient(rgba(18, 56, 50, 0.2) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(18, 56, 50, 0.2) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: radial-gradient(
+          circle at center,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.4) 55%,
+          transparent 80%
+        );
+      }
+
+      .shadow-core {
+        background: radial-gradient(
+          circle at 50% 20%,
+          rgba(10, 28, 25, 0.95) 0%,
+          rgba(10, 28, 25, 0.6) 35%,
+          rgba(4, 12, 11, 0.25) 60%,
+          transparent 82%
+        );
+      }
+
+      .timeline {
+        position: relative;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 36px;
+        top: 10px;
+        width: 4px;
+        bottom: 10px;
+        background: rgba(63, 224, 200, 0.25);
+        overflow: hidden;
+      }
+
+      /* Moving Shine Effect */
+      .timeline::after {
+        content: "";
+        position: absolute;
+        left: 36px;
+        width: 4px;
+        height: 80px; /* shine strip height */
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(63, 224, 200, 0.9),
+          transparent
+        );
+        animation: lineShine 3s linear infinite;
+      }
+
+      /* Animation */
+      @keyframes lineShine {
+        0% {
+          top: 10px;
+        }
+        100% {
+          top: calc(100% - 90px);
+        }
+      }
+
+      .timeline-dot {
+        min-width: 12px;
+        max-width: 12px;
+        min-height: 12px;
+        max-height: 12px;
+        border-radius: 999px;
+        background: #3fe0c8;
+        box-shadow: 0 0 12px rgba(63, 224, 200, 0.6);
+        margin-top: 6px;
+      }
+
+      .footer-link {
+        display: inline-block;
+        color: rgba(255, 255, 255, 0.7);
+        transition:
+          color 0.25s ease,
+          transform 0.25s ease,
+          text-shadow 0.25s ease;
+      }
+
+      /* pure text highlight */
+      .footer-link:hover {
+        color: #3fe0c8; /* theme accent */
+        transform: translateY(-4px);
+        text-shadow: 0 0 8px rgba(63, 224, 200, 0.35);
+      }
+
+      .social-follow a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 18px;
+
+        transition: all 0.35s ease;
+        text-decoration: none;
+      }
+
+      .social-follow {
+        margin-top: 16px;
+        display: flex;
+        gap: 18px;
+      }
+
+      .social-follow a:hover {
+        color: #3fe0c8; /* accent color */
+        border-color: rgba(63, 224, 200, 0.4);
+        background: rgba(63, 224, 200, 0.08);
+
+        transform: translateY(-6px) scale(1.08);
+
+        box-shadow:
+          0 0 14px rgba(63, 224, 200, 0.45),
+          inset 0 0 10px rgba(63, 224, 200, 0.15);
+      }
+
+      .approved-phones {
+        position: relative;
+        height: 420px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 0;
+      }
+      .approved-phone {
+        position: absolute;
+        bottom: -200px;
+        width: auto;
+        filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+      }
+      .approved-phone.center {
+        height: 720px;
+        z-index: 3;
+      }
+      .approved-phone.left {
+        height: 630px;
+        transform: translateX(-215px);
+        z-index: 2;
+      }
+      .approved-phone.right {
+        height: 630px;
+        transform: translateX(215px);
+        z-index: 2;
+      }
+
+      @media (max-width: 768px) {
+        .approved-phones {
+          height: 420px;
+        }
+        .approved-phone.center {
+          height: 420px;
+        }
+        .approved-phone.left,
+        .approved-phone.right {
+          height: 360px;
+          transform: translateX(-160px);
+        }
+        .approved-phone.right {
+          transform: translateX(160px);
+        }
+      }
+
+      /* download buttons */
+      #download .flex a {
+        transition: all 0.3s ease;
+      }
+
+      .about-glow::before {
+        content: "";
+        position: absolute;
+        width: 480px;
+        height: 480px;
+        background: radial-gradient(
+          circle,
+          rgba(63, 224, 200, 0.45) 0%,
+          rgba(63, 224, 200, 0.25) 30%,
+          rgba(63, 224, 200, 0.1) 55%,
+          transparent 75%
+        );
+        filter: blur(70px);
+        z-index: 0;
+      }
+
+      header nav a,
+      header nav button {
+        font-size: 1rem; /* readable size */
+        padding: 0.5rem 0.9rem; /* thoda space andar */
+        margin: 0 0.2rem; /* thoda dur, zyada nahi */
+        border-radius: 0.5rem;
+        transition: all 0.35s ease;
+      }
+
+      /* Hover effect with glowing background */
+      header nav a:hover,
+      header nav button:hover {
+        background: rgba(16, 185, 129, 0.1); /* soft glowing background */
+        box-shadow:
+          0 0 8px rgba(16, 185, 129, 0.6),
+          0 0 16px rgba(16, 185, 129, 0.5),
+          0 0 30px rgba(16, 185, 129, 0.4),
+          0 0 60px rgba(16, 185, 129, 0.3);
+        transform: translateY(-2px); /* small lift */
+        color: #00ffd9; /* text bright on hover */
+      }
+
+      /* Optional: thoda gap nav items me */
+      header nav {
+        gap: 0.8rem; /* perfect spacing, na zyada na kam */
+      }
+
+      /* Mobile menu links hover */
+      #mobile-menu a:hover {
+        background: rgba(16, 185, 129, 0.1);
+        box-shadow:
+          0 0 8px rgba(16, 185, 129, 0.6),
+          0 0 16px rgba(16, 185, 129, 0.5),
+          0 0 30px rgba(16, 185, 129, 0.4),
+          0 0 60px rgba(16, 185, 129, 0.3);
+        transform: translateY(-1px);
+        color: #00ffd9;
+      }
+
+      .founder-glow {
+        background: radial-gradient(
+          circle,
+          rgba(16, 185, 129, 0.9) 0%,
+          rgba(16, 185, 129, 0.6) 30%,
+          rgba(16, 185, 129, 0.3) 60%,
+          transparent 80%
+        );
+        filter: blur(100px);
+        opacity: 0;
+        transition: 0.5s ease;
+        z-index: 0;
+      }
+
+      .founder-img {
+        transition: all 0.4s ease;
+      }
+
+      /* 🔥 HOVER EFFECT */
+
+      /* ===== Shining Text Animation ===== */
+
+      /* ===== Animated Moving Border ON PHONE FRAME ===== */
+
+      .phone-border {
+        position: relative;
+        display: inline-block;
+        border-radius: 40px;
+        padding: 6px; /* border thickness */
+      }
+
+      .phone-border::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 40px;
+
+        background: conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          transparent 280deg,
+          #3fe0c8 320deg,
+          transparent 360deg
+        );
+
+        animation: rotateBorder 4s linear infinite;
+
+        /* only show border area */
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        padding: 4px;
+      }
+
+      @keyframes rotateBorder {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ===== Founder Popup Hover Effect ===== */
+
+      .founder-box {
+        display: inline-block;
+        perspective: 1000px; /* 3D feel */
+      }
+
+      .founder-image {
+        height: 320px;
+        width: auto;
+        border-radius: 14px;
+        transition: all 0.4s ease;
+        transform: scale(1);
+      }
+
+      /* 🔥 Hover Pop-up Effect */
+      /*  */
+      /* ===== Scroll Reveal Animation ===== */
+
+      .founder-box {
+        opacity: 0;
+        transform: translateY(60px) scale(0.9);
+        transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .founder-box.show {
+        opacity: 1;
+        transform: translateY(0) scale(1.05);
+      }
+
+      .founder-box.show .founder-image {
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.5),
+          0 0 40px rgba(63, 224, 200, 0.4);
+      }
+
+      /* ===== Scroll Tilt Phone ===== */
+
+      .about-phone {
+        transform: perspective(1200px) rotateX(30deg);
+        transform-origin: center center;
+        transition: transform 0.1s linear;
+        will-change: transform;
+      }
+
+      /* ===== MOBILE OPTIMIZATION ===== */
+      @media (max-width: 768px) {
+        /* Main container spacing */
+        main {
+          width: 92vw !important;
+          padding-top: 40px !important;
+        }
+
+        /* Hero section fix */
+        main section:first-child {
+          margin-top: 0 !important;
+          grid-template-columns: 1fr !important;
+          text-align: center;
+        }
+
+        /* Phone image responsive */
+        .phone-border {
+          max-width: 340px; /* pehle 280px tha */
+          width: 100%;
+          margin: 0 auto 10px;
+        }
+
+        #aboutPhone {
+          width: 100%;
+          height: auto;
+        }
+
+        /* Fix oversized text */
+        h1 {
+          font-size: 28px !important;
+        }
+
+        .text-7xl {
+          font-size: 18px !important;
+        }
+        @media (max-width: 768px) {
+          .phone-border {
+            margin-top: -20px;
+          }
+        }
+      }
+      .founder-image {
+        height: 240px !important;
+      }
+
+      .founder-box.show {
+        transform: translateY(0) scale(1) !important;
+      }
+
+      .founder-hover {
+        margin-top: 20px;
+      }
+      .timeline {
+        padding-left: 20px !important;
+      }
+
+      .timeline::before,
+      .timeline::after {
+        left: 16px !important;
+      }
+
+      section .w-3\/4 {
+        width: 95% !important;
+      }
+
+      .timeline-dot {
+        margin-left: -4px;
+      }
+      @media (max-width: 768px) {
+        .approved-phones {
+          height: 280px;
+        }
+
+        .approved-phone {
+          bottom: -120px;
+        }
+
+        .approved-phone.center {
+          height: 320px;
+        }
+
+        .approved-phone.left,
+        .approved-phone.right {
+          height: 260px;
+        }
+
+        .approved-phone.left {
+          transform: translateX(-110px);
+        }
+
+        .approved-phone.right {
+          transform: translateX(110px);
+        }
+      }
+
+      footer img {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+        height: 70px !important;
+      }
+
+      footer .grid {
+        gap: 40px !important;
+      }
+      @media (max-width: 768px) {
+        .phone-border {
+          padding: 3px;
+        }
+      }
+
+      /* ===== MOBILE GAP FIX ===== */
+      @media (max-width: 768px) {
+        /* Header thoda upar lao */
+        header {
+          top: 8px !important;
+        }
+
+        /* Main ka extra top padding hatao */
+        main {
+          padding-top: 10px !important;
+        }
+
+        /* First hero section ka margin remove karo */
+        main section:first-child {
+          margin-top: -20px !important;
+        }
+
+        /* Phone wrapper ka gap kam karo */
+        .phone-border {
+          margin-top: -30px !important;
+        }
+      }
+
+      /* ===== FLASHOOT STYLE FOUNDER CARD ===== */
+      .founder-flashoot-card {
+        transition: all 0.3s ease;
+      }
+
+      .founder-flashoot-card .relative {
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Image zoom effect */
+      .founder-flashoot-card:hover img {
+        transform: scale(1.1);
+      }
+
+      /* Social icons container */
+      .founder-flashoot-card .absolute {
+        backdrop-filter: blur(2px);
+      }
+
+      /* Individual social icons */
+      .social-icon-flashoot {
+        transform: translateY(20px);
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .founder-flashoot-card:hover .social-icon-flashoot {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* Delay for LinkedIn icon (second one) */
+      .founder-flashoot-card:hover .social-icon-flashoot:last-child {
+        transition-delay: 0.1s;
+      }
+
+      /* Icon hover effect */
+      .social-icon-flashoot:hover {
+        transform: scale(1.15) !important;
+        box-shadow: 0 5px 15px rgba(63, 224, 200, 0.4);
+      }
+
+      /* Name color change on hover - using your accent color #3fe0c8 */
+      .founder-flashoot-card:hover .founder-name-flashoot {
+        color: #3fe0c8 !important;
+      }
+
+      /* Optional: Slight lift effect on whole card */
+      .founder-flashoot-card:hover {
+        transform: translateY(-5px);
+      }
+
+      /* Mobile responsive */
+      @media (max-width: 768px) {
+        .founder-flashoot-card {
+          max-width: 280px;
+        }
+
+        .social-icon-flashoot {
+          width: 36px;
+          height: 36px;
+        }
+
+        .social-icon-flashoot i {
+          font-size: 16px;
+        }
+      }
+      /* ===== FLASHOOT STYLE FOUNDER CARD - FIXED ===== */
+      .founder-flashoot-card {
+        transition: all 0.3s ease;
+      }
+
+      /* Image zoom only - no blur */
+      .founder-flashoot-card img {
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .founder-flashoot-card:hover img {
+        transform: scale(1.05); /* हल्का सा zoom */
+      }
+
+      /* Name color change on hover */
+      .founder-flashoot-card:hover .founder-name-flashoot {
+        color: #3fe0c8 !important; /* tumhara accent color */
+      }
+
+      /* Social icons - appear below image */
+      .founder-flashoot-card .flex.justify-center {
+        transition: opacity 0.3s ease;
+      }
+
+      /* Mobile responsive */
+      @media (max-width: 768px) {
+        .founder-flashoot-card {
+          max-width: 280px;
+        }
+
+        .social-icon-flashoot {
+          width: 36px;
+          height: 36px;
+        }
+      }
+      /* ===== ULTRA SMOOTH FOUNDER CARD ===== */
+      .founder-flashoot-card {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Image zoom - smoother curve */
+      .founder-flashoot-card img {
+        transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .founder-flashoot-card:hover img {
+        transform: scale(1.05);
+      }
+
+      /* Name styling */
+      .founder-name-flashoot {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        display: inline-block;
+      }
+
+      /* Name hover effect with underline glow */
+      .founder-name-flashoot::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: #3fe0c8;
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transform: translateX(-50%);
+      }
+
+      .founder-flashoot-card:hover .founder-name-flashoot::after {
+        width: 80%;
+        box-shadow: 0 0 10px #3fe0c8;
+      }
+
+      /* Social icons container */
+      .founder-flashoot-card .flex.justify-center {
+        transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Individual icons */
+      .social-icon-flashoot {
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transform: translateY(0);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      .social-icon-flashoot:hover {
+        transform: translateY(-4px) scale(1.1) rotate(3deg);
+        box-shadow: 0 20px 25px -5px rgba(63, 224, 200, 0.3);
+      }
+
+      /* Second icon opposite rotation */
+      .social-icon-flashoot:last-child:hover {
+        transform: translateY(-4px) scale(1.1) rotate(-3deg);
+      }
+
+      /* Description smooth scale */
+      .group:hover + p {
+        transform: scale(1.02);
+        transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      /* Mobile optimization */
+      @media (max-width: 768px) {
+        .founder-flashoot-card {
+          max-width: 280px;
+        }
+
+        .social-icon-flashoot {
+          width: 36px;
+          height: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <div class="relative min-h-screen overflow-x-hidden bg-deep">
+      <div class="absolute inset-0 shadow-core"></div>
+      <div class="absolute inset-0 bg-grid opacity-40"></div>
+      <div
+        class="pointer-events-none absolute left-1/2 top-[18%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-emerald-400/10 blur-[130px]"
+      ></div>
+      <div
+        class="pointer-events-none absolute left-[12%] top-[25%] h-44 w-44 rounded-full bg-emerald-400/10 blur-[90px]"
+      ></div>
+      <div
+        class="pointer-events-none absolute right-[12%] bottom-[18%] h-52 w-52 rounded-full bg-emerald-400/10 blur-[110px]"
+      ></div>
+
+      <header
+        class="fixed top-4 left-1/2 -translate-x-1/2 z-50 relative flex w-[90vw] max-w-[1680px] items-center justify-between rounded-full border border-white/10 bg-[#0a1f1c]/70 px-6 py-3 backdrop-blur"
+      >
+        <a href="index.html" class="flex items-center gap-3">
+          <img
+            src="public/images/logo2.png"
+            alt="Collab Skool"
+            class="h-16 w-auto object-contain"
+          />
+        </a>
+        <nav class="hidden items-center gap-8 text-sm text-white/80 md:flex">
+          <a href="index.html" class="transition hover:text-white">Home</a>
+          <a href="about-us.html" class="transition hover:text-white"
+            >About Us</a
+          >
+          <a href="blogs.html" class="transition hover:text-white">Blogs</a>
+          <a href="contact-us.html" class="transition hover:text-white"
+            >Contact</a
+          >
+          <button
+            class="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30"
+          >
+            <span class="text-lg">&#128241;</span> Get The Mobile App
+          </button>
+          <a
+            href="contact-us.html"
+            class="rounded-full bg-accent px-5 py-2 text-xs font-semibold text-ink shadow-lg shadow-emerald-400/30 transition hover:bg-accentDark"
+          >
+            Contact Us
+          </a>
+        </nav>
+        <div class="relative md:hidden">
+          <button
+            type="button"
+            class="js-nav-toggle flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="text-lg">&#9776;</span> Menu
+          </button>
+          <div
+            id="mobile-menu"
+            class="js-nav-panel absolute right-0 mt-3 hidden w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#071c18]/95 p-4 text-sm text-white/80 shadow-glow backdrop-blur"
+          >
+            <a
+              href="index.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Home</a
+            >
+            <a
+              href="about-us.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >About Us</a
+            >
+            <a
+              href="blogs.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Blogs</a
+            >
+            <a
+              href="enquiry.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Enquiry</a
+            >
+            <a
+              href="privacy-policy.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Privacy Policy</a
+            >
+            <a
+              href="terms-and-conditions.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Terms &amp; Conditions</a
+            >
+            <a
+              href="refund-policy.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Refund Policy</a
+            >
+            <a
+              href="contact-us.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Contact Us</a
+            >
+            <a
+              href="#"
+              class="mt-2 flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/80 hover:border-white/30"
+            >
+              <span>Get The Mobile App</span>
+              <span class="text-lg">&#128241;</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="relative z-10 mx-auto flex w-[80vw] max-w-[1680px] flex-col gap-8 pb-8 pt-12 md:pt-2"
+      >
+        <section
+          class="mt-0 md:-mt-20 grid gap-4 md:gap-10 md:grid-cols-[0.9fr_1.1fr] items-center md:min-h-[600px]"
+        >
+          <div class="flex justify-center h-full">
+            <div class="flex items-center justify-center">
+              <div class="relative phone-border about-glow">
+                <img
+                  id="aboutPhone"
+                  src="public/images/about/phone-about.png"
+                  alt="Collab Skool app preview"
+                  class="relative z-10 h-full w-full rounded-[32px] object-contain about-phone"
+                />
+              </div>
+            </div>
+          </div>
+          <div>
+            <p
+              class="text-4xl font-semibold uppercase tracking-[0.25em] text-accent relative phone-border about-glow"
+            >
+              About Us
+            </p>
+            <h1 class="mt-1 text-7xl font-semibold md:text-4xl">CollabSkool</h1>
+            <p class="mt-2 text-7xl text-white/70 md:text-xl">
+              CollabSkool is a next-generation collaboration platform built to
+              connect users, creators, videographers, influencers, and brands —
+              all in one place.
+            </p>
+            <p class="mt-4 text-lg text-white/70 md:text-xl">
+              We make it easy to discover trending creators, watch engaging
+              reels, request personalized shoutouts for special moments, and
+              build meaningful collaborations. Creators and videographers can
+              showcase their work through professional profiles, earn through
+              campaigns, and grow with a community that supports them.
+            </p>
+          </div>
+        </section>
+
+        <!-- Founder Section - Flashoot Style -->
+        <!-- Founder Section - Flashoot Style Fixed -->
+        <!-- Founder Section - Ultra Smooth -->
+        <section class="text-center md:-mt-20 mt-0 mb-16">
+          <p
+            class="text-sm font-semibold uppercase tracking-[0.25em] text-accent"
+          >
+            Meet the Founder
+          </p>
+          <h2 class="mt-3 text-2xl font-semibold md:text-3xl">
+            Founder & Visionary of CollabSkool
+          </h2>
+
+          <!-- Founder Card - Ultra Smooth Version -->
+          <div
+            class="founder-flashoot-card relative max-w-xs mx-auto mt-12 group"
+          >
+            <!-- Image Container -->
+            <div class="relative overflow-hidden rounded-2xl">
+              <!-- Founder Image - Extra smooth zoom -->
+              <img
+                src="public/images/about/founder.png"
+                alt="Mr. Vijender Reddy Sirrappu"
+                class="w-full h-auto transition-all duration-700 ease-out group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Name and Title - Smooth color transition -->
+            <div
+              class="mt-4 text-center transition-all duration-500 group-hover:translate-y-[-2px]"
+            >
+              <h3
+                class="founder-name-flashoot text-xl font-bold text-white transition-all duration-500 ease-in-out group-hover:text-accent group-hover:tracking-wide"
+              >
+                Mr. Vijender Reddy Sirrappu
+              </h3>
+              <p
+                class="text-sm text-white/60 transition-all duration-500 delay-100 group-hover:text-white/80"
+              >
+                Founder & Visionary
+              </p>
+            </div>
+
+            <!-- Social Icons - Ultra smooth appear -->
+            <div
+              class="flex justify-center gap-4 mt-4 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-in-out"
+            >
+              <a
+                href="https://www.instagram.com/collabskool/"
+                target="_blank"
+                class="social-icon-flashoot w-10 h-10 bg-accent rounded-full flex items-center justify-center text-ink transition-all duration-500 ease-out hover:bg-accentDark hover:scale-110 hover:rotate-3"
+              >
+                <i class="fa-brands fa-instagram text-lg"></i>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="social-icon-flashoot w-10 h-10 bg-accent rounded-full flex items-center justify-center text-ink transition-all duration-500 ease-out delay-100 hover:bg-accentDark hover:scale-110 hover:-rotate-3"
+              >
+                <i class="fa-brands fa-linkedin-in text-lg"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p
+            class="mx-auto mt-8 max-w-3xl text-base text-white/60 transition-all duration-700 md:text-lg group-hover:scale-[1.02]"
+          >
+            Driven by a passion for creativity and connection, Mr. Vijender
+            believes in creating a platform that brings people together — where
+            every voice can be heard, every creator can grow, and every brand
+            can shine.
+          </p>
+        </section>
+
+        <section>
+          <p
+            class="block mx-auto text-center text-sm font-semibold uppercase tracking-[0.25em] text-accent phone-border about-glow"
+          >
+            "Journey of CollabSkool"
+          </p>
+          <h2 class="mt-3 text-center text-2xl font-semibold md:text-3xl">
+            Founder & Visionary of CollabSkool
+          </h2>
+          <div class="mt-10 rounded-2xl w-3/4 mx-auto">
+            <div class="timeline space-y-12 pl-8">
+              <div class="flex gap-4">
+                <div class="timeline-dot"></div>
+                <div>
+                  <h3 class="text-lg font-semibold shine-text">
+                    It Started with a Simple Idea
+                  </h3>
+                  <p class="mt-2 text-sm text-white/90 md:text-base">
+                    CollabSkool was born from the belief that creators, brands,
+                    and fans should not just coexist — they should collaborate
+                    in meaningful ways. Our founder envisioned a space where
+                    discovery, collaboration, and growth happen effortlessly.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="timeline-dot"></div>
+                <div>
+                  <h3 class="text-lg font-semibold shine-text">
+                    Bridging Gaps in the Creator World
+                  </h3>
+                  <p class="mt-2 text-sm text-white/90 md:text-base">
+                    Creators struggle to showcase their work, connect with
+                    audiences, and earn fairly from campaigns and shoutouts.
+                    Brands found it hard to discover the right talent, while
+                    users wanted deeper engagement. That is where CollabSkool
+                    became more than an idea — it became a mission.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="timeline-dot"></div>
+                <div>
+                  <h3
+                    class="text-lg font-semibold shine-text phone-border about-glows"
+                  >
+                    Building the Platform
+                  </h3>
+                  <p class="mt-2 text-sm text-white/90 md:text-base">
+                    Built by a passionate team of creators and technologists,
+                    CollabSkool brings together trending reels, personalized
+                    shoutouts, brand campaigns, and professional portfolios —
+                    designed to make collaboration simple, rewarding, and
+                    meaningful.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="timeline-dot"></div>
+                <div>
+                  <h3 class="text-lg font-semibold shine-text">
+                    Today & Beyond
+                  </h3>
+                  <p class="mt-2 text-sm text-white/90 md:text-base">
+                    CollabSkool is more than an app — it is a growing community
+                    where creativity meets opportunity. We move forward with one
+                    goal: empower creators, inspire users, and enable brands
+                    through meaningful collaborations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <section class="bg-[#063029] pt-20 shadow-glow text-center shadow-core">
+        <p class="text-lg uppercase font-semibold tracking-[0.35em]">
+          Approved by
+        </p>
+        <img
+          src="public/images/about/dpiit.png"
+          alt="DPIIT Startup India"
+          class="mx-auto mt-4 w-72 opacity-80"
+        />
+
+        <div class="relative mx-auto mt-6 max-w-[1200px] overflow-hidden">
+          <div class="approved-phones">
+            <img
+              alt="App preview"
+              class="approved-phone left"
+              src="public/images/about/phone2.png"
+            />
+            <img
+              alt="App preview"
+              class="approved-phone center"
+              src="public/images/about/phone-about.png"
+            />
+            <img
+              alt="App preview"
+              class="approved-phone right"
+              src="public/images/about/phone5.png"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="download"
+        class="relative overflow-hidden bg-gradient-to-b from-[#062f2a] to-[#021514] py-16 text-center"
+      >
+        <div
+          class="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/10 blur-[160px]"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-4xl px-6">
+          <p class="text-2xl font-normal text-white/85 md:text-3xl mb-1">
+            Download the
+          </p>
+
+          <h2
+            class="mt-0 text-3xl font-medium md:text-4xl"
+            style="color: #3fe0c8"
+          >
+            collabSkool App Now
+          </h2>
+
+          <div class="mx-auto mt-6 h-px w-64 bg-emerald-400/60"></div>
+
+          <div class="mt-14 flex flex-wrap justify-center gap-6">
+            <a
+              href="#"
+              class="flex items-center gap-4 rounded-xl border-2 border-white/60 px-7 py-3 text-white transition hover:bg-white/5 hover:scale-105"
+            >
+              <i class="fa-brands fa-google-play text-2xl"></i>
+              <!-- 🔥 Font Awesome Google Play Icon -->
+              <span class="text-lg font-medium">Google Play</span>
+            </a>
+
+            <a
+              href="#"
+              class="flex items-center gap-4 rounded-xl bg-white px-7 py-4 text-black transition hover:scale-105"
+            >
+              <i class="fa-brands fa-apple text-2xl"></i>
+              <span class="text-lg font-medium">App Store</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="relative z-10 border-t border-white/10 bg-[#050f0e]">
+        <div
+          class="mx-auto flex w-[90vw] max-w-[1280px] shadow-core flex-col gap-8 py-14 md:flex-row md:items-start md:justify-between"
+        >
+          <div class="max-w-sm">
+            <div class="flex items-center gap-3">
+              <img
+                alt="Collab Skool"
+                src="public/images/logo2.png"
+                class="h-20 -mt-4 -ml-10 w-auto object-contain"
+              />
+            </div>
+            <p class="mt-3 text-lg text-white/80">
+              Connecting creators, brands & fans through meaningful
+              collaborations.
+            </p>
+          </div>
+          <div class="grid gap-20 text-xs text-white/80 sm:grid-cols-3">
+            <div>
+              <p
+                class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70"
+              >
+                Quick Links
+              </p>
+
+              <div class="mt-6 flex flex-col text-base gap-2">
+                <a href="index.html" class="footer-link">Home</a>
+                <a href="about-us.html" class="footer-link">About Us</a>
+                <a href="contact-us.html" class="footer-link">Contact Us</a>
+                <a href="privacy-policy.html" class="footer-link"
+                  >Privacy Policy</a
+                >
+                <a href="terms-and-conditions.html" class="footer-link"
+                  >Terms &amp; Conditions</a
+                >
+                <a href="refund-policy.html" class="footer-link"
+                  >Refund Policy</a
+                >
+              </div>
+            </div>
+            <div>
+              <p
+                class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70"
+              >
+                Who It is For
+              </p>
+              <div class="mt-6 flex flex-col text-base gap-2">
+                <span>For Influencers</span>
+                <span>For Videographers/Editor</span>
+                <span>For Brands</span>
+              </div>
+            </div>
+            <div>
+              <p
+                class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70"
+              >
+                Follow us on
+              </p>
+              <div class="social-follow">
+                <a
+                  href="https://www.instagram.com/collabskool/"
+                  aria-label="Instagram"
+                >
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="YouTube">
+                  <i class="fa-brands fa-youtube"></i>
+                </a>
+
+                <a href="#" aria-label="LinkedIn">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-white/10 py-4 text-center text-base text-white/80"
+        >
+          © <span id="year"></span> CollabSkool. All Rights Reserved.
+        </div>
+      </footer>
+    </div>
+    <script>
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      document.querySelectorAll(".js-nav-toggle").forEach((button) => {
+        const panel = button.parentElement.querySelector(".js-nav-panel");
+        if (!panel) return;
+
+        const closeMenu = () => {
+          panel.classList.add("hidden");
+          button.setAttribute("aria-expanded", "false");
+        };
+
+        button.addEventListener("click", () => {
+          const isHidden = panel.classList.toggle("hidden");
+          button.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!button.parentElement.contains(event.target)) {
+            closeMenu();
+          }
+        });
+      });
+    </script>
+    <script>
+      const founderBox = document.querySelector(".founder-box");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              founderBox.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.4 },
+      );
+
+      observer.observe(founderBox);
+    </script>
+
+    <script>
+      const phone = document.getElementById("aboutPhone");
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+
+        const maxScroll = 400; // jitne scroll me seedha hoga
+        let progress = scrollTop / maxScroll;
+
+        if (progress > 1) progress = 1;
+
+        // sirf rotateX use hoga
+        const rotateX = 30 - 30 * progress;
+
+        phone.style.transform = `
+      perspective(1200px)
+      rotateX(${rotateX}deg)
+    `;
+      });
+    </script>
+  </body>
+</html>
