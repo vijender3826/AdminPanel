@@ -100,6 +100,29 @@ export class AuthService {
     return `This ${isEmail ? "account" : "mobile number"} is already linked to a ${label} account. Please use a different ${isEmail ? "account" : "number"} or sign in with the existing ${label} account.`;
   }
 
+  /** Role label as shown in the mobile app's role picker. */
+  private static getAppRoleLabel(role: UserRole) {
+    return role === UserRole.GENERAL_USER ? "User" : this.getRoleLabel(role);
+  }
+
+  /**
+   * 409 for "identifier already registered under another role".
+   * `data` lets clients offer "continue as <existingRole>" instead of a dead end.
+   */
+  private static roleConflictError(
+    isEmail: boolean,
+    existingRole: UserRole,
+    requestedRole: UserRole,
+  ) {
+    return new ApiError(409, this.getLoginConflictMessage(isEmail, existingRole), {
+      code: "ROLE_CONFLICT",
+      existingRole,
+      existingRoleLabel: this.getAppRoleLabel(existingRole),
+      requestedRole,
+      requestedRoleLabel: this.getAppRoleLabel(requestedRole),
+    });
+  }
+
   private static async resolveEffectiveRole(user: any): Promise<UserRole> {
     if (!user) return UserRole.GENERAL_USER;
 
@@ -160,10 +183,7 @@ export class AuthService {
     if (existingUser) {
       const effectiveRole = await this.resolveEffectiveRole(existingUser);
       if (effectiveRole !== normalizedRole) {
-        throw new ApiError(
-          409,
-          this.getLoginConflictMessage(isEmail, effectiveRole),
-        );
+        throw this.roleConflictError(isEmail, effectiveRole, normalizedRole);
       }
 
       if (
@@ -400,10 +420,7 @@ export class AuthService {
 
       const effectiveRole = await this.resolveEffectiveRole(user);
       if (effectiveRole !== normalizedRole) {
-        throw new ApiError(
-          409,
-          this.getLoginConflictMessage(isEmail, effectiveRole),
-        );
+        throw this.roleConflictError(isEmail, effectiveRole, normalizedRole);
       }
 
       if (user.role !== effectiveRole) {

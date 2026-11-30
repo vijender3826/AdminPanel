@@ -121,8 +121,11 @@ export class InstagramController {
           );
       }
 
-      // Fetch Instagram data
-      const instagramData = await InstagramService.getUserData(instaHandle);
+      // Fetch Instagram data (profile stats + latest posts in parallel)
+      const [instagramData, recentMediaUpdate] = await Promise.all([
+        InstagramService.getUserData(instaHandle),
+        InstagramService.buildRecentMediaUpdate(instaHandle),
+      ]);
 
       console.log(`[Instagram Sync] Fetched data for ${instaHandle}:`, {
         username: instagramData.username,
@@ -134,6 +137,7 @@ export class InstagramController {
         influencerId,
         {
           $set: {
+            ...recentMediaUpdate,
             "platforms.instagram.username": instagramData.username,
             "platforms.instagram.fullName": instagramData.fullName,
             "platforms.instagram.profileBio": instagramData.bio,
@@ -345,14 +349,18 @@ export class InstagramController {
 
       const influencerId = influencer._id;
 
-      // Fetch Instagram data using provided username
-      const instagramData = await InstagramService.getUserData(username);
+      // Fetch Instagram data using provided username (stats + latest posts)
+      const [instagramData, recentMediaUpdate] = await Promise.all([
+        InstagramService.getUserData(username),
+        InstagramService.buildRecentMediaUpdate(username),
+      ]);
 
       // Update influencer with Instagram stats directly
       const updated = await Influencer.findByIdAndUpdate(
         influencerId,
         {
           $set: {
+            ...recentMediaUpdate,
             "platforms.instagram.handle": instagramData.username, // Auto-set handle
             "platforms.instagram.username": instagramData.username,
             "platforms.instagram.fullName": instagramData.fullName,
@@ -494,14 +502,18 @@ export class InstagramController {
       // Clear cache for this user to force fresh fetch
       InstagramService.clearCache(instaHandle);
 
-      // Fetch fresh data
-      const instagramData = await InstagramService.getUserData(instaHandle);
+      // Fetch fresh data (profile stats + latest posts in parallel)
+      const [instagramData, recentMediaUpdate] = await Promise.all([
+        InstagramService.getUserData(instaHandle),
+        InstagramService.buildRecentMediaUpdate(instaHandle),
+      ]);
 
       // Update influencer with refreshed Instagram stats
       const updated = await Influencer.findByIdAndUpdate(
         influencerId,
         {
           $set: {
+            ...recentMediaUpdate,
             "platforms.instagram.username": instagramData.username,
             "platforms.instagram.fullName": instagramData.fullName,
             "platforms.instagram.profileBio": instagramData.bio,

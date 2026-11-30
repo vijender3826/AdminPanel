@@ -26,7 +26,12 @@ export const globalErrorHandler = (
   res: Response,
   next: NextFunction
 ) => {
-  const statusCode = err.status || 500;
+  // ApiError sets `statusCode`; other libs (http-errors, body-parser) set `status`.
+  const rawStatus = Number(err.statusCode || err.status);
+  const statusCode =
+    Number.isInteger(rawStatus) && rawStatus >= 400 && rawStatus <= 599
+      ? rawStatus
+      : 500;
   const message = err.message || "Internal Server Error";
 
   // Log detailed error info with request path and method
@@ -38,7 +43,10 @@ export const globalErrorHandler = (
 
   res.status(statusCode).json({
     success: false,
+    statusCode,
     message,
+    // Structured details from ApiError (e.g. { code: "ROLE_CONFLICT", existingRole })
+    ...(err.data != null && { data: err.data }),
     // Include stack trace only in development for debugging
     ...(manualConfig.env === "development" && { stack: err.stack }),
     timestamp: new Date().toISOString(),
