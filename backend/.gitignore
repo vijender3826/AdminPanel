@@ -42,3 +42,12 @@ coverage/
 
 # Local uploads when S3 is disabled (dev only)
 src/public/uploads/
+
+# Firebase Storage service-account key (project collabhire-zxvly4)
+src/config/firebase-storage-service-account.json
+
+# Downloaded demo photos cache (seed:demo)
+scripts/demo-media/.cache/
+
+.vercel
+.env*

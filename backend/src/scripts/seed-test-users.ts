@@ -6,6 +6,9 @@ import Brand from "../modals/brand.model";
 import Influencer from "../modals/influencer.model";
 import Videographer from "../modals/videographer.model";
 
+const SEED_PASSWORD = process.env.SEED_DEFAULT_PASSWORD || "";
+if (!SEED_PASSWORD) throw new Error("Set SEED_DEFAULT_PASSWORD in backend/.env");
+
 type SeedRole = {
   label: string;
   role: UserRole;
@@ -34,7 +37,7 @@ const USERS: SeedRole[] = [
     email: "test-user-6161616161@collab.local",
     firstName: "Test",
     lastName: "User",
-    password: "Test@1234",
+    password: SEED_PASSWORD,
   },
   {
     label: "influencer",
@@ -44,7 +47,7 @@ const USERS: SeedRole[] = [
     email: "test-influencer-7171717171@collab.local",
     firstName: "Test",
     lastName: "Influencer",
-    password: "Test@1234",
+    password: SEED_PASSWORD,
   },
   {
     label: "brand",
@@ -54,7 +57,7 @@ const USERS: SeedRole[] = [
     email: "test-brand-8181818181@collab.local",
     firstName: "Test",
     lastName: "Brand",
-    password: "Test@1234",
+    password: SEED_PASSWORD,
   },
   {
     label: "videographer",
@@ -64,7 +67,7 @@ const USERS: SeedRole[] = [
     email: "test-videographer-9191919191@collab.local",
     firstName: "Test",
     lastName: "Videographer",
-    password: "Test@1234",
+    password: SEED_PASSWORD,
   },
 ];
 

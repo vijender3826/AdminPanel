@@ -4,6 +4,7 @@ import cors from "cors";
 import colors from "colors";
 import helmet from "helmet";
 import express from "express";
+import { waitUntil } from "@vercel/functions";
 import routes from "./routes";
 import cookieParser from "cookie-parser";
 import { logger } from "./config/logger";
@@ -79,16 +80,21 @@ app.use(
         return colors.white(`${res.statusCode}`);
       };
 
-      // ✅ Auto-commit transaction for 2xx responses
-      try {
-        if (res.statusCode >= 200 && res.statusCode < 400)
-          await session.commitTransaction();
-        else await session.abortTransaction();
-      } catch (err) {
-        console.log("❌ Error finalizing transaction:", err);
-      } finally {
-        session.endSession();
-      }
+      // ✅ Auto-commit transaction for 2xx responses.
+      // waitUntil keeps a serverless function (Vercel) alive until the commit finishes; no-op elsewhere.
+      const finalize = (async () => {
+        try {
+          if (res.statusCode >= 200 && res.statusCode < 400)
+            await session.commitTransaction();
+          else await session.abortTransaction();
+        } catch (err) {
+          console.log("❌ Error finalizing transaction:", err);
+        } finally {
+          await session.endSession();
+        }
+      })();
+      waitUntil(finalize);
+      await finalize;
 
       logger.info(
         `${"METHOD:".blue} ${req.method.yellow} - ${"URL:".blue} ${

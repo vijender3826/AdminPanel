@@ -20,33 +20,14 @@ import {
   TransactionType,
 } from "../modals/rewardTransaction.model";
 import mongoose from "mongoose";
+import { config } from "../config/config";
 
-const TEST_LOGIN_SEEDS: Array<{
-  mobile: string;
-  role: UserRole;
-  fallbackOtps: string[];
-}> = [
-  {
-    mobile: "6161616161",
-    role: UserRole.GENERAL_USER,
-    fallbackOtps: ["1234", "123456"],
-  },
-  {
-    mobile: "7171717171",
-    role: UserRole.INFLUENCER,
-    fallbackOtps: ["1234", "123456"],
-  },
-  {
-    mobile: "8181818181",
-    role: UserRole.BRAND,
-    fallbackOtps: ["1234", "123456"],
-  },
-  {
-    mobile: "9191919191",
-    role: UserRole.VIDEOGRAPHER,
-    fallbackOtps: ["1234", "123456"],
-  },
-];
+/** Test/demo login numbers come from .env (TEST_LOGIN_*), never from code. */
+const isTestLoginMobile = (mobile: string): boolean => {
+  const t = config.testLogin;
+  if (!t.enabled || !t.otp || !mobile) return false;
+  return t.mobiles.includes(mobile) || t.mobilePrefixes.some((p) => mobile.startsWith(p));
+};
 
 export interface OtpLoginPayload {
   identifier: string; // email or phone
@@ -198,8 +179,11 @@ export class AuthService {
       }
     }
 
-    // Generate OTP
-    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+    // Generate OTP (test/demo numbers from .env get the fixed TEST_LOGIN_OTP and no SMS)
+    const isTestLogin = isPhone && isTestLoginMobile(normalizedIdentifier);
+    const otpCode = isTestLogin
+      ? config.testLogin.otp
+      : Math.floor(100000 + Math.random() * 900000).toString();
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 mins expiry
 
     // Save OTP with role info
@@ -215,14 +199,14 @@ export class AuthService {
       { upsert: true, new: true, setDefaultsOnInsert: true },
     );
 
-    if (isPhone) {
+    if (isPhone && !isTestLogin) {
       await sendSMS({
         to: normalizedIdentifier,
         message: `Dear Customer, your OTP for COLLABSKOOL PRIVATE LIMITED login is ${otpCode}. Please do not share this OTP with anyone.`,
       });
     }
 
-    console.log(`OTP sent to ${identifier}: ${otpCode}`);
+    if (config.auth.exposeOtpInResponse) console.log(`OTP sent to ${identifier}: ${otpCode}`);
 
     return {
       otpCode,
@@ -249,12 +233,8 @@ export class AuthService {
     if (!isEmail && !isPhone) {
       throw new ApiError(400, "Invalid email or phone number");
     }
-    const isSeededFallbackLogin = TEST_LOGIN_SEEDS.some(
-      (seed) =>
-        seed.mobile === normalizedIdentifier &&
-        seed.role === this.normalizeRole(role) &&
-        seed.fallbackOtps.includes(otp),
-    );
+    const isSeededFallbackLogin =
+      isPhone && isTestLoginMobile(normalizedIdentifier) && otp === config.testLogin.otp;
 
     if (isSeededFallbackLogin) {
       await Otp.findOneAndUpdate(

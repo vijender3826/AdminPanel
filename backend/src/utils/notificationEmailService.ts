@@ -22,7 +22,7 @@ export async function sendEmail({
   }
 
   const sender = from || {
-    name: "Notification Service",
+    name: "CollabSkool",
     email: config.email.user,
   };
 

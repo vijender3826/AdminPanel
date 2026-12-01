@@ -527,7 +527,12 @@ export const extractImageUrl = async (input: any, existing: string) => {
     const newUrl = input[0]?.url;
     if (existing && existing !== newUrl) {
       // Only delete from S3 if it's an S3 URL (contains the bucket domain)
-      if (existing.includes("aaademosites.com") || existing.includes("amazonaws.com")) {
+      if (
+        existing.includes("aaademosites.com") ||
+        existing.includes("amazonaws.com") ||
+        existing.includes("storage.googleapis.com") ||
+        existing.includes("firebasestorage.googleapis.com")
+      ) {
         try {
           const s3Key = existing.split(".com/")[1];
           if (s3Key) {

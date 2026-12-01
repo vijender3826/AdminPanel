@@ -20,6 +20,7 @@ The Flutter mobile app lives in a separate repo: `collabskool-app` (see its `CLA
 - [docs/02-local-setup.md](docs/02-local-setup.md) — run backend + admin locally, env keys
 - [docs/03-changes-2026-11-30.md](docs/03-changes-2026-11-30.md) — what was changed in the first working session
 - [docs/04-pending-and-handover.md](docs/04-pending-and-handover.md) — open issues, TODOs, what to get from client/previous agency
+- [docs/05-demo-data-and-test-login.md](docs/05-demo-data-and-test-login.md) — `npm run seed:demo`, demo/test logins, env-only secrets, storage/email/Razorpay setup
 
 ## Run locally (short version)
 ```bash
@@ -30,6 +31,8 @@ cd admin && npm install --legacy-peer-deps && npm run dev
 ```
 
 ## Rules / gotchas for anyone editing this repo
+- **Never hard-code credentials or config values** (keys, tokens, passwords, OTPs, test numbers, URLs of our servers). Read them via
+  `config` from `backend/.env` and add the variable (empty) to `.env.example`. No literal fallbacks like `process.env.X || "secret"`.
 - **Never commit secrets.** `backend/.env`, `backend/.env.development`, `admin/.env.local` are git-ignored. Only `backend/.env.example` is committed. `backend/src/config/firebase-service-account.json` is (unfortunately) already committed — see pending doc.
 - Backend config loads `backend/.env` only (`src/config/config.ts`). A file named `.env.development` is NOT read.
 - Throw `ApiError(statusCode, message, data?)` from services; the global error handler (`src/middlewares/errorHandler.ts`) sends `statusCode`, `message` and `data` to the client.

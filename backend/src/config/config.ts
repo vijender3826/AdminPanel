@@ -33,7 +33,14 @@ export const config = {
 
   cors: {
     enabled: toBool(process.env.CORS_ENABLED),
-    allowedOrigins: process.env.ALLOWED_ORIGINS?.split(",") || [],
+    allowedOrigins: (process.env.ALLOWED_ORIGINS || "")
+      .split(",")
+      .map((o) => o.trim())
+      .filter(Boolean),
+    // Dev only: allow any http://localhost:<port> / 127.0.0.1:<port> (admin may start on 3001, 3002...)
+    allowLocalhost:
+      toBool(process.env.CORS_ALLOW_LOCALHOST) &&
+      process.env.NODE_ENV !== "production",
   },
 
   db: {
@@ -66,6 +73,23 @@ export const config = {
     password: process.env.ADMIN_PASSWORD!,
   },
 
+  /**
+   * Test / demo logins (QA, store review, seeded demo accounts). Disabled unless TEST_LOGIN_ENABLED=true.
+   * Matching numbers get TEST_LOGIN_OTP instead of a random OTP and no SMS is sent.
+   */
+  testLogin: {
+    enabled: toBool(process.env.TEST_LOGIN_ENABLED),
+    otp: (process.env.TEST_LOGIN_OTP || "").trim(),
+    mobiles: (process.env.TEST_LOGIN_MOBILES || "").split(",").map((s) => s.trim()).filter(Boolean),
+    mobilePrefixes: (process.env.TEST_LOGIN_MOBILE_PREFIXES || "").split(",").map((s) => s.trim()).filter(Boolean),
+  },
+
+  auth: {
+    // Returning the OTP in the send-otp response lets anyone log into any number. Dev only; never in production.
+    exposeOtpInResponse:
+      toBool(process.env.EXPOSE_OTP_IN_RESPONSE) && process.env.NODE_ENV !== "production",
+  },
+
   sms: {
     enabled: toBool(process.env.SMS_ENABLED),
     provider: process.env.SMS_PROVIDER || "smsgatewayhub",
@@ -90,6 +114,9 @@ export const config = {
     firebase: {
       serverKey: process.env.FIREBASE_SERVER_KEY!,
       projectId: process.env.FIREBASE_PROJECT_ID!,
+      // Service account for FCM: base64 of the JSON (serverless, e.g. Vercel) or a file path (relative to backend/)
+      serviceAccountBase64: process.env.FIREBASE_SERVICE_ACCOUNT_BASE64 || "",
+      serviceAccountPath: process.env.FIREBASE_SERVICE_ACCOUNT || "",
     },
   },
 
@@ -105,7 +132,7 @@ export const config = {
 
   instagram: {
     webhookVerifyToken:
-      process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN || "collabskool_verify_token",
+      process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN || "",
     graphAccessToken: process.env.INSTAGRAM_GRAPH_ACCESS_TOKEN || "",
   },
 
@@ -116,6 +143,18 @@ export const config = {
     enabled: toBool(process.env.S3_ENABLED),
     accessKeyId: process.env.S3_ACCESS_KEY_ID!,
     secretAccessKey: process.env.S3_SECRET_ACCESS_KEY!,
+  },
+
+  // File uploads: "firebase" (Firebase Storage), "s3" (S3/MinIO, needs S3_ENABLED=true) or "local".
+  storage: {
+    provider: (process.env.STORAGE_PROVIDER || "").toLowerCase(),
+    firebase: {
+      bucket: process.env.FIREBASE_STORAGE_BUCKET || "",
+      // Path (relative to the backend folder) of a service-account JSON for the bucket's project
+      serviceAccountPath: process.env.FIREBASE_STORAGE_SERVICE_ACCOUNT || "",
+      // Same JSON as base64 (takes precedence; used on Vercel where the key file is not uploaded)
+      serviceAccountBase64: process.env.FIREBASE_STORAGE_SERVICE_ACCOUNT_BASE64 || "",
+    },
   },
 
   cron: {
@@ -153,7 +192,7 @@ export const config = {
   },
 
   appleIap: {
-    sharedSecret: process.env.APPLE_IAP_SHARED_SECRET || "de33b0d2becf466c861daedf916ebac7",
-    bundleId: process.env.APPLE_BUNDLE_ID || "com.collabskool",
+    sharedSecret: process.env.APPLE_IAP_SHARED_SECRET || "",
+    bundleId: process.env.APPLE_BUNDLE_ID || "",
   },
 };
