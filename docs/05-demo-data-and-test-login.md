@@ -57,3 +57,18 @@ these numbers get `TEST_LOGIN_OTP` and **no SMS is sent**. Pick the matching rol
 - **Admin CORS on any local port.** `CORS_ALLOW_LOCALHOST=true` allows `http://localhost:<port>` / `127.0.0.1:<port>`
   (admin may start on 3001/3002 when 3000 is busy). Ignored when `NODE_ENV=production`; there, list exact origins in `ALLOWED_ORIGINS`.
   The admin Socket.IO server uses the same rule.
+
+## Vercel deployment (testing backend)
+- URL: **https://collabskool-backend.vercel.app** — Vercel project `collabskool-backend` (account `sirrupvijenderreddy-8518`, Hobby),
+  connected to GitHub `vijender3826/AdminPanel`, **Root Directory `backend`**. Every push to `main` deploys to production.
+- Entry: `backend/api/index.js` → `dist/vercel.js` (`src/vercel.ts`); settings in `backend/vercel.json`. Local `npm run dev` is unchanged.
+- Env vars are set in Vercel (Project → Settings → Environment Variables), not read from `.env`. Firebase keys are base64 in
+  `FIREBASE_SERVICE_ACCOUNT_BASE64` / `FIREBASE_STORAGE_SERVICE_ACCOUNT_BASE64`. `NODE_ENV=production` (OTP is never returned by the API).
+  After changing an env var, redeploy.
+- Limits on Vercel: **no Socket.IO** (chat, live admin notifications), **request body max 4.5 MB** (big video uploads fail),
+  no background timers. Use the local backend or the VPS for those.
+- Admin panel on Vercel: **https://collabskool-panel.vercel.app** (login: `/auth/login`) — project `collabskool-panel`, Root Directory `admin`,
+  install command `npm install --legacy-peer-deps` (React 19 vs `@tremor/react` peer react 18; also in `admin/.npmrc`).
+  Its `NEXT_PUBLIC_BASE_URL / NEXT_PUBLIC_API_URL / NEXT_PUBLIC_SOCKET_URL` are set in Vercel (build-time: redeploy after changing).
+  The panel's domain must be in the backend's `ALLOWED_ORIGINS`.
+- Local admin: `admin/.env.local` also points to the Vercel backend. App: `flutter run --dart-define-from-file=env/vercel.json`.
