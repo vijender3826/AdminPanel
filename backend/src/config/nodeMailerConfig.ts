@@ -10,10 +10,10 @@ dotenv.config();
  * This sets up the transport mechanism for sending emails using Gmail's SMTP service.
  */
 const transporter = nodemailer.createTransport({
-  service: "gmail",
-  host: "smtp.gmail.com",
-  port: 587,
-  secure: false, // False because Gmail SMTP uses STARTTLS
+  // SMTP server from .env (EMAIL_HOST / EMAIL_PORT / EMAIL_SECURE)
+  host: config.email.host,
+  port: Number(config.email.port) || 465,
+  secure: config.email.secure === true, // true for port 465 (SSL), false for 587 (STARTTLS)
   auth: {
     user: config.email.user, // Email address (from environment variables)
     pass: config.email.pass, // Password (from environment variables)
@@ -34,7 +34,7 @@ const createMailOptions = (
 ): SendMailOptions => {
   return {
     from: {
-      name: "Multivendor", // Sender name
+      name: "CollabSkool", // Sender name
       address: config.email.user as string, // Sender email (from environment variables)
     },
     to: receiverEmail, // Recipient's email

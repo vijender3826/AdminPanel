@@ -67,6 +67,18 @@ export interface IPortfolioItem {
   visibility?: PortfolioVisibility;
 }
 
+export interface IInstagramMedia {
+  id: string;
+  mediaType?: string;
+  mediaUrl?: string;
+  thumbnailUrl?: string;
+  permalink?: string;
+  caption?: string;
+  likeCount?: number;
+  commentsCount?: number;
+  timestamp?: Date;
+}
+
 export interface IInfluencer extends Document {
   userId: Schema.Types.ObjectId;
   city?: string;
@@ -96,6 +108,10 @@ export interface IInfluencer extends Document {
       instagramVerifyKeyExpiresAt?: Date | null;
       instagramVerifiedAt?: Date | null;
       errorMessage?: string;
+      // Latest public posts (Meta Business Discovery API)
+      recentMedia?: IInstagramMedia[];
+      recentMediaFetchedAt?: Date | null;
+      recentMediaError?: string | null;
     };
     youtube?: {
       handle?: string;
@@ -172,6 +188,25 @@ const InfluencerSchema = new Schema<IInfluencer>(
         instagramVerifyKeyExpiresAt: { type: Date, default: null },
         instagramVerifiedAt: { type: Date, default: null },
         errorMessage: { type: String },
+        recentMedia: {
+          type: [
+            {
+              _id: false,
+              id: { type: String, required: true },
+              mediaType: { type: String }, // IMAGE | VIDEO | CAROUSEL_ALBUM
+              mediaUrl: { type: String },
+              thumbnailUrl: { type: String },
+              permalink: { type: String },
+              caption: { type: String },
+              likeCount: { type: Number },
+              commentsCount: { type: Number },
+              timestamp: { type: Date },
+            },
+          ],
+          default: undefined,
+        },
+        recentMediaFetchedAt: { type: Date, default: null },
+        recentMediaError: { type: String, default: null },
       },
       youtube: {
         handle: { type: String, index: true, sparse: true },

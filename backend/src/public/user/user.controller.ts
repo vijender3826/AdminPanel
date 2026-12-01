@@ -26,10 +26,8 @@ import {
   registerUserFcmToken,
   removeUserFcmToken,
 } from "../../services/fcmToken.service";
-import {
-  sendAccountCreatedNotification,
-  sendLoginActivityNotification,
-} from "../../services/notification.service";
+import { sendAccountCreatedNotification } from "../../services/notification.service";
+import { Notification, NotificationType } from "../../modals/notification.model";
 import { sendSMS } from "../../utils/smsService";
 
 const otpService = new CommonService(Otp);
@@ -258,6 +256,13 @@ export class UserController {
     name?: string,
   ) {
     try {
+      // Welcome goes out once per user, only when the account is first created.
+      const alreadyWelcomed = await Notification.exists({
+        type: NotificationType.ACCOUNT_CREATED,
+        "to.user": userId,
+      });
+      if (alreadyWelcomed) return;
+
       await sendAccountCreatedNotification({
         userId,
         role: (role as any) || undefined,
@@ -270,30 +275,6 @@ export class UserController {
     } catch (error) {
       console.log(
         `[Notification Warning] Failed to send account-created notification for user=${userId}: ${
-          (error as Error)?.message || error
-        }`,
-      );
-    }
-  }
-
-  private static async sendLoginActivityNotificationSafe(
-    userId: string,
-    role?: string,
-    name?: string,
-  ) {
-    try {
-      await sendLoginActivityNotification({
-        userId,
-        role: (role as any) || undefined,
-        name,
-      });
-      await UserController.sendSmsNotificationSafe(
-        userId,
-        `Hello${name ? ` ${name}` : ""}, you have successfully logged in to CollabSkool.`,
-      );
-    } catch (error) {
-      console.log(
-        `[Notification Warning] Failed to send login notification for user=${userId}: ${
           (error as Error)?.message || error
         }`,
       );
@@ -552,13 +533,6 @@ export class UserController {
         String(owner._id),
         fcmToken,
       );
-      await UserController.sendLoginActivityNotificationSafe(
-        String(owner._id),
-        derivedRole,
-        [owner.firstName, owner.lastName].filter(Boolean).join(" ") ||
-          owner.username ||
-          owner.email,
-      );
 
       const safeOwner = UserController.buildUserResponse({
         ...owner.toObject(),
@@ -683,14 +657,6 @@ export class UserController {
             user.username ||
             user.email,
         );
-      } else {
-        await UserController.sendLoginActivityNotificationSafe(
-          userId,
-          user.role,
-          [user.firstName, user.lastName].filter(Boolean).join(" ") ||
-            user.username ||
-            user.email,
-        );
       }
 
       // Link social account record
@@ -796,7 +762,7 @@ export class UserController {
         message: `Dear Customer, your OTP for COLLABSKOOL PRIVATE LIMITED login is ${otpCode}. Please do not share this OTP with anyone.`,
       });
 
-      console.log(`OTP sent to ${normalizedMobile}: ${otpCode}`);
+      if (config.auth.exposeOtpInResponse) console.log(`OTP sent to ${normalizedMobile}: ${otpCode}`);
       await sendEmail({
         otp: otpCode,
         to: user?.email,
@@ -2243,91 +2209,6 @@ export class UserController {
     }
   }
 
-  private static async sendOtpVerificationNotificationSafe(
-    userId: string,
-    role?: string,
-    name?: string,
-    isNewUser: boolean = false,
-  ) {
-    try {
-      console.log("[Push Notification] Starting OTP verification notification", {
-        userId,
-        role,
-        name,
-        isNewUser,
-        timestamp: new Date().toISOString(),
-      });
-
-      const title = isNewUser ? "Welcome! Account Created" : "Login Successful";
-      const message = isNewUser
-        ? `Your ${role} account has been created successfully. Welcome to our platform!`
-        : `You have successfully logged in to your ${role} account. If this wasn't you, please secure your account immediately.`;
-
-      console.log("[Push Notification] Fetching user data for notification sender", {
-        userId,
-      });
-
-      // Fetch the user to verify they exist and get their full data
-      const userDoc = await User.findById(userId).lean();
-      if (!userDoc) {
-        console.log("[Push Notification] User not found", { userId });
-        return;
-      }
-
-      console.log("[Push Notification] User found, preparing to send notification", {
-        userId,
-        userRole: userDoc.role,
-        deviceTokensCount: userDoc.deviceTokens?.length || 0,
-        fcmTokenPresent: !!userDoc.fcmToken,
-      });
-
-      // Import NotificationService from notification.service
-      const { NotificationService } = await import(
-        "../../services/notification.service"
-      );
-
-      console.log("[Push Notification] Calling NotificationService.send()", {
-        userId,
-        title,
-        message,
-        notificationType: isNewUser ? "account_created" : "account_login",
-      });
-
-      const result = await NotificationService.send(
-        {
-          type: isNewUser ? "account_created" : "account_login",
-          toUserId: userId,
-          toRole: (role as any) || userDoc.role || "user",
-          title,
-          message,
-          fromUser: {
-            _id: userId, // System notification from the user themselves
-            role: (role as any) || userDoc.role || "user",
-          },
-        }
-      );
-
-      console.log("[Push Notification] OTP verification notification sent successfully", {
-        userId,
-        role,
-        name,
-        isNewUser,
-        notificationId: result?._id,
-        timestamp: new Date().toISOString(),
-      });
-    } catch (error) {
-      console.log("[Push Notification ERROR] Failed to send OTP verification notification", {
-        userId,
-        role,
-        name,
-        isNewUser,
-        error: (error as Error).message,
-        errorStack: (error as Error).stack,
-        timestamp: new Date().toISOString(),
-      });
-    }
-  }
-
   /**
    * NEW FLOW: Generate OTP for login/signup with role
    * POST /user/auth/send-otp
@@ -2348,7 +2229,8 @@ export class UserController {
 
       return res.status(200).json(
         new ApiResponse(200, {
-          otpCode: result.otpCode, // Remove in production, only for demo
+          // Only exposed when EXPOSE_OTP_IN_RESPONSE=true and NODE_ENV != production (see config.auth)
+          ...(config.auth.exposeOtpInResponse ? { otpCode: result.otpCode } : {}),
           message: result.message,
         }),
       );
@@ -2415,34 +2297,16 @@ export class UserController {
 
         await UserController.attachFcmTokenIfProvided(authUserId, fcmToken);
 
+        // Welcome (in-app + push + SMS) only for a brand-new account; a normal login sends nothing.
         if (result.isNewUser) {
-          console.log("[OTP Auth] Sending account created notification (email/SMS)");
+          console.log("[OTP Auth] Sending account created notification");
           await UserController.sendAccountCreatedNotificationSafe(
             authUserId,
             result.user?.role,
-            result.user?.name || result.user?.fullName || result.user?.email,
-          );
-        } else {
-          console.log("[OTP Auth] Sending login activity notification (email/SMS)");
-          await UserController.sendLoginActivityNotificationSafe(
-            authUserId,
-            result.user?.role,
-            result.user?.name || result.user?.fullName || result.user?.email,
+            [result.user?.firstName, result.user?.lastName].filter(Boolean).join(" ") ||
+              result.user?.name || result.user?.fullName || result.user?.email,
           );
         }
-
-        console.log("[OTP Auth] Sending push notification for OTP verification", {
-          userId: authUserId,
-          isNewUser: result.isNewUser,
-        });
-
-        // Send push notification for OTP verification
-        await UserController.sendOtpVerificationNotificationSafe(
-          authUserId,
-          result.user?.role,
-          result.user?.name || result.user?.fullName || result.user?.email,
-          result.isNewUser,
-        );
 
         console.log("[OTP Auth] All notifications sent successfully", {
           userId: authUserId,

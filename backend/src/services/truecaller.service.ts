@@ -5,7 +5,7 @@ import { Request, Response } from "express";
 import { User } from "../modals/user.model";
 
 const TRUECALLER_API_KEY =
-  process.env.TRUECALLER_API_KEY || "0HLkO69578bba1f9547cca73489c01e690850";
+  process.env.TRUECALLER_API_KEY || "";
 const TRUECALLER_BASE_URL = "https://api4.truecaller.com/v1";
 
 export class TruecallerService {

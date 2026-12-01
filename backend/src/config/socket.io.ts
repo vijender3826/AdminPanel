@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import { config } from "./config";
+import { isOriginAllowed } from "../middlewares/corsMiddleware";
 import { Application } from "express";
 import { Server, Socket } from "socket.io";
 import { Server as HttpServer } from "http";
@@ -464,7 +465,11 @@ export const configureSocket = async (
 ): Promise<void> => {
   const io = new Server(httpServer, {
     cors: {
-      origin: config.frontendUrl,
+      origin: (origin, callback) =>
+        callback(
+          null,
+          !origin || origin === config.frontendUrl || isOriginAllowed(origin),
+        ),
       methods: ["GET", "POST"],
       credentials: true,
     },

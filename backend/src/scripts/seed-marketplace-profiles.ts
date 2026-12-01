@@ -11,7 +11,8 @@ import Videographer from "../modals/videographer.model";
 import Brand from "../modals/brand.model";
 
 const SEED_EMAIL_PREFIX = /^seed\.marketplace\./i;
-const DEFAULT_PASSWORD = "Collab@123";
+const DEFAULT_PASSWORD = process.env.SEED_DEFAULT_PASSWORD || "";
+if (!DEFAULT_PASSWORD) throw new Error("Set SEED_DEFAULT_PASSWORD in backend/.env");
 const UserModel = User as any;
 const InfluencerModel = Influencer as any;
 const VideographerModel = Videographer as any;

@@ -1,13 +1,14 @@
-import path from "path";
 import admin from "firebase-admin";
-import { readFileSync, existsSync } from "fs";
+import { config } from "../config/config";
+import { loadServiceAccount } from "../config/serviceAccount";
 
 /**
  * Initialize Firebase Admin SDK for sending push notifications
  * with robust error handling and environment-aware logging.
  */
 function initializeFirebaseAdmin() {
-  if (admin.apps.length > 0) {
+  // Check the DEFAULT app only: a named "storage" app (Firebase Storage, other project) may already exist.
+  if (admin.apps.some((a) => a?.name === "[DEFAULT]")) {
     if (process.env.NODE_ENV !== "production") {
       console.log("ℹ️ Firebase Admin already initialized");
     }
@@ -15,18 +16,17 @@ function initializeFirebaseAdmin() {
   }
 
   try {
-    const serviceAccountPath = path.resolve(
-      __dirname,
-      "../config/firebase-service-account.json"
-    );
+    const { serviceAccountBase64, serviceAccountPath } = config.notification.firebase;
+    const serviceAccount = loadServiceAccount({
+      base64: serviceAccountBase64,
+      filePath: serviceAccountPath,
+    });
 
-    if (!existsSync(serviceAccountPath)) {
+    if (!serviceAccount) {
       throw new Error(
-        `Firebase service account file not found at ${serviceAccountPath}`
+        "Firebase service account not configured (set FIREBASE_SERVICE_ACCOUNT or FIREBASE_SERVICE_ACCOUNT_BASE64)"
       );
     }
-
-    const serviceAccount = JSON.parse(readFileSync(serviceAccountPath, "utf-8"));
 
     if (!serviceAccount?.project_id) {
       throw new Error(

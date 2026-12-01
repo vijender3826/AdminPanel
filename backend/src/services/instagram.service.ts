@@ -136,6 +136,104 @@ export class InstagramService {
     return this.normalizeUsername(username);
   }
 
+  // ---------------------------------------------------------------------------
+  // Recent posts via Meta Business Discovery API
+  // ---------------------------------------------------------------------------
+
+  private static readonly GRAPH_API = "https://graph.facebook.com/v19.0";
+  private static igBusinessAccountId: string | null = null;
+
+  /** CollabSkool's own IG business account ID (resolved once from the Page token). */
+  private static async getOwnIgBusinessAccountId(): Promise<string> {
+    if (this.igBusinessAccountId) return this.igBusinessAccountId;
+    if (!config.instagram.graphAccessToken) {
+      throw new Error("Instagram Graph access token is not configured");
+    }
+    const fromEnv = process.env.INSTAGRAM_BUSINESS_ACCOUNT_ID?.trim();
+    if (fromEnv) {
+      this.igBusinessAccountId = fromEnv;
+      return fromEnv;
+    }
+    const response = await axios.get(`${this.GRAPH_API}/me`, {
+      params: {
+        fields: "instagram_business_account",
+        access_token: config.instagram.graphAccessToken,
+      },
+      timeout: this.API_TIMEOUT,
+    });
+    const id = response.data?.instagram_business_account?.id;
+    if (!id) {
+      throw new Error("No Instagram business account linked to the configured Page token");
+    }
+    this.igBusinessAccountId = String(id);
+    return this.igBusinessAccountId;
+  }
+
+  /**
+   * Latest public posts of a Business/Creator Instagram account.
+   *
+   * Requirements (Meta): the CollabSkool Meta app needs Business Discovery
+   * access (Graph error #10 "Application does not have permission" otherwise),
+   * and the target must be a Business or Creator account — personal accounts
+   * are not returned by Meta.
+   */
+  static async fetchRecentMedia(username: string, limit = 12) {
+    const handle = this.normalizeUsername(username);
+    if (!handle) throw new Error("Instagram username is required");
+    const igId = await this.getOwnIgBusinessAccountId();
+    const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 25);
+    const fields =
+      `business_discovery.username(${handle}){` +
+      `media.limit(${safeLimit}){id,media_type,media_url,thumbnail_url,permalink,caption,like_count,comments_count,timestamp}}`;
+
+    try {
+      const response = await axios.get(`${this.GRAPH_API}/${igId}`, {
+        params: { fields, access_token: config.instagram.graphAccessToken },
+        timeout: this.API_TIMEOUT,
+      });
+      const items: any[] = response.data?.business_discovery?.media?.data ?? [];
+      return items
+        .filter((m) => m?.id)
+        .map((m) => ({
+          id: String(m.id),
+          mediaType: m.media_type,
+          mediaUrl: m.media_url,
+          thumbnailUrl: m.thumbnail_url,
+          permalink: m.permalink,
+          caption: typeof m.caption === "string" ? m.caption.slice(0, 500) : undefined,
+          likeCount: typeof m.like_count === "number" ? m.like_count : undefined,
+          commentsCount: typeof m.comments_count === "number" ? m.comments_count : undefined,
+          timestamp: m.timestamp ? new Date(m.timestamp) : undefined,
+        }));
+    } catch (error: any) {
+      const graphError = error?.response?.data?.error;
+      throw new Error(
+        graphError
+          ? `Meta Graph error ${graphError.code}: ${graphError.message}`
+          : error?.message || "Failed to fetch Instagram posts",
+      );
+    }
+  }
+
+  /**
+   * `$set` fields for refreshing stored posts. Never throws: on failure the
+   * previous posts are kept and the reason is stored in `recentMediaError`.
+   */
+  static async buildRecentMediaUpdate(username: string): Promise<Record<string, any>> {
+    try {
+      const media = await this.fetchRecentMedia(username);
+      return {
+        "platforms.instagram.recentMedia": media,
+        "platforms.instagram.recentMediaFetchedAt": new Date(),
+        "platforms.instagram.recentMediaError": null,
+      };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.warn(`[Instagram Service] Recent posts unavailable for @${username}: ${message}`);
+      return { "platforms.instagram.recentMediaError": message };
+    }
+  }
+
   static async findInfluencerByInstagramUsername(username: string) {
     const normalizedUsername = this.normalizeUsername(username);
 

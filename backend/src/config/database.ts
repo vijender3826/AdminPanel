@@ -41,8 +41,9 @@ const connectDB = async () => {
     // This handles the E11000 duplicate key error for email: null
     try {
       const userCollection = mongoose.connection.collection("users");
-      const indexes = await userCollection.getIndexes();
-      if (indexes.email_1) {
+      const indexes = await userCollection.indexes();
+      const emailIndex = indexes.find((i) => i.name === "email_1");
+      if (emailIndex && !emailIndex.sparse) {
         logger.info("🔄 Rebuilding email index (sparse unique)...");
         await userCollection.dropIndex("email_1");
         logger.info("✅ Old email index dropped");
@@ -75,7 +76,7 @@ const connectDB = async () => {
     });
   } catch (err: any) {
     logger.error(`❌ Database connection failed: ${err.message}`.red);
-    process.exit(1);
+    throw err; // server.ts exits the process; the Vercel handler returns 503 and retries on the next request
   }
 };
 

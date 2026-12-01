@@ -9,7 +9,7 @@ interface EmailPayload {
 }
 
 export async function sendEmail({ to, otp, userName = "User" }: EmailPayload) {
-  const senderName = "Notification Service";
+  const senderName = "CollabSkool";
   const senderEmail = config.email.user;
 
   if (!to || !otp) {

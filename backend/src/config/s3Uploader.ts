@@ -7,7 +7,96 @@ import {
   DeleteObjectCommand,
   PutObjectCommandInput,
 } from "@aws-sdk/client-s3";
+import admin from "firebase-admin";
 import { config } from "../config/config";
+import { loadServiceAccount } from "./serviceAccount";
+
+/**
+ * Firebase Storage bucket (STORAGE_PROVIDER=firebase). Uses its own named firebase-admin app,
+ * because the bucket lives in a different Firebase project than the FCM (push) default app.
+ * Returns null (=> local uploads) when the bucket or service-account file is not configured.
+ */
+const firebaseBucket = (() => {
+  const { provider, firebase } = config.storage;
+  if (provider !== "firebase") return null;
+  try {
+    const serviceAccount = loadServiceAccount({
+      base64: firebase.serviceAccountBase64,
+      filePath: firebase.serviceAccountPath,
+    });
+    if (!firebase.bucket || !serviceAccount) {
+      console.log(
+        "⚠️ STORAGE_PROVIDER=firebase but bucket/service account missing -> uploads stored locally"
+      );
+      return null;
+    }
+    const APP_NAME = "storage";
+    const app =
+      admin.apps.find((a) => a?.name === APP_NAME) ||
+      admin.initializeApp(
+        {
+          credential: admin.credential.cert(serviceAccount),
+          storageBucket: firebase.bucket,
+        },
+        APP_NAME
+      );
+    console.log(`✅ Firebase Storage enabled -> ${firebase.bucket}`);
+    return app.storage().bucket();
+  } catch (error: any) {
+    console.log("❌ Firebase Storage init failed -> uploads stored locally:", error?.message || error);
+    return null;
+  }
+})();
+
+const firebasePublicUrl = (bucketName: string, key: string) =>
+  `https://storage.googleapis.com/${bucketName}/${key.split("/").map(encodeURIComponent).join("/")}`;
+
+/** Accepts a storage key, a full Firebase/GCS URL, or the part after ".com/" (legacy callers). */
+const firebaseKeyFrom = (keyOrUrl: string) => {
+  let s = keyOrUrl.split("?")[0];
+  const marker = s.match(/\/o\/(.+)$/); // firebasestorage.googleapis.com/v0/b/<bucket>/o/<key>
+  if (marker) return decodeURIComponent(marker[1]);
+  const bucketName = firebaseBucket?.name || "";
+  const idx = bucketName ? s.indexOf(`${bucketName}/`) : -1;
+  if (idx >= 0) s = s.slice(idx + bucketName.length + 1);
+  return decodeURIComponent(s.replace(/^\/+/, ""));
+};
+
+const uploadToFirebase = async (
+  fileBuffer: Buffer,
+  folder: string,
+  ext: string,
+  contentType: string,
+  opts?: { cacheControl?: string; contentDisposition?: string; metadata?: Record<string, string> }
+) => {
+  const bucket = firebaseBucket!;
+  const key = `collabskool/${folder}/${uuid()}${ext}`;
+  const file = bucket.file(key);
+  const downloadToken = uuid();
+  try {
+    await file.save(fileBuffer, {
+      resumable: false,
+      contentType,
+      metadata: {
+        cacheControl: opts?.cacheControl ?? "public, max-age=31536000",
+        contentDisposition: opts?.contentDisposition ?? "inline",
+        metadata: { ...(opts?.metadata || {}), firebaseStorageDownloadTokens: downloadToken },
+      },
+    });
+  } catch (error: any) {
+    console.error("❌ Firebase Storage upload failed:", error?.message || error);
+    throw new Error(`Firebase Storage upload failed: ${error?.message || "Unknown error"}`);
+  }
+
+  try {
+    // Same approach as the OyeCam backend: public object + plain GCS URL
+    await file.makePublic();
+    return firebasePublicUrl(bucket.name, key);
+  } catch {
+    // Bucket with uniform access (no per-object ACLs) -> Firebase download-token URL
+    return `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(key)}?alt=media&token=${downloadToken}`;
+  }
+};
 
 const s3 =
   config.s3.enabled && config.s3.accessKeyId
@@ -51,6 +140,12 @@ export const uploadToS3 = async (
 ): Promise<string> => {
   const ext = (path.extname(originalname) || ".bin").toLowerCase();
 
+  if (firebaseBucket) {
+    const url = await uploadToFirebase(fileBuffer, folder, ext, getContentType(ext), opts);
+    if (config.env !== "production") console.log(`✅ Uploaded to Firebase Storage -> ${url}`);
+    return url;
+  }
+
   if (!config.s3.enabled || !s3) {
     return uploadLocally(fileBuffer, originalname, folder);
   }
@@ -89,6 +184,20 @@ export const uploadToS3 = async (
 };
 
 export const deleteFromS3 = async (key: string): Promise<void> => {
+  if (firebaseBucket) {
+    const objectKey = firebaseKeyFrom(key);
+    // The bucket is shared with other apps (OyeCam): only ever delete our own objects.
+    if (!objectKey || !objectKey.startsWith("collabskool/")) return;
+    try {
+      await firebaseBucket.file(objectKey).delete({ ignoreNotFound: true });
+      if (config.env !== "production") console.log(`🗑️ Deleted from Firebase Storage -> ${objectKey}`);
+    } catch (error: any) {
+      console.log("🛑 Firebase Storage delete failed:", error?.message || error);
+      throw new Error("Failed to delete file from storage.");
+    }
+    return;
+  }
+
   if (!config.s3.enabled || !s3) {
     return;
   }

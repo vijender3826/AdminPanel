@@ -188,12 +188,11 @@ export class AppleIapService {
     }
 
     // 4. Verify Bundle Identifier
-    const allowedBundleId =
-      process.env.APPLE_BUNDLE_ID || (config as any).appleIap?.bundleId || "com.collabskool";
-    if (
-      decoded.bundleId !== allowedBundleId &&
-      !decoded.bundleId?.startsWith("com.collabskool")
-    ) {
+    const allowedBundleId = (config as any).appleIap?.bundleId || "";
+    if (!allowedBundleId) {
+      throw new ApiError(500, "APPLE_BUNDLE_ID is not configured");
+    }
+    if (decoded.bundleId !== allowedBundleId) {
       throw new ApiError(400, `Invalid bundle identifier: ${decoded.bundleId}`);
     }
 
