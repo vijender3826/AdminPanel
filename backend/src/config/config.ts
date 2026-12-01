@@ -134,6 +134,26 @@ export const config = {
     webhookVerifyToken:
       process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN || "",
     graphAccessToken: process.env.INSTAGRAM_GRAPH_ACCESS_TOKEN || "",
+    // "Instagram API with Instagram Login" (creator connects their own account via OAuth).
+    // Meta Developer dashboard -> your app -> Instagram -> API setup with Instagram login.
+    appId: process.env.INSTAGRAM_APP_ID || "",
+    appSecret: process.env.INSTAGRAM_APP_SECRET || "",
+    // Must exactly match a "Valid OAuth Redirect URI" in the Meta dashboard. Public HTTPS URL.
+    oauthRedirectUri:
+      process.env.INSTAGRAM_OAUTH_REDIRECT_URI ||
+      (process.env.APP_BASE_URL
+        ? `${process.env.APP_BASE_URL.replace(/\/$/, "")}/api/instagram/oauth/callback`
+        : ""),
+    oauthScopes: (
+      process.env.INSTAGRAM_OAUTH_SCOPES ||
+      "instagram_business_basic,instagram_business_manage_insights"
+    )
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean),
+    graphVersion: process.env.INSTAGRAM_GRAPH_VERSION || "v23.0",
+    // Where the browser is sent after the OAuth callback (opens the app).
+    appDeepLink: process.env.INSTAGRAM_APP_DEEP_LINK || "collab://instagram",
   },
 
   s3: {

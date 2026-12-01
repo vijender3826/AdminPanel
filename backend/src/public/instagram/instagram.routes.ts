@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { InstagramController } from "./instagram.controller";
+import { InstagramOAuthController } from "./instagramOAuth.controller";
 import { authenticateToken } from "../../middlewares/authMiddleware";
 
 const router = Router();
@@ -19,6 +20,16 @@ router.get("/webhook", InstagramController.verifyWebhook);
  * Receive Instagram DM webhook events
  */
 router.post("/webhook", InstagramController.handleWebhook);
+
+/**
+ * Instagram Login (OAuth) — creator connects their own account and grants permissions.
+ * Must stay above the "/:username" catch-all.
+ */
+router.get("/oauth/callback", InstagramOAuthController.callback);
+router.get("/oauth/url", authenticateToken, InstagramOAuthController.getAuthorizeUrl);
+router.get("/oauth/status", authenticateToken, InstagramOAuthController.status);
+router.delete("/oauth", authenticateToken, InstagramOAuthController.disconnect);
+router.get("/insights", authenticateToken, InstagramOAuthController.insights);
 
 /**
  * PROTECTED Routes - Require authentication
