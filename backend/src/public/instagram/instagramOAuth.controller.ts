@@ -1,0 +1,124 @@
+import crypto from "crypto";
+import { Request, Response, NextFunction } from "express";
+import ApiResponse from "../../utils/ApiResponse";
+import ApiError from "../../utils/ApiError";
+import { config } from "../../config/config";
+import { InstagramOAuthService } from "../../services/instagramOAuth.service";
+
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/** Small page shown in the browser after Instagram redirects back; it opens the app via deep link. */
+const renderResultPage = (res: Response, ok: boolean, message: string, username?: string) => {
+  const nonce = crypto.randomBytes(16).toString("base64");
+  const params = new URLSearchParams({ status: ok ? "success" : "error" });
+  if (username) params.set("username", username);
+  if (!ok) params.set("message", message);
+  const deepLink = `${config.instagram.appDeepLink}?${params.toString()}`;
+
+  res.setHeader(
+    "Content-Security-Policy",
+    `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; img-src data:`,
+  );
+  res.status(ok ? 200 : 400).type("html").send(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${ok ? "Instagram connected" : "Instagram connection failed"} · CollabSkool</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0c1b23;color:#fff}
+  .card{max-width:360px;margin:24px;padding:32px 24px;border-radius:24px;background:#16242c;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .icon{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:${ok ? "#00c97a" : "#e5484d"}}
+  h1{font-size:20px;margin:0 0 8px} p{margin:0 0 24px;color:#b6c2c9;line-height:1.45}
+  a{display:block;padding:14px;border-radius:14px;background:linear-gradient(90deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;font-weight:600;text-decoration:none}
+  small{display:block;margin-top:14px;color:#7d8b93}
+</style></head><body><div class="card">
+  <div class="icon">${ok ? "&#10003;" : "!"}</div>
+  <h1>${ok ? "Instagram Connected Successfully" : "Couldn't connect Instagram"}</h1>
+  <p>${escapeHtml(message)}</p>
+  <a id="open" href="${escapeHtml(deepLink)}">Return to CollabSkool</a>
+  <small>You can close this window if the app doesn't open automatically.</small>
+</div>
+<script nonce="${nonce}">setTimeout(function(){window.location.href=document.getElementById('open').href;},600);</script>
+</body></html>`);
+};
+
+export class InstagramOAuthController {
+  /** GET /api/instagram/oauth/url — authorize URL for the logged-in user. */
+  static async getAuthorizeUrl(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = (req as any).user?._id;
+      if (!userId) throw new ApiError(401, "Unauthorized");
+      const url = InstagramOAuthService.buildAuthorizeUrl(String(userId));
+      res.status(200).json(new ApiResponse(200, { url, scopes: config.instagram.oauthScopes }, "Instagram login URL"));
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /** GET /api/instagram/oauth/callback — Instagram redirects here (public). */
+  static async callback(req: Request, res: Response) {
+    const { code, state, error, error_reason, error_description } = req.query as Record<string, string | undefined>;
+
+    if (error || !code) {
+      const denied = error_reason === "user_denied" || error === "access_denied";
+      return renderResultPage(
+        res,
+        false,
+        denied
+          ? "You cancelled the Instagram permission request. Connect again whenever you're ready."
+          : error_description || "Instagram did not return an authorization code.",
+      );
+    }
+    if (!state) return renderResultPage(res, false, "Missing login state. Please try connecting again from the app.");
+
+    try {
+      const { profile } = await InstagramOAuthService.handleCallback(code, state);
+      return renderResultPage(
+        res,
+        true,
+        `@${profile.username} is now linked to CollabSkool. You're all set to continue.`,
+        profile.username,
+      );
+    } catch (err: any) {
+      console.error("Instagram OAuth callback failed:", err?.message || err);
+      return renderResultPage(res, false, err?.message || "Something went wrong while connecting Instagram.");
+    }
+  }
+
+  /** GET /api/instagram/oauth/status */
+  static async status(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = (req as any).user?._id;
+      if (!userId) throw new ApiError(401, "Unauthorized");
+      const data = await InstagramOAuthService.getStatus(String(userId));
+      res.status(200).json(new ApiResponse(200, data, "Instagram connection status"));
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /** DELETE /api/instagram/oauth */
+  static async disconnect(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = (req as any).user?._id;
+      if (!userId) throw new ApiError(401, "Unauthorized");
+      await InstagramOAuthService.disconnect(String(userId));
+      res.status(200).json(new ApiResponse(200, { connected: false }, "Instagram disconnected"));
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /** GET /api/instagram/insights?days=7|14|30&refresh=1 */
+  static async insights(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = (req as any).user?._id;
+      if (!userId) throw new ApiError(401, "Unauthorized");
+      const days = Number(req.query.days) || 7;
+      const refresh = req.query.refresh === "1" || req.query.refresh === "true";
+      const data = await InstagramOAuthService.getInsights(String(userId), days, refresh);
+      res.status(200).json(new ApiResponse(200, data, "Instagram insights"));
+    } catch (err) {
+      next(err);
+    }
+  }
+}
