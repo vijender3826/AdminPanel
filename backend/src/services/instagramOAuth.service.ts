@@ -126,8 +126,7 @@ export class InstagramOAuthService {
       response_type: "code",
       scope: config.instagram.oauthScopes.join(","),
       state,
-      // Always show the consent screen so users can (re)grant insights permission.
-      force_reauth: "true",
+      // No force_reauth: if the browser is already logged in to Instagram, the user only taps "Allow".
     });
     return `${IG_AUTHORIZE_URL}?${params.toString()}`;
   }
