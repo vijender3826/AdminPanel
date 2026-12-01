@@ -93,6 +93,7 @@ export class InstagramOAuthController {
           userId: uid,
           message: String(err?.message || err),
           statusCode: err?.statusCode ?? null,
+          details: err?.data ?? null,
           createdAt: new Date(),
         });
       } catch {

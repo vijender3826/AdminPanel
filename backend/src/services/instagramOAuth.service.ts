@@ -35,6 +35,17 @@ const MEDIA_WITH_INSIGHTS = 12;
 const graphUrl = (path: string) =>
   `${IG_GRAPH}/${config.instagram.graphVersion}/${path.replace(/^\//, "")}`;
 
+/** GET on the Instagram Graph: versioned URL first, unversioned if Instagram rejects the request shape. */
+const igGet = async (path: string, opts: { params: Record<string, any>; timeout?: number }) => {
+  try {
+    return await axios.get(graphUrl(path), opts);
+  } catch (err: any) {
+    const code = err?.response?.data?.error?.code;
+    if (code === 190 || err?.response?.status === 401) throw err; // bad token: no point retrying
+    return await axios.get(`${IG_GRAPH}/${path.replace(/^\//, "")}`, opts);
+  }
+};
+
 // ---------------------------------------------------------------- token crypto
 const tokenKey = (): Buffer => {
   const secret = config.instagram.appSecret;
@@ -121,6 +132,23 @@ export class InstagramOAuthService {
     return `${IG_AUTHORIZE_URL}?${params.toString()}`;
   }
 
+  /** Adds safe debugging info to an error (token *type* only — never the token itself). */
+  private static withDiagnostics(
+    err: any,
+    d: { shortToken: string; longToken: string; grantedScopes: string[] },
+  ): ApiError {
+    const kind = (t: string) => `${t.slice(0, 4)}… (len ${t.length})`;
+    const e = err instanceof ApiError ? err : new ApiError(502, String(err?.message || err));
+    (e as any).data = {
+      ...((e as any).data || {}),
+      shortTokenKind: kind(d.shortToken),
+      longTokenKind: d.longToken === d.shortToken ? "same as short (exchange failed)" : kind(d.longToken),
+      grantedScopes: d.grantedScopes,
+      graphVersion: config.instagram.graphVersion,
+    };
+    return e;
+  }
+
   static verifyState(state: string): string {
     try {
       const decoded = jwt.verify(state, config.jwt.secret) as any;
@@ -139,6 +167,7 @@ export class InstagramOAuthService {
 
     // 1) code -> short-lived token
     let shortToken: string;
+    let tokenUserId: string | undefined;
     let grantedScopes: string[] = [];
     try {
       const body = new URLSearchParams({
@@ -154,6 +183,7 @@ export class InstagramOAuthService {
       });
       const row = Array.isArray(data?.data) ? data.data[0] : data;
       shortToken = row?.access_token;
+      tokenUserId = row?.user_id != null ? String(row.user_id) : undefined;
       const perms = row?.permissions;
       grantedScopes = Array.isArray(perms) ? perms : typeof perms === "string" ? perms.split(",") : [];
       if (!shortToken) throw new Error("No access_token in response");
@@ -177,8 +207,20 @@ export class InstagramOAuthService {
       console.warn("Instagram long-lived token exchange failed, using short-lived token:", graphErrorMessage(err));
     }
 
-    // 3) profile
-    const profile = await this.fetchProfile(longToken);
+    // 3) profile — with the long-lived token, and if that fails, with the original short-lived one.
+    let profile: InstagramProfile;
+    try {
+      profile = await this.fetchProfile(longToken, tokenUserId);
+    } catch (errLong: any) {
+      if (longToken === shortToken) throw this.withDiagnostics(errLong, { shortToken, longToken, grantedScopes });
+      try {
+        profile = await this.fetchProfile(shortToken, tokenUserId);
+        longToken = shortToken; // long-lived one is unusable; keep the working token
+        expiresAt = new Date(Date.now() + 60 * 60 * 1000);
+      } catch {
+        throw this.withDiagnostics(errLong, { shortToken, longToken, grantedScopes });
+      }
+    }
 
     // 4) one Instagram account can be linked to only one CollabSkool user
     const takenBy = await SocialAccount.findOne({
@@ -195,30 +237,65 @@ export class InstagramOAuthService {
     return { userId, profile, scopes: grantedScopes };
   }
 
-  static async fetchProfile(token: string): Promise<InstagramProfile> {
-    try {
-      const { data } = await axios.get(graphUrl("me"), {
-        params: {
-          fields:
-            "user_id,username,name,account_type,profile_picture_url,followers_count,follows_count,media_count,biography",
-          access_token: token,
-        },
-        timeout: 15000,
-      });
-      return {
-        igUserId: String(data.user_id || data.id),
-        username: data.username,
-        name: data.name,
-        accountType: data.account_type,
-        profilePictureUrl: data.profile_picture_url,
-        biography: data.biography,
-        followers: num(data.followers_count) ?? undefined,
-        follows: num(data.follows_count) ?? undefined,
-        mediaCount: num(data.media_count) ?? undefined,
-      };
-    } catch (err) {
-      throw new ApiError(isTokenError(err) ? 401 : 502, `Could not read Instagram profile: ${graphErrorMessage(err)}`);
+  /**
+   * Reads the connected account. Instagram's Graph API is picky about node/version/fields per token type,
+   * so try a few equivalent requests and use the first that works; if all fail, the error lists every attempt.
+   */
+  static async fetchProfile(token: string, tokenUserId?: string): Promise<InstagramProfile> {
+    const FULL = "user_id,username,name,account_type,profile_picture_url,followers_count,follows_count,media_count";
+    const BASIC = "user_id,username";
+    const attempts: Array<{ label: string; url: string; fields: string }> = [
+      { label: `${config.instagram.graphVersion}/me`, url: graphUrl("me"), fields: FULL },
+      { label: "me (unversioned)", url: `${IG_GRAPH}/me`, fields: FULL },
+      ...(tokenUserId
+        ? [
+            { label: `${config.instagram.graphVersion}/{user_id}`, url: graphUrl(tokenUserId), fields: FULL },
+            { label: "{user_id} (unversioned)", url: `${IG_GRAPH}/${tokenUserId}`, fields: FULL },
+          ]
+        : []),
+      { label: "me basic", url: `${IG_GRAPH}/me`, fields: BASIC },
+    ];
+
+    const failures: string[] = [];
+    let tokenRejected = false;
+    for (const a of attempts) {
+      try {
+        const { data } = await axios.get(a.url, { params: { fields: a.fields, access_token: token }, timeout: 15000 });
+        if (!data?.username && !data?.user_id && !data?.id) throw new Error("empty profile");
+        // The basic variant has no counts: try to top them up, but don't fail the connection over it.
+        if (a.fields === BASIC) {
+          try {
+            const more = await axios.get(`${IG_GRAPH}/me`, {
+              params: { fields: "followers_count,follows_count,media_count,profile_picture_url,name,account_type", access_token: token },
+              timeout: 15000,
+            });
+            Object.assign(data, more.data || {});
+          } catch {
+            /* optional */
+          }
+        }
+        if (failures.length) console.warn("Instagram profile: succeeded via", a.label, "after", failures);
+        return {
+          igUserId: String(data.user_id || data.id || tokenUserId),
+          username: data.username,
+          name: data.name,
+          accountType: data.account_type,
+          profilePictureUrl: data.profile_picture_url,
+          biography: data.biography,
+          followers: num(data.followers_count) ?? undefined,
+          follows: num(data.follows_count) ?? undefined,
+          mediaCount: num(data.media_count) ?? undefined,
+        };
+      } catch (err) {
+        if (isTokenError(err)) tokenRejected = true;
+        failures.push(`${a.label}: ${graphErrorMessage(err)}`);
+      }
     }
+    throw new ApiError(
+      tokenRejected ? 401 : 502,
+      `Could not read Instagram profile: ${failures[0] ?? "unknown error"}`,
+      { attempts: failures },
+    );
   }
 
   private static async saveConnection(
@@ -375,7 +452,7 @@ export class InstagramOAuthService {
 
     const totalValue = async (metric: string, extra: Record<string, string> = {}) => {
       try {
-        const { data } = await axios.get(graphUrl(`${igId}/insights`), {
+        const { data } = await igGet(`${igId}/insights`, {
           params: { metric, period: "day", metric_type: "total_value", since, until, access_token: token, ...extra },
           timeout: 15000,
         });
@@ -502,7 +579,7 @@ export class InstagramOAuthService {
   private static async fetchMediaWithInsights(igId: string, token: string, errors: string[]) {
     let items: any[] = [];
     try {
-      const { data } = await axios.get(graphUrl(`${igId}/media`), {
+      const { data } = await igGet(`${igId}/media`, {
         params: {
           fields:
             "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count",
@@ -521,7 +598,7 @@ export class InstagramOAuthService {
       const out: Record<string, number | null> = { reach: null, views: null, saved: null, shares: null, total_interactions: null };
       for (const metrics of ["reach,views,saved,shares,total_interactions", "reach,saved,shares", "reach"]) {
         try {
-          const { data } = await axios.get(graphUrl(`${id}/insights`), {
+          const { data } = await igGet(`${id}/insights`, {
             params: { metric: metrics, access_token: token },
             timeout: 15000,
           });
