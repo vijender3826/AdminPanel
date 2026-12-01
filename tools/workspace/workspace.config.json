@@ -1,0 +1,35 @@
+{
+  "repos": [
+    { "dir": "AdminPanel", "url": "https://github.com/vijender3826/AdminPanel.git" },
+    { "dir": "collabskool-app", "url": "https://github.com/vijender3826/collabskool-app.git" }
+  ],
+  "bundle": "AdminPanel/.workspace-secrets/secrets.enc",
+  "maxFileMB": 20,
+  "skip": [
+    "(^|/)node_modules/",
+    "(^|/)\\.next/",
+    "(^|/)dist/",
+    "(^|/)build/",
+    "(^|/)\\.dart_tool/",
+    "(^|/)\\.gradle/",
+    "(^|/)\\.cxx/",
+    "(^|/)Pods/",
+    "(^|/)ephemeral/",
+    "(^|/)\\.flutter-plugins",
+    "(^|/)\\.idea/",
+    "(^|/)(\\.DS_Store|Thumbs\\.db)$",
+    "\\.log$",
+    "\\.tsbuildinfo$",
+    "(^|/)next-env\\.d\\.ts$",
+    "GeneratedPluginRegistrant",
+    "(^|/)ios/Flutter/(Generated\\.xcconfig|flutter_export_environment\\.sh)$",
+    "(^|/)android/(local\\.properties|gradlew|gradlew\\.bat)$",
+    "gradle-wrapper\\.jar$",
+    "^AdminPanel/backend/scripts/demo-media/\\.cache/"
+  ],
+  "skipReasons": {
+    "android/local.properties": "machine-specific SDK paths (Flutter recreates it)",
+    "demo-media/.cache": "downloaded demo photos (seed:demo downloads them again)",
+    "others": "build output / dependencies / generated files (npm install, flutter pub get, build recreate them)"
+  }
+}
