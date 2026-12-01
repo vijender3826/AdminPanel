@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import mongoose from "mongoose";
 import { Request, Response, NextFunction } from "express";
 import ApiResponse from "../../utils/ApiResponse";
 import ApiError from "../../utils/ApiError";
@@ -37,7 +38,7 @@ const renderResultPage = (res: Response, ok: boolean, message: string, username?
   <a id="open" href="${escapeHtml(deepLink)}">Return to CollabSkool</a>
   <small>You can close this window if the app doesn't open automatically.</small>
 </div>
-<script nonce="${nonce}">setTimeout(function(){window.location.href=document.getElementById('open').href;},600);</script>
+${ok ? `<script nonce="${nonce}">setTimeout(function(){window.location.href=document.getElementById('open').href;},900);</script>` : ""}
 </body></html>`);
 };
 
@@ -80,6 +81,23 @@ export class InstagramOAuthController {
       );
     } catch (err: any) {
       console.error("Instagram OAuth callback failed:", err?.message || err);
+      // Keep a trace for debugging (Vercel logs are short-lived). No tokens/secrets are stored.
+      try {
+        let uid: string | null = null;
+        try {
+          uid = InstagramOAuthService.verifyState(state);
+        } catch {
+          /* invalid state */
+        }
+        await mongoose.connection.collection("instagram_oauth_errors").insertOne({
+          userId: uid,
+          message: String(err?.message || err),
+          statusCode: err?.statusCode ?? null,
+          createdAt: new Date(),
+        });
+      } catch {
+        /* logging must never break the response */
+      }
       return renderResultPage(res, false, err?.message || "Something went wrong while connecting Instagram.");
     }
   }
