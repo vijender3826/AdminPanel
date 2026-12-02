@@ -10,6 +10,8 @@ export interface MultiPurposeActionPayload {
   row?: any;
   value?: string | string[];
   status?: string | string[];
+  /** Column key the value belongs to (e.g. "status" or "role"). */
+  field?: string;
 }
 
 export type MultiPurposeProps = {

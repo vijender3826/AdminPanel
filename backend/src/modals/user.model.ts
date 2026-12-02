@@ -89,6 +89,8 @@ export interface IUser extends Document {
   // System (all roles)
   fcmToken?: string;
   status: UserStatus;
+  /** Set when an admin assigns the role; stops role inference from leftover profiles. */
+  roleAssignedAt?: Date;
   lastLoginAt?: Date;
   lastActiveAt?: Date;
   refreshToken?: string;
@@ -200,6 +202,7 @@ const UserSchema = new Schema<IUser>(
       enum: Object.values(UserStatus),
       default: UserStatus.PENDING_VERIFICATION,
     },
+    roleAssignedAt: Date,
     refreshToken: String,
     fcmToken: { type: String, unique: true, sparse: true },
     deviceTokens: { type: [String], default: [] },

@@ -1,8 +1,6 @@
 import React from "react";
-import ItemsPage from "./ItemsPage";
 import DateFilter from "./DateFilter";
 import SearchFilter from "./SearchFilter";
-// import CustomDropdown from "./CustomDropdown";
 import { FilterOption } from "@/hooks/types";
 
 interface FiltersProps {
@@ -19,9 +17,9 @@ interface FiltersProps {
   fetchFilteredData: (params?: Record<string, any>) => void;
 }
 
+/** Search (field + term) and date range. Rows per page lives in the pagination bar. */
 const Filters: React.FC<FiltersProps> = ({
   endDate,
-  paginate,
   searchTerm,
   startDate,
   setEndDate,
@@ -33,28 +31,13 @@ const Filters: React.FC<FiltersProps> = ({
   fetchFilteredData,
 }) => {
   return (
-    <div className="flex flex-wrap gap-4 bg-whiteBg p-2 md:p-4 pt-2.5 rounded-2xl justify-between items-end mb-3">
-      {/* Search Filter */}
+    <div className="card mb-3 flex flex-wrap items-end justify-between gap-3 p-3 md:p-4">
       <SearchFilter
         searchTerm={searchTerm}
         handleSearch={handleSearch}
         setSearchTerm={setSearchTerm}
         filterOptions={filterOptions}
       />
-
-      {/* <CustomDropdown
-        options={[]}
-        label="Status"
-        selectedValue={""}
-        placeholder={"Select"}
-        onChange={() => {}}
-        // hideDropdown={true}
-      /> */}
-
-      {/* Pagination Filter */}
-      <ItemsPage fetchFilteredData={fetchFilteredData} paginate={paginate} />
-
-      {/* Date Range Filter */}
       {!hideDateFilter && (
         <DateFilter
           endDate={endDate}

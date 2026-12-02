@@ -1,30 +1,26 @@
 "use client";
 
-import Link from "next/link";
-
 const Wrapper = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) => {
   return (
-    <div className="bg-infobg pt-[64px] ml-[10%] md:ml-[7%] lg:ml-[17.1%]">
-      <div className="p-1 md:p-3 md:pb-3 min-h-screen flex-1 backdrop-blur-md">
-        {children}
-      </div>
-      <footer className="text-sm text-iconBlack bg-whiteBg py-4 px-4 flex flex-wrap justify-center items-center gap-1 text-center">
-        <span>© {new Date().getFullYear()} </span>
-        <strong className="text-iconBlack">Collab Skool</strong>
-        <span>. Designed with ❤️ by</span>
-        <Link
+    <div className="min-h-screen bg-app pt-16 lg:ml-64">
+      <div className="mx-auto min-h-[calc(100vh-7.5rem)] max-w-[1600px] p-3 md:p-6">{children}</div>
+      <footer className="flex flex-wrap items-center justify-center gap-1 border-t border-line px-4 py-4 text-center text-xs text-soft">
+        <span>© {new Date().getFullYear()}</span>
+        <strong className="text-muted">Collab Skool</strong>
+        <span>· Designed by</span>
+        <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://www.wayone.co.in"
-          className="underline text-cyan-500 font-medium"
+          className="font-medium text-accent hover:underline"
         >
           WayOne
-        </Link>
-        <span>. All rights reserved.</span>
+        </a>
+        <span>· All rights reserved.</span>
       </footer>
     </div>
   );

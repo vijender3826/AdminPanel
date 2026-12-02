@@ -5,11 +5,10 @@ import Modal from "../Modal";
 import { useState } from "react";
 import DataPreview from "./DataPreview";
 import { endpoints } from "@/data/endpoints";
-import { AiOutlineEye } from "react-icons/ai";
 import { Delete, Fetch } from "@/hooks/apiUtils";
 import VisitResponseModal from "../VisitResponseModal";
-import { FiExternalLink, FiMapPin } from "react-icons/fi";
-import { FaEdit, FaTrash, FaTruckLoading } from "react-icons/fa";
+import { FiEdit2, FiExternalLink, FiEye, FiMapPin, FiTrash2 } from "react-icons/fi";
+import { FaTruckLoading } from "react-icons/fa";
 import ConfirmationModal from "@/components/crud/ConfirmationModal";
 
 export enum Status {
@@ -251,7 +250,8 @@ const Actions: React.FC<ActionsProps> = ({
         />
       </Modal>
       <Modal
-        width="w-[90%]"
+        width="w-[95%] max-w-5xl"
+        hidePadding
         isVisible={showViewModal}
         onClose={() => setShowViewModal(false)}
       >
@@ -265,7 +265,7 @@ const Actions: React.FC<ActionsProps> = ({
       {profileRoute && (
         <Link
           href={`${profileRoute}/${row._id}`}
-          className="text-indigo-600 text-base h-fit my-auto hover:scale-125 hover:p-1 mr-1 hover:bg-indigo-100 p-1 rounded transition"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-surface-3 hover:text-indigo-500"
           title="Open profile"
         >
           <FiExternalLink />
@@ -283,7 +283,7 @@ const Actions: React.FC<ActionsProps> = ({
       {type === "Daily Visit" && (
         <button
           onClick={() => handleVisitDetails(row._id)}
-          className="text-cyan-500 text-base h-fit my-auto hover:scale-125 hover:p-1 mr-1 hover:bg-cyan-100 p-1 rounded transition"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-surface-3 hover:text-cyan-500"
           title="View visit responses"
         >
           <FiMapPin />
@@ -292,25 +292,28 @@ const Actions: React.FC<ActionsProps> = ({
       {canEdit && (
         <button
           onClick={() => handleEdit(row._id)}
-          className="text-blue-500 text-sm h-fit my-auto hover:scale-125 hover:p-1 mr-1 hover:bg-blue-100 p-1 rounded transition"
+          title="Edit"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-surface-3 hover:text-sky-500"
         >
-          <FaEdit title="Edit" />
+          <FiEdit2 size={15} />
         </button>
       )}
       {!operationsAllowed?.hidePreview && (
         <button
           onClick={() => handleView(row._id)}
-          className="text-blue-500 text-base h-fit my-auto hover:scale-125 hover:p-1 mr-1 hover:bg-blue-100 p-1 rounded transition"
+          title="View details"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-surface-3 hover:text-accent"
         >
-          <AiOutlineEye title="View Information" />
+          <FiEye size={16} />
         </button>
       )}
       {canDelete && (
         <button
           onClick={() => handleDelete(row._id)}
-          className="text-red-700 text-sm h-fit my-auto hover:scale-125 hover:p-1 hover:bg-red-100 p-1 rounded transition"
+          title="Delete"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-surface-3 hover:text-rose-500"
         >
-          <FaTrash title="Delete" />
+          <FiTrash2 size={15} />
         </button>
       )}
     </>

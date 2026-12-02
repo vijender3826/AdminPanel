@@ -1,10 +1,28 @@
 import { Patch, Put } from "./apiUtils";
 
+/**
+ * Role dropdown on the user tables. The backend creates/approves the role profile, notifies
+ * the user and the app switches to the new role immediately.
+ */
+const updateUserRole = async (data: any): Promise<boolean> => {
+  if (!data?._id) return false;
+  const role = Array.isArray(data?.value) ? data.value.filter(Boolean).pop() : data?.value;
+  if (!role) return false;
+  try {
+    const response: any = await Put(`/api/user/admin/${data._id}`, { role });
+    return response?.success ?? false;
+  } catch (error) {
+    console.log("Error updating user role:", error);
+    return false;
+  }
+};
+
 const updateUserAdminStatus = async (
   scope: string,
   data: any
 ): Promise<boolean> => {
   if (!data?._id) return false;
+  if (data?.field === "role") return updateUserRole(data);
 
   const nextStatus = Array.isArray(data?.status)
     ? data.status.filter(Boolean).pop()
@@ -55,6 +73,7 @@ const updateEntityAdminStatus = async (
 
 const updateUserAdminDirect = async (data: any): Promise<boolean> => {
   if (!data?._id) return false;
+  if (data?.field === "role") return updateUserRole(data);
   const nextStatus = Array.isArray(data?.status)
     ? data.status.filter(Boolean).pop()
     : Array.isArray(data?.value)

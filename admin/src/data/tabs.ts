@@ -271,7 +271,7 @@ export const tabs = [
         icon: FaCheckCircle,
         label: "All Users",
         permission: "viewActiveUsers",
-        pageTitle: "Active Users",
+        pageTitle: "All Users",
         href: "/dashboard/user/all",
       },
       {

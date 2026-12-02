@@ -35,6 +35,7 @@ import enquiryRoutes from "../admin/enquiry/enquiry.routes";
 import contactRoutes from "../admin/contact/contact.routes";
 import instagramRoutes from "../public/instagram/instagram.routes";
 import bankPublicRoutes from "../public/bank/bank.routes";
+import directUploadRoutes from "../public/directUpload/directUpload.routes";
 
 // PUBLIC Routes
 import faqPublicRoutes from "../public/faq/faq.routes";
@@ -101,6 +102,7 @@ router.use("/enquiry", enquiryRoutes);
 router.use("/contact", contactRoutes);
 router.use("/address", addressRoutes);
 router.use("/banks", bankPublicRoutes);
+router.use("/uploads", directUploadRoutes);
 router.use("/support", supportRoutes);
 router.use("/shoutout", shoutoutRoutes);
 router.use("/location", stateCityRoutes);

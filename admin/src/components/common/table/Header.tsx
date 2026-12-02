@@ -1,14 +1,12 @@
-import { FiPlus } from "react-icons/fi";
-import { FaFilter } from "react-icons/fa";
+import { FiPlus, FiRotateCcw } from "react-icons/fi";
 import { debounce } from "@/hooks/general";
-// import { FaUpload } from "react-icons/fa";
-import { useAuth } from "@/context/AuthContext";
 import GenerateExcelButton from "../GenerateExcel";
 
 interface HeaderProps {
   type: string;
   suffix?: string;
   filteredData: any[];
+  totalItems?: number;
   handleAdd: () => void;
   handleReset: () => void;
   handleImport?: () => void;
@@ -18,78 +16,50 @@ interface HeaderProps {
   };
 }
 
+/** Title row of every list page: name, record count and the main actions. */
 const Header: React.FC<HeaderProps> = ({
   type,
   suffix,
   handleAdd,
   handleReset,
   filteredData,
-  // handleImport,
+  totalItems,
   operationsAllowed,
 }) => {
-  const { isDarkMode } = useAuth();
   const displayType = type
     ? type
         .replace(/_/g, " ")
+        .replace(/\badmin\b/i, "")
         .replace(/\b\w/g, (char) => char.toUpperCase())
         .trim()
     : "";
   return (
-    <div className="flex flex-wrap justify-between items-center gap-4 bg-whiteBg p-4 rounded-2xl">
-      {/* Section Title */}
-      <div>
-        <h2 className="text-base font-semibold text-iconBlack">
-          All {displayType}
-          {suffix && (
-            <span className="ml-2 text-sm font-normal text-gray-500">
-              {suffix}
+    <div className="card flex flex-wrap items-center justify-between gap-4 p-4 md:p-5">
+      <div className="min-w-0">
+        <div className="flex items-center gap-2">
+          <h2 className="heading text-lg font-extrabold">{displayType || "Records"}</h2>
+          {typeof totalItems === "number" && (
+            <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-accent">
+              {totalItems}
             </span>
           )}
-        </h2>
-        <p className="text-sm italic text-iconBlack">
-          Manage and monitor all {displayType.toLowerCase()} records
-          efficiently.
+          {suffix && <span className="text-sm font-normal text-soft">{suffix}</span>}
+        </div>
+        <p className="mt-0.5 text-sm text-muted">
+          Search, filter and manage {displayType.toLowerCase() || "records"}.
         </p>
       </div>
-      {/* Action Buttons */}
-      <div className="flex flex-wrap gap-2 items-center">
-        {/* Export to Excel */}
+      <div className="flex flex-wrap items-center gap-2">
         <GenerateExcelButton data={filteredData} />
-
-        {/* <button
-          type="button"
-          onClick={handleImport}
-          className={`flex items-center gap-2 px-4 py-2 text-sm text-white ${isDarkMode ? "bg-infobg" : "bg-primary"
-            } rounded-lg transition hover:opacity-90`}
-        >
-          <FaUpload className="text-sm" />
-          Import Data
-        </button> */}
-
-        {/* Reset Filters Button */}
-        <button
-          type="button"
-          onClick={debounce(handleReset, 1000)}
-          className={`flex items-center gap-2 px-4 py-2 text-sm text-white ${
-            isDarkMode ? "bg-infobg" : "bg-primary"
-          } rounded-lg transition hover:opacity-90`}
-        >
-          <FaFilter className="text-sm" />
-          Clear Filters
+        <button type="button" onClick={debounce(handleReset, 600)} className="btn-ghost">
+          <FiRotateCcw className="text-sm" />
+          Reset
         </button>
-
-        {/* Add Button (Conditional) */}
         {operationsAllowed?.create && (
-          <button
-            type="button"
-            onClick={handleAdd}
-          className={`flex items-center gap-2 px-4 py-2 text-sm text-white ${
-            isDarkMode ? "bg-infobg" : "bg-primary"
-          } rounded-lg transition hover:opacity-90`}
-        >
-          <FiPlus className="text-sm" />
-          Add {displayType}
-        </button>
+          <button type="button" onClick={handleAdd} className="btn-primary">
+            <FiPlus className="text-base" />
+            Add {displayType}
+          </button>
         )}
       </div>
     </div>

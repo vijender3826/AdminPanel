@@ -1,7 +1,7 @@
 "use client";
 
 import ReactDOM from "react-dom";
-import { RxCross1 } from "react-icons/rx";
+import { FiX } from "react-icons/fi";
 
 interface ModalProps {
   width?: string;
@@ -21,33 +21,31 @@ const Modal: React.FC<ModalProps> = ({
   hideCross = false,
 }) => {
   if (!isVisible) return null;
+  const root = typeof document !== "undefined" ? document.getElementById("modal-root") : null;
+  if (!root) return null;
 
   return ReactDOM.createPortal(
-    <div className="fixed inset-0 flex items-center justify-center z-50">
-      <div className="fixed inset-0 bg-black backdrop-blur-md bg-opacity-50"></div>
-      <div
-        className={`bg-opacity-50 backdrop-filter backdrop-blur-lg shadow-lg rounded-xl z-10 relative ${width}`}
-      >
-        <div className="bg-white relative overflow-scroll no-scrollbar max-h-[90vh] rounded-xl">
+    <div className="fixed inset-0 z-[200] flex items-center justify-center p-3">
+      <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm" />
+      <div className={`relative z-10 ${width}`}>
+        <div className="no-scrollbar relative max-h-[90vh] overflow-auto rounded-2xl border border-line bg-surface text-content shadow-pop">
           {!hideCross && (
-            <div className="absolute top-2 right-2 z-30">
-              <RxCross1
-                size={24}
-                className="cursor-pointer text-primary"
-                onClick={onClose}
-              />
-            </div>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={onClose}
+              className="absolute right-3 top-3 z-30 flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-surface-3 hover:text-content"
+            >
+              <FiX size={18} />
+            </button>
           )}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className={hidePadding ? "" : "p-4"}
-          >
+          <div onClick={(e) => e.stopPropagation()} className={hidePadding ? "" : "p-5"}>
             {children}
           </div>
         </div>
       </div>
     </div>,
-    document.getElementById("modal-root") as HTMLElement
+    root,
   );
 };
 

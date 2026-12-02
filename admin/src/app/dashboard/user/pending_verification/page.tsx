@@ -41,13 +41,28 @@ const columns = [
   },
 
   // ROLES
-  { key: "roles", label: "Roles" },
 
   // USER SYSTEM STATUS
   {
     key: "status",
     label: "Account Status",
     sortable: true,
+    isMultiPurpose: true,
+    multiPurposeProps: { type: "label" },
+  },
+  {
+    key: "role",
+    label: "Role",
+    sortable: true,
+    isMultiPurpose: true,
+    multiPurposeProps: {
+      type: "select",
+      options: ["general_user", "influencer", "brand", "videographer"],
+    },
+  },
+  {
+    key: "verificationStatus",
+    label: "Verified",
     isMultiPurpose: true,
     multiPurposeProps: { type: "label" },
   },

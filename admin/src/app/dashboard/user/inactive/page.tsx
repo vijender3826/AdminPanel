@@ -41,6 +41,22 @@ const columns = [
       options: ["active", "inactive", "suspended", "pending_verification"],
     },
   },
+  {
+    key: "role",
+    label: "Role",
+    sortable: true,
+    isMultiPurpose: true,
+    multiPurposeProps: {
+      type: "select",
+      options: ["general_user", "influencer", "brand", "videographer"],
+    },
+  },
+  {
+    key: "verificationStatus",
+    label: "Verified",
+    isMultiPurpose: true,
+    multiPurposeProps: { type: "label" },
+  },
 
   // ACTIVITY
   { key: "lastLoginAt", label: "Last Login", isDateTime: true },
@@ -62,6 +78,7 @@ const filterOptions = [
   { label: "Email", value: "email" },
   { label: "Mobile", value: "mobile" },
   { label: "Account Status", value: "status" },
+  { label: "Role", value: "role" },
 ];
 
 const Page: React.FC = () => {

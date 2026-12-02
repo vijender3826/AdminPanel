@@ -73,6 +73,9 @@ export class InstagramController {
           .status(504)
           .json(new ApiError(504, "Instagram API request timeout"));
       }
+      if (message.startsWith("Couldn't read")) {
+        return res.status(422).json(new ApiError(422, message));
+      }
 
       return res.status(500).json(new ApiError(500, message));
     }

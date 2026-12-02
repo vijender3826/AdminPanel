@@ -108,7 +108,8 @@ export class AuthService {
     if (!user) return UserRole.GENERAL_USER;
 
     const storedRole = this.normalizeRole(user.role);
-    if (storedRole !== UserRole.GENERAL_USER) {
+    // Admin-assigned roles are final (don't re-derive from leftover role profiles).
+    if (storedRole !== UserRole.GENERAL_USER || user.roleAssignedAt) {
       return storedRole;
     }
 

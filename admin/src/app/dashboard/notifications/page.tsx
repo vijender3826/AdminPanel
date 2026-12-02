@@ -8,6 +8,8 @@ import Loader from "@/components/common/Loader";
 import { Fetch, Patch } from "@/hooks/apiUtils";
 import Button from "@/components/common/Button";
 import Wrapper from "@/components/common/Wrapper";
+import NotificationComposer from "@/components/notifications/NotificationComposer";
+import BroadcastHistory from "@/components/notifications/BroadcastHistory";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
@@ -117,6 +119,8 @@ const getTypeIcon = (type: string) => {
 };
 
 const NotificationsPage = () => {
+  const [pageTab, setPageTab] = useState<"send" | "history" | "feed">("send");
+  const [historyKey, setHistoryKey] = useState(0);
   const [loading, setLoading] = useState<boolean>(true);
   const [notifications, setNotifications] = useState<NotificationRecord[]>([]);
   const [pagination, setPagination] = useState<Pagination>({
@@ -300,6 +304,38 @@ const NotificationsPage = () => {
   return (
     <AuthGuard>
       <Wrapper>
+        {/* Tabs: compose a custom notification, see what was sent, or the activity feed */}
+        <div className="mb-5 flex flex-wrap gap-1 rounded-2xl border border-line bg-surface p-1 shadow-card md:w-fit">
+          {(
+            [
+              ["send", "Send notification"],
+              ["history", "Sent history"],
+              ["feed", "Activity feed"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setPageTab(key)}
+              className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                pageTab === key ? "bg-brand text-white shadow" : "text-muted hover:text-content"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {pageTab === "send" && (
+          <NotificationComposer
+            onSent={() => {
+              setHistoryKey((k) => k + 1);
+              setPageTab("history");
+            }}
+          />
+        )}
+        {pageTab === "history" && <BroadcastHistory refreshKey={historyKey} />}
+        {pageTab === "feed" && (
+        <>
         <div className="relative mb-5 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-slate-900 via-indigo-900 to-slate-900 p-6 text-white shadow-2xl">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.08),transparent_35%),radial-gradient(circle_at_80%_0%,rgba(14,165,233,0.15),transparent_30%)]" />
           <div className="relative flex flex-wrap items-start justify-between gap-4">
@@ -802,6 +838,8 @@ const NotificationsPage = () => {
               </button>
             </div>
           </div>
+        )}
+        </>
         )}
       </Wrapper>
     </AuthGuard>

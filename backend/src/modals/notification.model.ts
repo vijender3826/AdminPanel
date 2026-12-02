@@ -78,6 +78,9 @@ export enum NotificationType {
   SHOUTOUT_APPLICATION = "shoutout_application",
   SHOUTOUT_APPLICATION_STATUS = "shoutout_application_status",
   SYSTEM_ALERT = "system_alert", // Important system notifications
+  ACCOUNT_STATUS_UPDATED = "account_status_updated", // Admin changed account status
+  ROLE_UPDATED = "role_updated", // Admin changed the user's role
+  ADMIN_BROADCAST = "admin_broadcast", // Custom notification sent from the admin panel
   GENERAL = "general", // Generic notifications
 }
 
@@ -92,6 +95,12 @@ export interface INotification extends Document {
   type: NotificationType;
   title: string;
   message: string;
+  /** Optional image (custom admin notifications); also sent as the push big picture. */
+  image?: string;
+  /** Extra payload sent with the push (e.g. event, role, status) so the app can react. */
+  data?: Record<string, any>;
+  /** Groups the per-user copies of one admin broadcast. */
+  broadcastId?: string;
   status: NotificationStatus;
   from: INotificationParticipant;
   to: INotificationParticipant;
@@ -143,6 +152,9 @@ const NotificationSchema = new Schema<INotification>(
     },
     title: { type: String, required: true, trim: true },
     message: { type: String, required: true, trim: true },
+    image: { type: String, trim: true },
+    data: { type: Schema.Types.Mixed },
+    broadcastId: { type: String, index: true },
     status: {
       type: String,
       default: NotificationStatus.UNREAD,

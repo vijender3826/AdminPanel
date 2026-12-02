@@ -1,6 +1,6 @@
 import Admin, { AdminRole } from "../modals/admin.model";
 import { config } from "../config/config";
-import { User } from "../modals/user.model";
+import { User, UserRole } from "../modals/user.model";
 import { generateAccessToken } from "../utils/token";
 import jwt, { TokenExpiredError } from "jsonwebtoken";
 import { Request, Response, NextFunction, RequestHandler } from "express";
@@ -31,6 +31,20 @@ interface SalesPersonAuthRequest extends Request {
   };
 }
 
+const APP_USER_ROLES = new Set<string>(Object.values(UserRole));
+
+/**
+ * App-user tokens carry the role from login time. An admin can change the role (or delete
+ * the user) afterwards, so read the current role from the DB to make that effective at once.
+ * Returns null when the user no longer exists. Admin / legacy "user" tokens are untouched.
+ */
+const resolveLiveRole = async (decoded: any): Promise<string | null> => {
+  if (!APP_USER_ROLES.has(String(decoded?.role)) || !decoded?._id) return decoded?.role;
+  const doc = await User.findById(decoded._id).select("role").lean();
+  if (!doc) return null;
+  return (doc as any).role || decoded.role;
+};
+
 export const authenticateToken = async (
   req: Request,
   res: Response,
@@ -46,8 +60,14 @@ export const authenticateToken = async (
 
   try {
     const decoded = jwt.verify(accessToken, config.jwt.secret) as any;
+    const liveRole = await resolveLiveRole(decoded);
+    if (liveRole === null) {
+      return res
+        .status(401)
+        .json({ status: false, message: "Account not found. Please log in again." });
+    }
     (req as AuthenticatedRequest).user = {
-      role: decoded.role,
+      role: liveRole as Role,
       email: decoded.email,
       _id: decoded._id || decoded._id,
     };
@@ -109,11 +129,14 @@ export const authenticateTokenOptional = async (
 
   try {
     const decoded = jwt.verify(accessToken, config.jwt.secret) as any;
-    (req as AuthenticatedRequest).user = {
-      role: decoded.role,
-      email: decoded.email,
-      _id: decoded._id || decoded._id,
-    };
+    const liveRole = await resolveLiveRole(decoded);
+    if (liveRole !== null) {
+      (req as AuthenticatedRequest).user = {
+        role: liveRole as Role,
+        email: decoded.email,
+        _id: decoded._id || decoded._id,
+      };
+    }
   } catch {
     // Ignore invalid tokens on public routes.
   }

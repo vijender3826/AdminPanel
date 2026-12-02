@@ -12,7 +12,6 @@ const columns = [
   { key: "username", label: "User ID", image: true, imageWithKey: "avatar" },
   { key: "firstName", label: "Name", key2: "lastName", sortable: true },
   { key: "email", label: "Email", sortable: true },
-  { key: "roles", label: "Email", sortable: true },
   {
     key2: "mobile",
     label: "Mobile",
@@ -42,6 +41,22 @@ const columns = [
       options: ["active", "inactive", "suspended", "pending_verification"],
     },
   },
+  {
+    key: "role",
+    label: "Role",
+    sortable: true,
+    isMultiPurpose: true,
+    multiPurposeProps: {
+      type: "select",
+      options: ["general_user", "influencer", "brand", "videographer"],
+    },
+  },
+  {
+    key: "verificationStatus",
+    label: "Verified",
+    isMultiPurpose: true,
+    multiPurposeProps: { type: "label" },
+  },
   { key: "bio", label: "Bio" },
   { key: "interests", label: "Interests" },
   { key: "lastActiveAt", label: "Last Active", isDateTime: true },
@@ -58,6 +73,7 @@ const filterOptions = [
   { label: "Email", value: "email" },
   { label: "Mobile", value: "mobile" },
   { label: "Account Status", value: "status" },
+  { label: "Role", value: "role" },
 ];
 
 const Page: React.FC = () => {

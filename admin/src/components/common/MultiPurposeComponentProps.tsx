@@ -4,6 +4,7 @@ import { MultiPurposeActionPayload, MultiPurposeProps } from "@/hooks/types";
 interface MultiPurposeComponentProps extends MultiPurposeProps {
   id: any;
   row?: any;
+  field?: string;
   text: string | number | Array<string | number>;
 }
 
@@ -110,9 +111,39 @@ const capitalize = (str: any) => {
   return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
 };
 
+/** Tailwind "bg-<color>-<shade>" -> soft pill colours that read well in light and dark mode. */
+const toneFor = (bgClass: string) => {
+  const m = bgClass.match(/bg-([a-z]+)-(\d+)/);
+  const color = m?.[1] || "gray";
+  const tones: Record<string, string> = {
+    green: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 ring-emerald-500/30",
+    emerald: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 ring-emerald-500/30",
+    red: "bg-rose-500/15 text-rose-600 dark:text-rose-300 ring-rose-500/30",
+    yellow: "bg-amber-500/15 text-amber-600 dark:text-amber-300 ring-amber-500/30",
+    orange: "bg-orange-500/15 text-orange-600 dark:text-orange-300 ring-orange-500/30",
+    blue: "bg-sky-500/15 text-sky-600 dark:text-sky-300 ring-sky-500/30",
+    indigo: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 ring-indigo-500/30",
+    purple: "bg-violet-500/15 text-violet-600 dark:text-violet-300 ring-violet-500/30",
+    violet: "bg-violet-500/15 text-violet-600 dark:text-violet-300 ring-violet-500/30",
+    gray: "bg-slate-500/15 text-slate-600 dark:text-slate-300 ring-slate-500/30",
+  };
+  return tones[color] || tones.gray;
+};
+
+const ROLE_TONES: Record<string, string> = {
+  General_user: "bg-slate-500",
+  Influencer: "bg-violet-500",
+  Brand: "bg-blue-500",
+  Videographer: "bg-orange-500",
+  Educator: "bg-emerald-500",
+  Verified: "bg-green-500",
+  Not_verified: "bg-red-500",
+};
+
 const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
   id,
   row,
+  field,
   type,
   text,
   onClick,
@@ -122,9 +153,10 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
   placeholder = "--Select--",
   selectedValues,
 }) => {
-  const commonStyles = `px-3 py-1.5 rounded-lg text-white capitalize flex items-center justify-center text-sm font-bold`;
   const displayText = toDisplayString(text);
   const colorKey = capitalize(displayText).split(" ").join("_") || "Default";
+  const tone = toneFor(ROLE_TONES[colorKey] || colorMapping[colorKey] || colorMapping["Default"]);
+  const commonStyles = `inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold capitalize ring-1 ring-inset ${tone}`;
   const normalizedSelectedValues = isMultiple
     ? selectedValues ??
       (Array.isArray(text)
@@ -142,12 +174,9 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
   switch (type) {
     case "label":
       return (
-        <span
-          className={`${commonStyles} ${
-            colorMapping[colorKey] || colorMapping["Default"]
-          }`}
-        >
-          {displayText.split("_").join(" ")}
+        <span className={commonStyles}>
+          <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
+          {displayText === "true" ? "Yes" : displayText === "false" ? "No" : displayText.split("_").join(" ")}
         </span>
       );
 
@@ -156,7 +185,7 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
         <button
           type="button"
           title="Tap to click"
-          className={`${commonStyles} bg-blue-500 w-full text-white cursor-pointer hover:opacity-90`}
+          className={`${commonStyles} w-full cursor-pointer hover:opacity-80`}
           onClick={() =>
             onClick &&
             onClick({
@@ -166,6 +195,7 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
               _id: id,
               value: displayText,
               status: displayText,
+              field,
             } satisfies MultiPurposeActionPayload)
           }
         >
@@ -184,9 +214,7 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
             className={`${
               isMultiple
                 ? "w-full rounded-lg border border-primary bg-white px-3 py-2 text-sm text-iconBlack outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                : `${commonStyles} min-w-full appearance-none outline-none relative pr-8 ${
-                    colorMapping[colorKey] || colorMapping["Default"]
-                  } text-black`
+                : `pill-select ${commonStyles} min-w-full cursor-pointer appearance-none !rounded-lg pr-7 outline-none`
             }`}
             onChange={(event) => {
               if (!onSelectChange) return;
@@ -201,6 +229,7 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
                   text: selected.join(", "),
                   value: selected,
                   status: selected,
+                  field,
                 } satisfies MultiPurposeActionPayload);
               } else {
                 onSelectChange({
@@ -210,6 +239,7 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
                   text: event.target.value,
                   value: event.target.value,
                   status: event.target.value,
+                  field,
                 } satisfies MultiPurposeActionPayload);
               }
             }}
@@ -229,9 +259,11 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
               </option>
             ))}
           </select>
-          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-white">
-            ▼
-          </span>
+          {!isMultiple && (
+            <span className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-[9px] opacity-70">
+              ▼
+            </span>
+          )}
           {isMultiple && (
             <p className="mt-1 text-[10px] uppercase tracking-wide text-gray-400">
               Hold Ctrl/Cmd to select multiple

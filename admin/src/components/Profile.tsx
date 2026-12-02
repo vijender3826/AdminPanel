@@ -15,7 +15,7 @@ import { FaUserShield, FaRegClock } from "react-icons/fa";
 import { HiOutlineBuildingOffice2 } from "react-icons/hi2";
 
 const Profile = () => {
-  const { user, logout, isDarkMode } = useAuth();
+  const { user, logout } = useAuth();
   const [logoutModal, setLogoutModal] = useState(false);
 
   const getStatusColor = (status: string) => {
@@ -42,11 +42,13 @@ const Profile = () => {
       </Modal>
 
       {/* Profile Button */}
-      <button
-        className={`flex items-center gap-2 p-1.5 rounded-full ${
-          isDarkMode ? "bg-iconBlack" : "bg-primary"
-        } text-white font-semibold`}
-      >
+      <button className="flex items-center gap-1.5 rounded-xl border border-line bg-surface-2 py-1 pl-1 pr-2 text-content">
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand text-xs font-bold uppercase text-white">
+          {(user?.username || user?.firstName || user?.email || "A").toString().charAt(0)}
+        </span>
+        <span className="hidden max-w-[120px] truncate text-sm font-semibold md:block">
+          {user?.username || user?.firstName || "Admin"}
+        </span>
         {/* {user?.profileImage ? (
           <Image
             width={100}
@@ -68,12 +70,11 @@ const Profile = () => {
 
       {/* Dropdown Card */}
       <div
-        className={`absolute right-0 mt-1 w-72 rounded-xl shadow-xl border border-gray-200 overflow-hidden ${
-          isDarkMode ? "bg-primary" : "bg-white"
-        } z-50 hidden group-hover:block animate-fadeIn`}
+        className="absolute right-0 pt-2 w-72 z-50 hidden group-hover:block"
       >
+        <div className="rounded-2xl border border-line bg-surface shadow-pop overflow-hidden text-content">
         {/* Header */}
-        <div className="border-b border-gray-200 p-4 flex gap-3 items-center">
+        <div className="border-b border-line p-4 flex gap-3 items-center">
           {user?.profileImage ? (
             <Image
               width={100}
@@ -138,14 +139,15 @@ const Profile = () => {
         </div>
 
         {/* Actions */}
-        <div className="border-t border-gray-200">
+        <div className="border-t border-line">
           <button
             onClick={() => setLogoutModal(true)}
-            className="flex items-center w-full gap-3 px-4 py-2 text-sm text-left text-red-600 font-bold hover:bg-gray-100 transition-colors"
+            className="flex items-center w-full gap-3 px-4 py-2 text-sm text-left text-red-600 font-bold hover:bg-surface-2 transition-colors"
           >
             <IoLogOutOutline className="text-lg text-red-600" />
             Sign out
           </button>
+        </div>
         </div>
       </div>
     </div>

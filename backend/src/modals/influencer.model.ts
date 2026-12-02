@@ -1,3 +1,4 @@
+import { profileStatusNotifier } from "./plugins/profileStatusNotifier";
 import mongoose, { Document, Schema } from "mongoose";
 import { UserRole } from "./user.model";
 
@@ -343,6 +344,9 @@ const InfluencerSchema = new Schema<IInfluencer>(
 InfluencerSchema.index({ userId: 1 }, { unique: true });
 InfluencerSchema.index({ "platforms.instagram.handle": 1 }, { sparse: true });
 InfluencerSchema.index({ niches: 1 });
+
+// Notify the user when an admin changes this profile's status (approved / rejected / …).
+InfluencerSchema.plugin(profileStatusNotifier(UserRole.INFLUENCER));
 
 const Influencer = mongoose.model<IInfluencer>("Influencer", InfluencerSchema);
 export default Influencer;

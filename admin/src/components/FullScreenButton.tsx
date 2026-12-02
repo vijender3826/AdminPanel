@@ -33,13 +33,13 @@ const FullScreenButton = () => {
         {!isFullScreen ? (
           <MdOutlineFullscreen
             onClick={enterFullScreen}
-            className="cursor-pointer text-4xl"
+            className="cursor-pointer text-[34px] rounded-xl border border-line bg-surface-2 p-1.5 text-muted hover:text-accent"
             title="Enter Full Screen"
           />
         ) : (
           <MdOutlineFullscreenExit
             onClick={exitFullScreen}
-            className="cursor-pointer text-4xl"
+            className="cursor-pointer text-[34px] rounded-xl border border-line bg-surface-2 p-1.5 text-muted hover:text-accent"
             title="Exit Full Screen"
           />
         )}

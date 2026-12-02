@@ -33,6 +33,8 @@ interface SendNotificationOptions {
   toRole: UserRole;
   fromUser?: { _id: string; role: UserRole };
   data?: Record<string, string | number | boolean | null | undefined>;
+  /** Public image URL shown in the push (big picture) and in the in-app list. */
+  image?: string;
 }
 
 interface DualNotifyOptions {
@@ -73,6 +75,9 @@ const normalizeNotificationRole = (role?: string): UserRole => {
     case "videographer":
       return UserRole.VIDEOGRAPHER;
     case "admin":
+    case "super_admin":
+    case "sub_admin":
+    case "support_admin":
       return UserRole.ADMIN;
     default:
       return UserRole.GENERAL_USER;
@@ -93,6 +98,30 @@ const shouldPruneFcmToken = (errorCode?: string): boolean => {
   ].includes(errorCode);
 };
 
+/** FCM message body shared by single and multicast sends; adds the big-picture image when given. */
+const buildPushPayload = ({
+  title,
+  message,
+  image,
+  data,
+}: {
+  title: string;
+  message: string;
+  image?: string;
+  data: Record<string, string>;
+}) => ({
+  notification: image ? { title, body: message, imageUrl: image } : { title, body: message },
+  data,
+  android: {
+    priority: "high" as const,
+    ...(image ? { notification: { imageUrl: image } } : {}),
+  },
+  apns: {
+    payload: { aps: { sound: "default", ...(image ? { "mutable-content": 1 } : {}) } },
+    ...(image ? { fcmOptions: { imageUrl: image } } : {}),
+  },
+});
+
 const sendPushToTokens = async ({
   userId,
   tokens,
@@ -101,6 +130,7 @@ const sendPushToTokens = async ({
   type,
   notificationId,
   data,
+  image,
 }: {
   userId: string;
   tokens: string[];
@@ -109,6 +139,7 @@ const sendPushToTokens = async ({
   type: string;
   notificationId: string;
   data?: Record<string, string | number | boolean | null | undefined>;
+  image?: string;
 }) => {
   console.log("[Push Notification] sendPushToTokens called", {
     userId,
@@ -140,6 +171,7 @@ const sendPushToTokens = async ({
     type,
     notificationId,
   };
+  if (image) payloadData.image = image;
 
   if (data) {
     for (const [key, value] of Object.entries(data)) {
@@ -164,10 +196,7 @@ const sendPushToTokens = async ({
     try {
       const response = await messaging.send({
         token: tokens[0],
-        notification: { title, body: message },
-        data: payloadData,
-        android: { priority: "high" },
-        apns: { payload: { aps: { sound: "default" } } },
+        ...buildPushPayload({ title, message, image, data: payloadData }),
       });
 
       console.log("[Push Notification] Single push sent successfully", {
@@ -204,10 +233,7 @@ const sendPushToTokens = async ({
   try {
     const response = await messaging.sendEachForMulticast({
       tokens,
-      notification: { title, body: message },
-      data: payloadData,
-      android: { priority: "high" },
-      apns: { payload: { aps: { sound: "default" } } },
+      ...buildPushPayload({ title, message, image, data: payloadData }),
     });
 
     console.log("[Push Notification] Multicast push sent", {
@@ -264,6 +290,62 @@ const sendPushToTokens = async ({
       timestamp: new Date().toISOString(),
     });
   }
+};
+
+/**
+ * Push one message to many users (admin broadcast). Tokens are sent in FCM multicast chunks
+ * of 500; invalid tokens are pruned. Returns the number of successful deliveries.
+ */
+export const sendBulkPush = async ({
+  users,
+  title,
+  message,
+  image,
+  data,
+}: {
+  users: Array<{ _id: any; fcmToken?: string; deviceTokens?: string[] }>;
+  title: string;
+  message: string;
+  image?: string;
+  data: Record<string, string>;
+}): Promise<number> => {
+  const messaging = getMessaging();
+  if (!messaging) {
+    console.log("[Push Error] Firebase messaging not available - broadcast push skipped");
+    return 0;
+  }
+  const tokenOwner = new Map<string, string>();
+  for (const user of users) {
+    for (const token of collectUserDeviceTokens(user)) tokenOwner.set(token, String(user._id));
+  }
+  const tokens = Array.from(tokenOwner.keys());
+  const payload = buildPushPayload({
+    title: cleanCopy(title),
+    message: cleanCopy(message),
+    image,
+    data: { ...data, ...(image ? { image } : {}) },
+  });
+  let delivered = 0;
+  for (let i = 0; i < tokens.length; i += 500) {
+    const chunk = tokens.slice(i, i + 500);
+    try {
+      const response = await messaging.sendEachForMulticast({ tokens: chunk, ...payload });
+      delivered += response.successCount;
+      await Promise.all(
+        response.responses.map((r, idx) => {
+          const code = (r.error as any)?.code as string | undefined;
+          if (!r.success && shouldPruneFcmToken(code)) {
+            const token = chunk[idx];
+            return removeUserFcmToken(tokenOwner.get(token) as string, token);
+          }
+          return null;
+        }),
+      );
+    } catch (error: any) {
+      console.log("[Push Error] Broadcast chunk failed", { error: error?.message || String(error) });
+    }
+  }
+  return delivered;
 };
 
 export const NotificationService = {
@@ -347,6 +429,8 @@ export const NotificationService = {
         type,
         title,
         message,
+        ...(options.image ? { image: options.image } : {}),
+        ...(options.data ? { data: options.data } : {}),
         to: {
           role: normalizeNotificationRole(toRole),
           model: recipientResolved.model,
@@ -408,6 +492,7 @@ export const NotificationService = {
             message: safeMessage,
             notificationId: notification._id.toString(),
             data: options.data,
+            image: options.image,
           }),
         );
       } else {
@@ -630,10 +715,10 @@ export const getAllNotifications = async (
     const userObjectId = new Types.ObjectId(user._id);
 
     const normalizedRole = normalizeNotificationRole(user.role);
+    // Match on the user id only: an admin can change a user's role, and the user must
+    // still see notifications sent under the previous role.
     const matchStage =
-      normalizedRole === UserRole.ADMIN
-        ? {}
-        : { "to.user": userObjectId, "to.role": normalizedRole };
+      normalizedRole === UserRole.ADMIN ? {} : { "to.user": userObjectId };
 
     const notifications = await Notification.find(matchStage)
       .sort({ createdAt: -1 })
@@ -724,7 +809,6 @@ export const markNotificationRead = async (
       const result = await Notification.updateMany(
         {
           "to.user": userObjectId,
-        "to.role": normalizedRole,
           status: NotificationStatus.UNREAD,
         },
         { $set: { status: NotificationStatus.READ, readAt: new Date() } }
@@ -792,9 +876,7 @@ export const getNotificationStats = async (
 
     const userObjectId = new mongoose.Types.ObjectId(targetUserId);
     const matchStage =
-      targetUserRole === UserRole.ADMIN
-        ? {}
-        : { "to.user": userObjectId, "to.role": targetUserRole };
+      targetUserRole === UserRole.ADMIN ? {} : { "to.user": userObjectId };
 
     const stats = await Notification.aggregate([
       { $match: matchStage },
