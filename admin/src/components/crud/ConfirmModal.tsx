@@ -1,11 +1,14 @@
 "use client";
 
-import {
-  AiOutlineWarning,
-  AiOutlineCheck,
-  AiOutlineClose,
-} from "react-icons/ai";
+import { useState } from "react";
+import { FiAlertTriangle, FiBell, FiCheck } from "react-icons/fi";
 
+const pretty = (v: any) =>
+  String(Array.isArray(v) ? v.filter(Boolean).pop() ?? "" : v ?? "")
+    .replace(/_/g, " ")
+    .trim();
+
+/** Confirmation for inline table changes (status / role selects, action buttons). */
 const ConfirmModal = ({
   data,
   onClose,
@@ -13,35 +16,61 @@ const ConfirmModal = ({
 }: {
   data: any;
   onClose: () => void;
-  handleAction: (data: any) => void;
+  handleAction: (data: any) => void | Promise<void>;
 }) => {
-  return (
-    <div className="w-full text-center flex flex-col items-center gap-4">
-      <div className="text-yellow-500 text-6xl">
-        <AiOutlineWarning />
-      </div>
-      <h2 className="text-2xl font-bold text-gray-800">
-        Are you sure you want to continue?
-      </h2>
-      <p className="text-gray-500 w-2/3 mx-auto">
-        This action might be irreversible. Please confirm if you really want to
-        proceed.
-      </p>
+  const [busy, setBusy] = useState(false);
+  const field = data?.field as string | undefined;
+  const next = pretty(data?.value ?? data?.status);
+  const current = field ? pretty(data?.row?.[field]) : "";
+  const who =
+    [data?.row?.firstName, data?.row?.lastName].filter(Boolean).join(" ") ||
+    data?.row?.username ||
+    data?.row?.name ||
+    "";
+  const isAccountField = field === "role" || field === "status";
 
-      <div className="flex justify-center gap-4 w-full mt-5">
-        <button
-          onClick={() => handleAction(data)}
-          className="flex items-center justify-center gap-2 px-5 py-2.5 text-white bg-green-600 hover:bg-green-700 rounded-lg transition"
-        >
-          <AiOutlineCheck className="text-base" />
-          Confirm
+  return (
+    <div className="flex w-full max-w-md flex-col items-center gap-4 px-2 pt-4 text-center">
+      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-500">
+        <FiAlertTriangle size={26} />
+      </span>
+      <div>
+        <h2 className="text-xl font-extrabold text-content">
+          {field && next ? `Change ${field === "role" ? "role" : field.replace(/([A-Z])/g, " $1").toLowerCase()}?` : "Are you sure?"}
+        </h2>
+        {field && next ? (
+          <p className="mt-2 text-sm text-muted">
+            {who && <b className="text-content">{who}</b>} {who && "· "}
+            <span className="capitalize">{current || "—"}</span> →{" "}
+            <span className="font-bold capitalize text-accent">{next}</span>
+          </p>
+        ) : (
+          <p className="mt-2 text-sm text-muted">Please confirm you want to proceed.</p>
+        )}
+      </div>
+      {isAccountField && (
+        <p className="flex items-center gap-2 rounded-xl bg-accent-soft px-3 py-2 text-xs font-medium text-accent">
+          <FiBell /> The user gets a push notification and the app updates right away.
+        </p>
+      )}
+      <div className="mt-2 flex w-full justify-center gap-3">
+        <button type="button" onClick={onClose} className="btn-ghost min-w-28">
+          Cancel
         </button>
         <button
-          onClick={onClose}
-          className="flex items-center justify-center gap-2 px-5 py-2.5 text-white bg-red-500 hover:bg-red-600 rounded-lg transition"
+          type="button"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            try {
+              await handleAction(data);
+            } finally {
+              setBusy(false);
+            }
+          }}
+          className="btn-primary min-w-28"
         >
-          <AiOutlineClose className="text-base" />
-          Cancel
+          <FiCheck /> {busy ? "Saving…" : "Confirm"}
         </button>
       </div>
     </div>

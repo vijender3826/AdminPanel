@@ -1,3 +1,4 @@
+import { profileStatusNotifier } from "./plugins/profileStatusNotifier";
 import mongoose, { Document, Schema } from "mongoose";
 import { UserRole } from "./user.model";
 
@@ -286,6 +287,9 @@ VideographerSchema.pre("save", async function (next) {
   }
   next();
 });
+
+// Notify the user when an admin changes this profile's status (approved / rejected / …).
+VideographerSchema.plugin(profileStatusNotifier(UserRole.VIDEOGRAPHER));
 
 const Videographer =
   mongoose.models.Videographer ||

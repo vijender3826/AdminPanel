@@ -1,3 +1,4 @@
+import { User } from "../modals/user.model";
 /**
  * Instagram API with Instagram Login (OAuth) — a creator connects their own
  * Instagram professional (Business/Creator) account and grants permissions.
@@ -126,8 +127,7 @@ export class InstagramOAuthService {
       response_type: "code",
       scope: config.instagram.oauthScopes.join(","),
       state,
-      // Always show the consent screen so users can (re)grant insights permission.
-      force_reauth: "true",
+      // No force_reauth: if the browser is already logged in to Instagram, the user only taps "Allow".
     });
     return `${IG_AUTHORIZE_URL}?${params.toString()}`;
   }
@@ -230,7 +230,13 @@ export class InstagramOAuthService {
       userId: { $ne: new mongoose.Types.ObjectId(userId) },
     }).lean();
     if (takenBy) {
-      throw new ApiError(409, `@${profile.username} is already connected to another CollabSkool account.`);
+      // A link left behind by a deleted user must not block the account forever.
+      const ownerExists = await User.exists({ _id: takenBy.userId });
+      if (!ownerExists) {
+        await SocialAccount.deleteOne({ _id: takenBy._id });
+      } else {
+        throw new ApiError(409, `@${profile.username} is already connected to another CollabSkool account.`);
+      }
     }
 
     await this.saveConnection(userId, profile, longToken, expiresAt, grantedScopes);

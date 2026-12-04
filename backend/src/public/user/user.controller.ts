@@ -31,6 +31,13 @@ import { Notification, NotificationType } from "../../modals/notification.model"
 import { sendSMS } from "../../utils/smsService";
 
 const otpService = new CommonService(Otp);
+import {
+  changeUserRole,
+  deleteUserCascade,
+  notifyAccountStatusChanged,
+  verificationForStatus,
+} from "../../services/accountEvents.service";
+
 const userService = new CommonService(User);
 
 const escapeRegExp = (value: string) =>
@@ -786,9 +793,11 @@ export class UserController {
       if (!UserController.isOwnerOrAdmin(req as any, targetId)) {
         return res.status(403).json(new ApiError(403, "Forbidden"));
       }
-      const result = await userService.deleteById(targetId);
+      // Cascade: also removes role profiles, Instagram link, referral code, OTPs… so the same
+      // mobile / Instagram account can sign up again cleanly.
+      const result = await deleteUserCascade(String(targetId));
       if (!result)
-        return res.status(404).json(new ApiError(404, "Failed to delete city"));
+        return res.status(404).json(new ApiError(404, "User not found"));
       return res
         .status(200)
         .json(new ApiResponse(200, result, "Deleted successfully"));
@@ -899,8 +908,16 @@ export class UserController {
         return res.status(404).json(new ApiError(404, "User not found"));
       }
 
+      const previousStatus = existingUser.status;
       existingUser.status = finalStatus;
+      existingUser.verificationStatus = verificationForStatus(finalStatus);
       await existingUser.save();
+      await notifyAccountStatusChanged({
+        userId: String(existingUser._id),
+        status: finalStatus,
+        previousStatus,
+        actor: (req as any).user,
+      });
 
       return res
         .status(200)
@@ -1242,7 +1259,39 @@ export class UserController {
         payload.bankDetails = bankDetails;
       }
 
-      const updatedUser = await userService.updateById(userId, payload);
+      const isAdminRequest = UserController.isAdminRole(req.user?.role);
+      const previousStatus = existingUser.status;
+      if (isAdminRequest && payload.status && payload.status !== previousStatus) {
+        payload.verificationStatus = verificationForStatus(payload.status);
+      }
+
+      let updatedUser = await userService.updateById(userId, payload);
+
+      if (isAdminRequest) {
+        // Role change from the admin panel: profile + notification, applied live in the app.
+        const requestedRole =
+          typeof body.role === "string" ? body.role.trim().toLowerCase() : "";
+        if (requestedRole && requestedRole !== existingUser.role) {
+          if (!Object.values(UserRole).includes(requestedRole as UserRole)) {
+            return res.status(400).json(new ApiError(400, `Invalid role: ${requestedRole}`));
+          }
+          const { user: roleUser } = await changeUserRole({
+            userId: String(userId),
+            role: requestedRole as UserRole,
+            actor: req.user,
+          });
+          updatedUser = roleUser;
+        }
+        if (payload.status && payload.status !== previousStatus) {
+          await notifyAccountStatusChanged({
+            userId: String(userId),
+            status: payload.status,
+            previousStatus,
+            actor: req.user,
+          });
+        }
+      }
+
       const result = UserController.buildUserResponse(updatedUser);
       return res
         .status(200)
@@ -1448,9 +1497,17 @@ export class UserController {
         return res.status(404).json(new ApiError(404, "User not found"));
       }
 
-      // Only update the status field
+      // Only update the status field (+ the verified badge that follows it)
+      const previousStatus = existingUser.status;
       existingUser.status = status as any;
+      existingUser.verificationStatus = verificationForStatus(status);
       await existingUser.save();
+      await notifyAccountStatusChanged({
+        userId: String(existingUser._id),
+        status,
+        previousStatus,
+        actor: req.user,
+      });
 
       return res
         .status(200)
@@ -1558,7 +1615,8 @@ export class UserController {
       let userRole = tokenRole || userDoc.role;
 
       // Additional check: if user has a brand profile but role hasn't been updated, set it to brand
-      if (!userRole || userRole === UserRole.GENERAL_USER) {
+      // (skipped when an admin explicitly assigned the role)
+      if ((!userRole || userRole === UserRole.GENERAL_USER) && !(userDoc as any).roleAssignedAt) {
         const brandProfile = await Brand.findOne({ userId }).lean();
         if (brandProfile) {
           userRole = UserRole.BRAND;
@@ -1688,6 +1746,13 @@ export class UserController {
       const platformSettings = await PlatformPricingSettings.findOne({ key: "global" });
       const subscriptionEnabled = platformSettings?.subscription?.enabled ?? false;
       const notificationPageEnabled = platformSettings?.notificationPage?.enabled ?? true;
+
+      // Account-level fields the app uses for the verified badge. `status` above may be the
+      // role profile's status (approved/pending), so the user account status is sent separately.
+      result.role = userRole || userDoc.role;
+      result.accountStatus = userDoc.status;
+      result.verificationStatus = userDoc.verificationStatus;
+      result.isVerified = userDoc.verificationStatus === "verified";
 
       // Flatten response - add subscriptionEnabled at top level
       result.subscriptionEnabled = subscriptionEnabled;

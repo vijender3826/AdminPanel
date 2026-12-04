@@ -11,6 +11,7 @@
     "seed:marketplace": "ts-node src/scripts/seed-marketplace-profiles.ts",
     "seed:marketplace:shoutout-pricing": "ts-node src/scripts/seed-marketplace-profiles.ts --update-shoutout-pricing",
     "seed:banks": "ts-node scripts/seed-banks.ts",
+    "cleanup:orphans": "ts-node src/scripts/cleanup-orphans.ts",
     "seed:test-users": "ts-node src/scripts/seed-test-users.ts",
     "seed:demo": "ts-node src/scripts/seed-demo-data.ts",
     "seed:demo:clean": "ts-node src/scripts/seed-demo-data.ts --clean",

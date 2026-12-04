@@ -12,7 +12,7 @@ import Pagination from "./table/Pagination";
 import { endpoints } from "@/data/endpoints";
 import { usePathname } from "next/navigation";
 import TicketStatusSummary from "./TicketStatusSummary";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 
 interface TableColumn {
   key: string;
@@ -84,6 +84,12 @@ const TableComponent = <T extends { [key: string]: any }>({
   const [formConfig, setFormConfig] = useState<any>("");
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [filteredData, setFilteredData] = useState<Array<T>>(data ?? []);
+  const [loadingRows, setLoadingRows] = useState(false);
+
+  // fetchFilteredData is memoised once; read the latest filter state through a ref so a page
+  // change doesn't fall back to stale values (e.g. rows-per-page resetting to 10).
+  const latest = useRef({ endDate, startDate, searchTerm, selectedField, sort, activeStatus, paginate });
+  latest.current = { endDate, startDate, searchTerm, selectedField, sort, activeStatus, paginate };
 
   const handleCloseModal = () => {
     setFormConfig("");
@@ -117,6 +123,8 @@ const TableComponent = <T extends { [key: string]: any }>({
   };
 
   const fetchFilteredData = useCallback(async (filterParams: any = {}) => {
+    const { endDate, startDate, searchTerm, selectedField, sort, activeStatus, paginate } =
+      latest.current;
     // Build data object with fallback to existing state
     const data = {
       end: filterParams.end ?? endDate,
@@ -175,6 +183,7 @@ const TableComponent = <T extends { [key: string]: any }>({
     // Fetch data from endpoint
     const fetchEndpoint = endpoints[type]?.url;
     if (fetchEndpoint) {
+      setLoadingRows(true);
       try {
         const response: any = await Fetch(
           fetchEndpoint + id,
@@ -189,6 +198,8 @@ const TableComponent = <T extends { [key: string]: any }>({
         }
       } catch (error) {
         console.log("Error fetching filtered data:", error);
+      } finally {
+        setLoadingRows(false);
       }
     }
     // eslint-disable-next-line
@@ -262,11 +273,12 @@ const TableComponent = <T extends { [key: string]: any }>({
           handleReset={handleReset}
           handleImport={handleImport}
           filteredData={filteredData}
+          totalItems={paginate?.totalItems}
           operationsAllowed={operationsAllowed}
         />
       )}
 
-      <div className="pt-3">
+      <div className={hideHeader ? "" : "pt-3"}>
         {/* Search and Filters */}
         {!hideEverything && (
           <Filters
@@ -288,6 +300,7 @@ const TableComponent = <T extends { [key: string]: any }>({
         <Table
           sort={sort}
           type={type}
+          loading={loadingRows}
           columns={columns}
           setData={setData}
           setPaginate={setPaginate}

@@ -1,3 +1,5 @@
+import { UserRole } from "./user.model";
+import { profileStatusNotifier } from "./plugins/profileStatusNotifier";
 import mongoose, { Document, Schema } from "mongoose";
 
 export interface IBrand extends Document {
@@ -61,6 +63,9 @@ const BrandSchema = new Schema<IBrand>(
   },
   { timestamps: true }
 );
+
+// Notify the user when an admin changes this profile's status (approved / rejected / …).
+BrandSchema.plugin(profileStatusNotifier(UserRole.BRAND));
 
 const Brand = mongoose.model<IBrand>("Brand", BrandSchema);
 export default Brand;

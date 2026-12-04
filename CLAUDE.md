@@ -22,6 +22,7 @@ The Flutter mobile app lives in a separate repo: `collabskool-app` (see its `CLA
 - [docs/04-pending-and-handover.md](docs/04-pending-and-handover.md) — open issues, TODOs, what to get from client/previous agency
 - [docs/05-demo-data-and-test-login.md](docs/05-demo-data-and-test-login.md) — `npm run seed:demo`, demo/test logins, env-only secrets, storage/email/Razorpay setup, Vercel
 - [docs/06-work-on-two-computers.md](docs/06-work-on-two-computers.md) — `tools/workspace/workspace.js save|load`: sync code + encrypted secrets between computers
+- [docs/07-changes-2026-12-02.md](docs/07-changes-2026-12-02.md) — account status/role events, admin custom notifications, cascade delete, direct video upload, admin redesign (light/dark)
 
 ## Run locally (short version)
 ```bash

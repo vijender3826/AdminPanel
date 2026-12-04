@@ -247,3 +247,67 @@ const buildPublicUrl = (key: string) => {
 };
 
 const stripTrailingSlash = (s: string) => s.replace(/\/+$/, "");
+
+/* ------------------------------------------------------------------
+ * Direct (client -> storage) uploads.
+ * Vercel functions reject request bodies over ~4.5 MB, so large files (videos) can't go
+ * through multer there. The app asks for a signed PUT URL, uploads straight to Firebase
+ * Storage, then calls completeDirectUpload() and sends the returned URL to the normal API.
+ * Only available with STORAGE_PROVIDER=firebase; callers fall back to multipart otherwise.
+ * ------------------------------------------------------------------ */
+
+const DIRECT_UPLOAD_FOLDERS = [
+  "influencer/portfolio",
+  "videographer/portfolio",
+  "profile",
+  "chat",
+  "campaign",
+  "shoutout",
+];
+
+export const isDirectUploadAvailable = () => !!firebaseBucket;
+
+export const createDirectUpload = async (originalname: string, folder: string) => {
+  if (!firebaseBucket) return null;
+  if (!DIRECT_UPLOAD_FOLDERS.includes(folder)) {
+    throw new Error(`Folder not allowed for direct upload: ${folder}`);
+  }
+  const ext = (path.extname(originalname || "") || ".bin").toLowerCase();
+  const contentType = getContentType(ext);
+  const key = `collabskool/${folder}/${uuid()}${ext}`;
+  const [uploadUrl] = await firebaseBucket.file(key).getSignedUrl({
+    version: "v4",
+    action: "write",
+    expires: Date.now() + 30 * 60 * 1000,
+    contentType,
+  });
+  return { uploadUrl, method: "PUT", headers: { "Content-Type": contentType }, key, contentType };
+};
+
+/** Makes a directly uploaded object readable and returns its public URL. */
+export const completeDirectUpload = async (key: string) => {
+  if (!firebaseBucket) throw new Error("Direct upload is not available");
+  if (!key || !key.startsWith("collabskool/") || key.includes("..")) {
+    throw new Error("Invalid upload key");
+  }
+  const file = firebaseBucket.file(key);
+  const [exists] = await file.exists();
+  if (!exists) throw new Error("Uploaded file not found");
+  const downloadToken = uuid();
+  await file.setMetadata({
+    cacheControl: "public, max-age=31536000",
+    contentDisposition: "inline",
+    metadata: { firebaseStorageDownloadTokens: downloadToken },
+  });
+  const [meta] = await file.getMetadata();
+  try {
+    await file.makePublic();
+    return { url: firebasePublicUrl(firebaseBucket.name, key), size: Number(meta.size || 0), contentType: meta.contentType };
+  } catch {
+    return {
+      url: `https://firebasestorage.googleapis.com/v0/b/${firebaseBucket.name}/o/${encodeURIComponent(key)}?alt=media&token=${downloadToken}`,
+      size: Number(meta.size || 0),
+      contentType: meta.contentType,
+    };
+  }
+};

@@ -1,677 +1,376 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import dayjs from "dayjs";
+import React, { useMemo, useState } from "react";
+import { toast } from "react-toastify";
 import {
-    FiChevronRight,
-    FiChevronDown,
-    FiCopy,
-    FiSearch,
-    FiEye,
-    FiEyeOff,
-    FiCalendar,
-    FiImage,
-    FiHash,
-    FiType,
-    FiToggleLeft,
-    FiToggleRight,
-    FiList,
-    FiBox,
-    FiLink,
-    FiMail,
-    FiPhone,
-    FiGlobe,
-    FiCode,
-    FiMaximize2,
-    FiAlertCircle,
-    FiZap,
-    FiHeart,
-    FiDatabase,
-    FiLayers,
-    FiClock,
-    FiFileText,
-    FiWifi,
-    FiDollarSign,
-    FiPieChart,
-    FiInfo,
-    FiKey,
-    FiSun,
+  FiCheck,
+  FiChevronDown,
+  FiCode,
+  FiCopy,
+  FiExternalLink,
+  FiMail,
+  FiPhone,
+  FiSearch,
+  FiX,
 } from "react-icons/fi";
-import Image from "next/image";
-import { formatDate } from "@/hooks/general";
+
+/**
+ * Record detail view ("eye" action in every table).
+ * Shows a profile-style header, then the record's fields as readable label/value cards:
+ * dates formatted, booleans as Yes/No, images/videos previewed, links clickable, nested
+ * objects as their own sections and arrays as chips or item cards. Raw JSON stays one click away.
+ */
 
 interface DataPreviewProps {
-    title?: string;
-    maxDepth?: number;
-    enableCopy?: boolean;
-    enableSearch?: boolean;
-    enableFilter?: boolean;
-    data: Record<string, any>;
-    theme?: 'light' | 'dark' | 'glassmorphism';
+  title?: string;
+  data: Record<string, any>;
+  // Kept for compatibility with older callers.
+  maxDepth?: number;
+  enableCopy?: boolean;
+  enableSearch?: boolean;
+  enableFilter?: boolean;
+  theme?: "light" | "dark" | "glassmorphism";
 }
 
-const formatKey = (key: string) =>
-    key
-        .replace(/[_\-]/g, " ")
-        .replace(/([a-z])([A-Z])/g, "$1 $2")
-        .replace(/\b\w/g, (char) => char.toUpperCase());
+const HIDDEN_KEYS = new Set([
+  "__v",
+  "password",
+  "refreshToken",
+  "fcmToken",
+  "deviceTokens",
+  "accessToken",
+  "instagramVerifyKey",
+  "otp",
+]);
 
-const detectDataType = (value: any) => {
-    if (value === null || value === undefined) return 'null';
-    if (typeof value === 'boolean') return 'boolean';
-    if (typeof value === 'number') return Number.isInteger(value) ? 'integer' : 'float';
-    if (typeof value === 'string') {
-        // URL detection
-        if (/^https?:\/\//.test(value)) return 'url';
-        // Email detection
-        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'email';
-        // Phone detection
-        if (/^[\+]?[1-9][\d]{0,15}$/.test(value.replace(/[\s\-\(\)]/g, ''))) return 'phone';
-        // Date detection (enhanced with dayjs)
-        if (isValidDate(value)) return 'date';
-        // Image detection
-        if (/\.(jpeg|jpg|gif|png|webp|svg|bmp|tiff)$/i.test(value)) return 'image';
-        // JSON string detection
-        try {
-            JSON.parse(value);
-            return 'json';
-        } catch { }
-        // Base64 detection
-        if (/^data:/.test(value)) return 'base64';
-        // UUID detection
-        if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) return 'uuid';
-        // HTML detection
-        if (/<[^>]+>/.test(value)) return 'html';
-        // Credit card detection
-        if (/^\d{4}\s?\d{4}\s?\d{4}\s?\d{4}$/.test(value)) return 'creditcard';
-        // IP address detection
-        if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(value)) return 'ip';
-        // Color hex detection
-        if (/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(value)) return 'color';
-        // Large text detection
-        if (value.length > 200) return 'longtext';
-        return 'string';
-    }
-    if (Array.isArray(value)) return 'array';
-    if (typeof value === 'object') return 'object';
-    if (typeof value === 'function') return 'function';
-    return 'unknown';
+const IMAGE_KEYS = ["avatar", "image", "profilePicture", "logo", "profilePic", "heroImage", "thumbnail"];
+const TITLE_KEYS = ["name", "fullName", "companyName", "title", "username"];
+const SUBTITLE_KEYS = ["email", "mobile", "phone", "slug"];
+const BADGE_KEYS = ["status", "role", "verificationStatus", "accountStatus", "type", "isActive"];
+
+const humanize = (key: string) =>
+  key
+    .replace(/[_\-.]/g, " ")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/\bId\b/g, "ID")
+    .replace(/\bUrl\b/g, "URL");
+
+const isObjectId = (v: any) => typeof v === "string" && /^[a-f0-9]{24}$/i.test(v);
+const isUrl = (v: any) => typeof v === "string" && /^https?:\/\//i.test(v);
+const isImageUrl = (v: any) =>
+  isUrl(v) && (/\.(png|jpe?g|gif|webp|avif|svg)(\?|$)/i.test(v) || /firebasestorage|googleusercontent|cdninstagram|fbcdn/i.test(v));
+const isVideoUrl = (v: any) => isUrl(v) && /\.(mp4|mov|webm|m4v)(\?|$)/i.test(v);
+const isEmail = (v: any) => typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const isIsoDate = (v: any) =>
+  typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) && dayjs(v).isValid();
+const isPlainObject = (v: any) => v && typeof v === "object" && !Array.isArray(v);
+const isEmpty = (v: any) =>
+  v === null ||
+  v === undefined ||
+  v === "" ||
+  (Array.isArray(v) && v.length === 0) ||
+  (isPlainObject(v) && Object.keys(v).length === 0);
+
+const copy = async (text: string) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast.success("Copied");
+  } catch {
+    /* ignore */
+  }
 };
 
-const isValidDate = (val: any): boolean => {
-    if (typeof val !== 'string') return false;
-    const date = dayjs(val);
-    return date.isValid() && val.length > 8;
+const pillTone = (value: string) => {
+  const v = value.toLowerCase();
+  if (["active", "approved", "verified", "completed", "accepted", "paid", "true", "success", "read"].includes(v))
+    return "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 ring-emerald-500/30";
+  if (["pending", "pending_verification", "in_progress", "processing", "unread", "draft"].includes(v))
+    return "bg-amber-500/15 text-amber-600 dark:text-amber-300 ring-amber-500/30";
+  if (["inactive", "suspended", "rejected", "cancelled", "failed", "false", "not-verified", "deleted", "expired"].includes(v))
+    return "bg-rose-500/15 text-rose-600 dark:text-rose-300 ring-rose-500/30";
+  return "bg-sky-500/15 text-sky-600 dark:text-sky-300 ring-sky-500/30";
 };
 
-const getTypeIcon = (type: string) => {
-    const iconMap: any = {
-        'string': FiType,
-        'integer': FiHash,
-        'float': FiHash,
-        'boolean': FiToggleLeft,
-        'array': FiList,
-        'object': FiBox,
-        'null': FiAlertCircle,
-        'date': FiCalendar,
-        'image': FiImage,
-        'url': FiLink,
-        'email': FiMail,
-        'phone': FiPhone,
-        'json': FiCode,
-        'base64': FiDatabase,
-        'uuid': FiKey,
-        'html': FiGlobe,
-        'creditcard': FiDollarSign,
-        'ip': FiWifi,
-        'color': FiSun,
-        'longtext': FiFileText,
-        'function': FiZap,
-        'unknown': FiAlertCircle
-    };
-    return iconMap[type] || FiInfo;
-};
+const Pill = ({ children, tone }: { children: React.ReactNode; tone?: string }) => (
+  <span
+    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ring-1 ring-inset ${
+      tone || pillTone(String(children))
+    }`}
+  >
+    {children}
+  </span>
+);
 
-const getTypeColor = (type: string) => {
-    const colorMap: any = {
-        'string': 'text-blue-600 bg-blue-50',
-        'integer': 'text-green-600 bg-green-50',
-        'float': 'text-emerald-600 bg-emerald-50',
-        'boolean': 'text-purple-600 bg-purple-50',
-        'array': 'text-orange-600 bg-orange-50',
-        'object': 'text-indigo-600 bg-indigo-50',
-        'null': 'text-gray-600 bg-gray-50',
-        'date': 'text-pink-600 bg-pink-50',
-        'image': 'text-cyan-600 bg-cyan-50',
-        'url': 'text-blue-700 bg-blue-100',
-        'email': 'text-red-600 bg-red-50',
-        'phone': 'text-yellow-600 bg-yellow-50',
-        'json': 'text-slate-600 bg-slate-50',
-        'base64': 'text-violet-600 bg-violet-50',
-        'uuid': 'text-teal-600 bg-teal-50',
-        'html': 'text-rose-600 bg-rose-50',
-        'creditcard': 'text-amber-600 bg-amber-50',
-        'ip': 'text-sky-600 bg-sky-50',
-        'color': 'text-lime-600 bg-lime-50',
-        'longtext': 'text-stone-600 bg-stone-50',
-        'function': 'text-fuchsia-600 bg-fuchsia-50',
-        'unknown': 'text-gray-600 bg-gray-50'
-    };
-    return colorMap[type] || 'text-gray-600 bg-gray-50';
-};
-
-const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-};
-
-const formatValue = (value: any, type: string) => {
-    switch (type) {
-        case 'date':
-            return dayjs(value).format('MMM DD, YYYY [at] HH:mm');
-        case 'creditcard':
-            return value.replace(/(\d{4})/g, '$1 ').trim();
-        case 'longtext':
-            return value.length > 100 ? value.substring(0, 100) + '...' : value;
-        case 'color':
-            return value.toUpperCase();
-        case 'function':
-            return value.toString().substring(0, 50) + '...';
-        default:
-            return String(value);
-    }
-};
-
-const ValueRenderer = ({ value, type, depth = 0, maxDepth = 3 }: any) => {
-    const [isExpanded, setIsExpanded] = useState(false);
-    const [showFullText, setShowFullText] = useState(false);
-    const [imageError, setImageError] = useState(false);
-
-    const IconComponent = getTypeIcon(type);
-    const colorClass = getTypeColor(type);
-
-    if (value === null || value === undefined) {
-        return (
-            <div className="flex items-center gap-2">
-                <FiAlertCircle className="text-gray-400" size={16} />
-                <span className="text-gray-400 italic font-medium">null</span>
-            </div>
-        );
-    }
-
-    if (type === 'boolean') {
-        return (
-            <div className="flex items-center gap-2">
-                {value ? (
-                    <FiToggleRight className="text-green-600" size={18} />
-                ) : (
-                    <FiToggleLeft className="text-red-600" size={18} />
-                )}
-                <span className={`px-3 py-1 rounded-full text-sm font-bold ${value ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                    }`}>
-                    {value ? 'True' : 'False'}
-                </span>
-            </div>
-        );
-    }
-
-    if (type === 'image') {
-        return (
-            <div className="flex items-center gap-3">
-                <FiImage className="text-cyan-600" size={16} />
-                {!imageError ? (
-                    <div className="relative group">
-                        <Image
-                            width={100}
-                            height={100}
-                            src={value}
-                            alt="Preview"
-                            className="w-24 h-24 object-cover rounded-xl border-2 border-cyan-200 shadow-lg hover:scale-110 transition-transform duration-300 cursor-pointer"
-                            onError={() => setImageError(true)}
-                            onClick={() => window.open(value, '_blank')}
-                        />
-                        <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 rounded-xl transition-all duration-300 flex items-center justify-center">
-                            <FiMaximize2 className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" size={20} />
-                        </div>
-                    </div>
-                ) : (
-                    <div className="w-24 h-24 bg-gray-100 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center">
-                        <FiImage className="text-gray-400" size={24} />
-                    </div>
-                )}
-                <span className="text-sm text-gray-600 font-mono">{value}</span>
-            </div>
-        );
-    }
-
-    if (type === 'url') {
-        return (
-            <div className="flex items-center gap-2">
-                <FiLink className="text-blue-600" size={16} />
-                <a
-                    href={value}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 hover:underline font-medium transition-colors duration-200"
-                >
-                    {value}
-                </a>
-                <button
-                    onClick={() => copyToClipboard(value)}
-                    className="p-1 hover:bg-blue-50 rounded transition-colors duration-200"
-                    title="Copy URL"
-                >
-                    <FiCopy size={14} className="text-blue-600" />
-                </button>
-            </div>
-        );
-    }
-
-    if (type === 'email') {
-        return (
-            <div className="flex items-center gap-2">
-                <FiMail className="text-red-600" size={16} />
-                <a
-                    href={`mailto:${value}`}
-                    className="text-red-600 hover:text-red-800 hover:underline font-medium transition-colors duration-200"
-                >
-                    {value}
-                </a>
-                <button
-                    onClick={() => copyToClipboard(value)}
-                    className="p-1 hover:bg-red-50 rounded transition-colors duration-200"
-                    title="Copy email"
-                >
-                    <FiCopy size={14} className="text-red-600" />
-                </button>
-            </div>
-        );
-    }
-
-    if (type === 'phone') {
-        return (
-            <div className="flex items-center gap-2">
-                <FiPhone className="text-yellow-600" size={16} />
-                <a
-                    href={`tel:${value}`}
-                    className="text-yellow-600 hover:text-yellow-800 hover:underline font-medium transition-colors duration-200"
-                >
-                    {value}
-                </a>
-                <button
-                    onClick={() => copyToClipboard(value)}
-                    className="p-1 hover:bg-yellow-50 rounded transition-colors duration-200"
-                    title="Copy phone"
-                >
-                    <FiCopy size={14} className="text-yellow-600" />
-                </button>
-            </div>
-        );
-    }
-
-    if (type === 'color') {
-        return (
-            <div className="flex items-center gap-3">
-                <div
-                    className="w-8 h-8 rounded-lg border-2 border-gray-300 shadow-sm"
-                    style={{ backgroundColor: value }}
-                />
-                <span className="font-mono text-sm text-gray-700">{value.toUpperCase()}</span>
-                <button
-                    onClick={() => copyToClipboard(value)}
-                    className="p-1 hover:bg-gray-50 rounded transition-colors duration-200"
-                    title="Copy color"
-                >
-                    <FiCopy size={14} className="text-gray-600" />
-                </button>
-            </div>
-        );
-    }
-
-    if (type === 'date') {
-        const date = dayjs(value);
-        return (
-            <div className="flex items-center gap-2">
-                <FiCalendar className="text-pink-600" size={16} />
-                <div className="flex flex-col">
-                    <span className="text-pink-700 font-medium">
-                        {date.format('MMM DD, YYYY')}
-                    </span>
-                    <span className="text-pink-600 text-sm">
-                        {date.format('HH:mm')} • {date && formatDate(date)}
-                    </span>
-                </div>
-            </div>
-        );
-    }
-
-    if (type === 'longtext') {
-        return (
-            <div className="flex items-start gap-2">
-                <FiFileText className="text-stone-600 mt-1" size={16} />
-                <div className="flex-1">
-                    <p className="text-gray-700 leading-relaxed">
-                        {showFullText ? value : value.substring(0, 200) + '...'}
-                    </p>
-                    {value.length > 200 && (
-                        <button
-                            onClick={() => setShowFullText(!showFullText)}
-                            className="text-blue-600 hover:text-blue-800 text-sm font-medium mt-1 flex items-center gap-1"
-                        >
-                            {showFullText ? <FiEyeOff size={14} /> : <FiEye size={14} />}
-                            {showFullText ? 'Show less' : 'Show more'}
-                        </button>
-                    )}
-                </div>
-            </div>
-        );
-    }
-
-    if (type === 'array') {
-        return (
-            <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                    <button
-                        onClick={() => setIsExpanded(!isExpanded)}
-                        className="flex items-center gap-1 text-orange-600 hover:text-orange-800 font-medium transition-colors duration-200"
-                    >
-                        {isExpanded ? <FiChevronDown size={16} /> : <FiChevronRight size={16} />}
-                        <FiList size={16} />
-                        Array ({value.length} items)
-                    </button>
-                </div>
-                <AnimatePresence>
-                    {isExpanded && depth < maxDepth && (
-                        <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="ml-6 space-y-3 border-l-2 border-orange-200 pl-4"
-                        >
-                            {value.slice(0, 10).map((item: any, idx: number) => {
-                                const itemType = detectDataType(item);
-                                return (
-                                    <div key={idx} className="flex items-start gap-2">
-                                        <span className="text-orange-600 font-mono text-sm min-w-[24px]">
-                                            {idx}
-                                        </span>
-                                        <ValueRenderer
-                                            value={item}
-                                            type={itemType}
-                                            depth={depth + 1}
-                                            maxDepth={maxDepth}
-                                        />
-                                    </div>
-                                );
-                            })}
-                            {value.length > 10 && (
-                                <div className="text-orange-600 text-sm font-medium">
-                                    ... and {value.length - 10} more items
-                                </div>
-                            )}
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
-        );
-    }
-
-    if (type === 'object') {
-        const entries = Object.entries(value);
-        return (
-            <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                    <button
-                        onClick={() => setIsExpanded(!isExpanded)}
-                        className="flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200"
-                    >
-                        {isExpanded ? <FiChevronDown size={16} /> : <FiChevronRight size={16} />}
-                        <FiBox size={16} />
-                        Object ({entries.length} properties)
-                    </button>
-                </div>
-                <AnimatePresence>
-                    {isExpanded && depth < maxDepth && (
-                        <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="ml-6 space-y-3 border-l-2 border-indigo-200 pl-4"
-                        >
-                            {entries.map(([key, val], idx) => {
-                                const valType = detectDataType(val);
-                                return (
-                                    <div key={idx} className="space-y-1">
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-indigo-700 font-semibold text-sm">
-                                                {formatKey(key)}:
-                                            </span>
-                                            <span className={`px-2 py-1 rounded text-sm font-medium ${colorClass}`}>
-                                                {valType}
-                                            </span>
-                                        </div>
-                                        <div className="ml-4">
-                                            <ValueRenderer
-                                                value={val}
-                                                type={valType}
-                                                depth={depth + 1}
-                                                maxDepth={maxDepth}
-                                            />
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
-        );
-    }
-
+/** One primitive value, rendered by what it looks like. */
+const Value = ({ value }: { value: any }) => {
+  if (value === null || value === undefined || value === "") return <span className="text-soft">—</span>;
+  if (typeof value === "boolean")
     return (
-        <div className="flex items-center gap-2">
-            <IconComponent className={colorClass.split(' ')[0]} size={16} />
-            <span className="text-gray-700 font-medium">
-                {formatValue(value, type)}
-            </span>
-            {(type === 'string' || type === 'integer' || type === 'float') && (
-                <button
-                    onClick={() => copyToClipboard(String(value))}
-                    className="p-1 hover:bg-gray-50 rounded transition-colors duration-200"
-                    title="Copy value"
-                >
-                    <FiCopy size={12} className="text-gray-500" />
-                </button>
-            )}
+      <Pill tone={value ? undefined : "bg-slate-500/15 text-slate-500 dark:text-slate-300 ring-slate-500/30"}>
+        {value ? <FiCheck /> : <FiX />} {value ? "Yes" : "No"}
+      </Pill>
+    );
+  if (typeof value === "number") return <span className="font-semibold tabular-nums">{value.toLocaleString("en-IN")}</span>;
+  if (isIsoDate(value))
+    return (
+      <span>
+        {dayjs(value).format("DD MMM YYYY")}
+        <span className="ml-1.5 text-xs text-soft">{dayjs(value).format("h:mm A")}</span>
+      </span>
+    );
+  if (isImageUrl(value))
+    return (
+      <a href={value} target="_blank" rel="noreferrer" className="inline-block">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={value} alt="" className="h-24 w-24 rounded-xl border border-line object-cover hover:opacity-90" />
+      </a>
+    );
+  if (isVideoUrl(value))
+    return <video src={value} controls className="max-h-48 w-full max-w-sm rounded-xl border border-line bg-black" />;
+  if (isUrl(value))
+    return (
+      <a href={value} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-1 break-all text-accent hover:underline">
+        {value.length > 60 ? `${value.slice(0, 60)}…` : value} <FiExternalLink className="shrink-0" />
+      </a>
+    );
+  if (isEmail(value))
+    return (
+      <a href={`mailto:${value}`} className="inline-flex items-center gap-1 text-accent hover:underline">
+        <FiMail /> {value}
+      </a>
+    );
+  if (isObjectId(value))
+    return (
+      <button type="button" onClick={() => copy(value)} className="group inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-accent">
+        {value} <FiCopy className="opacity-0 group-hover:opacity-100" />
+      </button>
+    );
+  const text = String(value);
+  if (/<[a-z][\s\S]*>/i.test(text)) {
+    return <span className="whitespace-pre-line">{text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}</span>;
+  }
+  return <span className="whitespace-pre-line break-words">{text}</span>;
+};
+
+const Field = ({ label, value }: { label: string; value: any }) => (
+  <div className="rounded-xl border border-line bg-surface-2 px-3.5 py-2.5">
+    <p className="text-[11px] font-semibold uppercase tracking-wide text-soft">{label}</p>
+    <div className="mt-1 text-sm text-content">
+      <Value value={value} />
+    </div>
+  </div>
+);
+
+const ArrayView = ({ items, depth }: { items: any[]; depth: number }) => {
+  if (items.every((i) => !isPlainObject(i) && !Array.isArray(i))) {
+    if (items.every(isImageUrl)) {
+      return (
+        <div className="flex flex-wrap gap-2">
+          {items.map((src, i) => (
+            <Value key={i} value={src} />
+          ))}
         </div>
+      );
+    }
+    return (
+      <div className="flex flex-wrap gap-1.5">
+        {items.map((item, i) =>
+          isObjectId(item) ? (
+            <Value key={i} value={item} />
+          ) : (
+            <span key={i} className="rounded-lg bg-surface-3 px-2 py-1 text-xs font-medium text-content">
+              {String(item)}
+            </span>
+          ),
+        )}
+      </div>
     );
+  }
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      {items.map((item, i) => (
+        <div key={i} className="rounded-xl border border-line bg-surface p-3">
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-soft">#{i + 1}</p>
+          {isPlainObject(item) ? <ObjectView obj={item} depth={depth + 1} compact /> : <Value value={item} />}
+        </div>
+      ))}
+    </div>
+  );
 };
 
-const DataPreview: React.FC<DataPreviewProps> = ({
-    data,
-    maxDepth = 5,
-    theme = 'light',
-    enableCopy = true,
-    title = "Data Overview",
+/** Primitive fields as a grid, then nested objects / arrays as collapsible sections. */
+const ObjectView = ({
+  obj,
+  depth = 0,
+  compact = false,
+  filter = "",
+}: {
+  obj: Record<string, any>;
+  depth?: number;
+  compact?: boolean;
+  filter?: string;
 }) => {
-    const [searchQuery, setSearchQuery] = useState('');
-    const [filterType, setFilterType] = useState('all');
+  const entries = Object.entries(obj).filter(
+    ([k, v]) => !HIDDEN_KEYS.has(k) && !isEmpty(v) && (!filter || k.toLowerCase().includes(filter) || String(v).toLowerCase().includes(filter)),
+  );
+  const primitives = entries.filter(([, v]) => !isPlainObject(v) && !Array.isArray(v));
+  const nested = entries.filter(([, v]) => isPlainObject(v) || Array.isArray(v));
 
-    const dataEntries = useMemo(() => {
-        const entries = Object.entries(data).map(([key, value]) => ({
-            key,
-            value,
-            type: detectDataType(value),
-            formattedKey: formatKey(key)
-        }));
-        return entries;
-    }, [data]);
+  return (
+    <div className="space-y-4">
+      {primitives.length > 0 && (
+        <div className={`grid gap-2.5 ${compact ? "grid-cols-1 sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
+          {primitives.map(([k, v]) => (
+            <Field key={k} label={humanize(k)} value={v} />
+          ))}
+        </div>
+      )}
+      {nested.map(([k, v]) => (
+        <Section key={k} title={humanize(k)} count={Array.isArray(v) ? v.length : undefined} defaultOpen={depth < 1}>
+          {Array.isArray(v) ? <ArrayView items={v} depth={depth} /> : <ObjectView obj={v} depth={depth + 1} compact />}
+        </Section>
+      ))}
+    </div>
+  );
+};
 
-    const typeStats = useMemo(() => {
-        const stats: any = {};
-        Object.values(data).forEach(value => {
-            const type = detectDataType(value);
-            stats[type] = (stats[type] || 0) + 1;
-        });
-        return stats;
-    }, [data]);
+const Section = ({
+  title,
+  count,
+  children,
+  defaultOpen = true,
+}: {
+  title: string;
+  count?: number;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+}) => {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="rounded-2xl border border-line">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center gap-2 px-4 py-3 text-left"
+      >
+        <span className="heading text-sm font-bold">{title}</span>
+        {typeof count === "number" && (
+          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent">{count}</span>
+        )}
+        <FiChevronDown className={`ml-auto text-muted transition ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && <div className="border-t border-line p-4">{children}</div>}
+    </div>
+  );
+};
 
-    const themeClasses = {
-        light: 'bg-white border-gray-200',
-        dark: 'bg-gray-900 border-gray-700 text-white',
-        glassmorphism: 'bg-white/10 backdrop-blur-xl border-white/20'
-    };
+const pick = (obj: any, keys: string[]) => {
+  for (const k of keys) {
+    const v = obj?.[k];
+    if (typeof v === "string" && v.trim()) return v;
+    if (Array.isArray(v) && typeof v[0]?.url === "string") return v[0].url;
+  }
+  return undefined;
+};
 
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
-            className={`${themeClasses[theme]}`}
-        >
-            {/* Header */}
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                    <div className="p-3 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl">
-                        <FiDatabase className="text-white" size={24} />
-                    </div>
-                    <div>
-                        <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                            {title}
-                        </h2>
-                        <p className="text-gray-600 text-sm">
-                            {Object.keys(data).length} properties • {Object.keys(typeStats).length} data types
-                        </p>
-                    </div>
-                </div>
-            </div>
+const DataPreview: React.FC<DataPreviewProps> = ({ data, title }) => {
+  const [query, setQuery] = useState("");
+  const [showRaw, setShowRaw] = useState(false);
+  const record = useMemo(() => (isPlainObject(data) ? data : {}), [data]);
 
-            {/* Type Statistics */}
-            <div className="mb-6">
-                <h3 className="text-base font-semibold text-gray-500 my-3 flex items-center gap-2">
-                    <FiPieChart size={20} />
-                    Data Types Distribution
-                </h3>
-                <div className="flex flex-wrap text-black gap-2">
-                    {Object.entries(typeStats).map(([type, count]: any) => {
-                        const IconComponent = getTypeIcon(type);
-                        const colorClass = getTypeColor(type);
-                        return (
-                            <motion.div
-                                key={type}
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.3 }}
-                                className={`flex items-center gap-2 px-3 py-2 rounded-full border ${colorClass} cursor-pointer hover:scale-105 transition-transform duration-200`}
-                                onClick={() => setFilterType(filterType === type ? 'all' : type)}
-                            >
-                                <IconComponent size={14} />
-                                <span className="text-sm font-medium">{type}</span>
-                                <span className="text-sm bg-white/50 px-2 py-1 rounded-full">{count}</span>
-                            </motion.div>
-                        );
-                    })}
-                </div>
-            </div>
-            {/* Data Entries */}
-            <div className="gap-2 grid grid-cols-1 lg:grid-cols-3">
-                <AnimatePresence>
-                    {dataEntries.map(({ key, value, type, formattedKey }, index) => (
-                        <motion.div
-                            key={key}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: 20 }}
-                            transition={{ delay: index * 0.05, duration: 0.3 }}
-                            className={`group border border-gray-200 rounded-2xl p-2 transition-all duration-300`}
-                        >
-                            <div className="flex items-start justify-between gap-4">
-                                <div className="flex-1">
-                                    <div className="flex items-center gap-3 mb-3">
-                                        <h4 className="text-base font-semibold text-gray-800">
-                                            {formattedKey}
-                                        </h4>
-                                        <span className={`px-3 py-1 rounded-full text-sm font-bold ${getTypeColor(type)}`}>
-                                            {type}
-                                        </span>
-                                    </div>
-                                    <ValueRenderer
-                                        value={value}
-                                        type={type}
-                                        depth={0}
-                                        maxDepth={maxDepth}
-                                    />
-                                </div>
+  // Populated relations (e.g. userId: {...}) are shown as their own section.
+  const user = isPlainObject(record.userId) ? record.userId : undefined;
+  const fullName = [record.firstName || user?.firstName, record.lastName || user?.lastName].filter(Boolean).join(" ");
+  const heading = title || fullName || pick(record, TITLE_KEYS) || pick(user, TITLE_KEYS) || "Record details";
+  const subtitle = pick(record, SUBTITLE_KEYS) || pick(user, SUBTITLE_KEYS);
+  const image = pick(record, IMAGE_KEYS) || pick(user, IMAGE_KEYS);
+  const badges = BADGE_KEYS.map((k) => [k, record[k]] as const).filter(
+    ([, v]) => typeof v === "string" || typeof v === "boolean",
+  );
 
-                                {enableCopy && (
-                                    <button
-                                        onClick={() => copyToClipboard(JSON.stringify(value, null, 2))}
-                                        className="p-2 opacity-0 group-hover:opacity-100 hover:bg-gray-100 rounded-lg transition-all duration-200"
-                                        title="Copy value"
-                                    >
-                                        <FiCopy size={16} />
-                                    </button>
-                                )}
-                            </div>
-                        </motion.div>
-                    ))}
-                </AnimatePresence>
-            </div>
+  if (!Object.keys(record).length) {
+    return <p className="p-8 text-center text-sm text-muted">No details available for this record.</p>;
+  }
 
-            {/* Empty State */}
-            {dataEntries.length === 0 && (
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-center py-12"
-                >
-                    <FiSearch className="mx-auto text-gray-400 mb-4" size={48} />
-                    <h3 className="text-base font-semibold text-gray-600 mb-2">No data found</h3>
-                    <p className="text-gray-500">
-                        {searchQuery || filterType !== 'all'
-                            ? "Try adjusting your search or filter criteria"
-                            : "No data available to display"
-                        }
-                    </p>
-                    {(searchQuery || filterType !== 'all') && (
-                        <button
-                            onClick={() => {
-                                setSearchQuery('');
-                                setFilterType('all');
-                            }}
-                            className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200"
-                        >
-                            Clear filters
-                        </button>
-                    )}
-                </motion.div>
+  return (
+    <div>
+      {/* Header */}
+      <div className="flex flex-wrap items-center gap-4 border-b border-line bg-surface-2 px-5 py-5 pr-14">
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={image} alt="" className="h-16 w-16 rounded-2xl border border-line object-cover" />
+        ) : (
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand text-2xl font-black uppercase text-white">
+            {String(heading).charAt(0)}
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-xl font-extrabold text-content">{heading}</h3>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+            {subtitle && (
+              <span className="inline-flex items-center gap-1">
+                {isEmail(subtitle) ? <FiMail /> : <FiPhone />} {subtitle}
+              </span>
             )}
-
-            {/* Footer Stats */}
-            <div className="mt-6 pt-4 border-t border-gray-200">
-                <div className="flex items-center justify-between text-sm text-gray-600">
-                    <div className="flex items-center gap-4">
-                        <span className="flex items-center gap-1">
-                            <FiLayers size={14} />
-                            Showing {dataEntries.length} of {Object.keys(data).length} properties
-                        </span>
-                        <span className="flex items-center gap-1">
-                            <FiClock size={14} />
-                            Updated {dayjs().format('HH:mm')}
-                        </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <span className="text-sm text-gray-500">Made with</span>
-                        <FiHeart className="text-red-500" size={12} />
-                        <span className="text-sm text-gray-500">by Wayone</span>
-                    </div>
-                </div>
+            {record._id && (
+              <button
+                type="button"
+                onClick={() => copy(String(record._id))}
+                className="inline-flex items-center gap-1 font-mono text-xs text-soft hover:text-accent"
+                title="Copy ID"
+              >
+                #{String(record._id).slice(-8).toUpperCase()} <FiCopy />
+              </button>
+            )}
+          </div>
+          {badges.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {badges.map(([k, v]) => (
+                <Pill key={k}>
+                  <span className="opacity-60">{humanize(k)}:</span> {String(v).replace(/_/g, " ")}
+                </Pill>
+              ))}
             </div>
-        </motion.div>
-    );
+          )}
+        </div>
+      </div>
+
+      {/* Toolbar */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3">
+        <div className="relative w-full max-w-xs">
+          <FiSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-soft" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Find a field…"
+            className="input !py-1.5 !pl-9"
+          />
+        </div>
+        <div className="ml-auto flex gap-2">
+          <button type="button" onClick={() => copy(JSON.stringify(record, null, 2))} className="btn-ghost !py-1.5">
+            <FiCopy /> Copy JSON
+          </button>
+          <button type="button" onClick={() => setShowRaw((r) => !r)} className="btn-ghost !py-1.5">
+            <FiCode /> {showRaw ? "Formatted" : "Raw"}
+          </button>
+        </div>
+      </div>
+
+      <div className="p-5">
+        {showRaw ? (
+          <pre className="max-h-[60vh] overflow-auto rounded-xl border border-line bg-surface-2 p-4 text-xs text-content">
+            {JSON.stringify(record, null, 2)}
+          </pre>
+        ) : (
+          <ObjectView obj={record} filter={query.trim().toLowerCase()} />
+        )}
+      </div>
+    </div>
+  );
 };
 
 export default DataPreview;

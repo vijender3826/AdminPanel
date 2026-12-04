@@ -1,3 +1,4 @@
+import { User } from "../modals/user.model";
 import crypto from "crypto";
 import axios from "axios";
 import puppeteer from "puppeteer";
@@ -237,13 +238,18 @@ export class InstagramService {
   static async findInfluencerByInstagramUsername(username: string) {
     const normalizedUsername = this.normalizeUsername(username);
 
-    return Influencer.findOne({
+    const candidates = await Influencer.find({
       $or: [
         { "platforms.instagram.handle": normalizedUsername },
         { "platforms.instagram.handle": `@${normalizedUsername}` },
         { "platforms.instagram.username": normalizedUsername },
       ],
     });
+    // Ignore profiles whose user was deleted (they used to make the username look "taken").
+    for (const candidate of candidates) {
+      if (await User.exists({ _id: candidate.userId })) return candidate;
+    }
+    return null;
   }
 
   static async requestVerificationKeyForUser(userId: string) {
@@ -901,6 +907,45 @@ export class InstagramService {
    * Get Instagram user data - uses Puppeteer directly (always)
    * Falls back to null/empty data if Instagram blocks the server IP
    */
+  /**
+   * Official Meta Graph "Business Discovery" lookup (works on Vercel, no browser needed).
+   * Only returns Business / Creator accounts; personal accounts throw and fall through.
+   */
+  static async fetchFromGraphBusinessDiscovery(username: string): Promise<InstagramUserData> {
+    if (!config.instagram.graphAccessToken) {
+      throw new Error("Instagram Graph access token is not configured");
+    }
+    const handle = this.normalizeUsername(username);
+    const igId = await this.getOwnIgBusinessAccountId();
+    const fields =
+      `business_discovery.username(${handle})` +
+      `{username,name,biography,followers_count,follows_count,media_count,profile_picture_url}`;
+    try {
+      const response = await axios.get(`${this.GRAPH_API}/${igId}`, {
+        params: { fields, access_token: config.instagram.graphAccessToken },
+        timeout: this.API_TIMEOUT,
+      });
+      const bd = response.data?.business_discovery;
+      if (!bd?.username) throw new Error("Instagram account not found");
+      return {
+        username: bd.username,
+        fullName: bd.name,
+        bio: bd.biography,
+        followers: Number(bd.followers_count || 0),
+        following: Number(bd.follows_count || 0),
+        posts: Number(bd.media_count || 0),
+        profilePic: bd.profile_picture_url,
+        isPrivate: false,
+        isVerified: false,
+      };
+    } catch (error: any) {
+      const graphError = error?.response?.data?.error;
+      throw new Error(
+        graphError ? `Meta Graph error ${graphError.code}: ${graphError.message}` : error?.message || "Graph lookup failed",
+      );
+    }
+  }
+
   static async getUserData(username: string): Promise<InstagramUserData> {
     if (!username || typeof username !== "string") {
       throw new Error("Username must be a non-empty string");
@@ -937,6 +982,20 @@ export class InstagramService {
       console.warn(
         `[Instagram Service] TrendHero failed for @${normalizedUsername}: ${trendHeroMessage}`
       );
+
+      // Official Graph API (Business / Creator accounts) — works where no browser is available (Vercel).
+      try {
+        const data = await this.fetchFromGraphBusinessDiscovery(normalizedUsername);
+        console.log(`[Instagram Service] Graph business discovery success for @${normalizedUsername}`);
+        this.setCachedData(normalizedUsername, data);
+        return data;
+      } catch (graphError) {
+        console.warn(
+          `[Instagram Service] Graph business discovery failed for @${normalizedUsername}: ${
+            graphError instanceof Error ? graphError.message : String(graphError)
+          }`,
+        );
+      }
 
       // 🔑 Fallback: Use Puppeteer
       try {
@@ -990,6 +1049,12 @@ export class InstagramService {
           return emptyData;
         }
 
+        // No browser on serverless hosts (Vercel): give the user an actionable message.
+        if (/Could not find Chrome|Failed to launch|executablePath|browser/i.test(puppeteerMessage)) {
+          throw new Error(
+            `Couldn't read @${normalizedUsername}. Make sure it is a public Instagram Business or Creator account, or connect Instagram with "Login with Instagram".`
+          );
+        }
         throw new Error(
           `Failed to fetch Instagram user @${normalizedUsername} from all sources: ${puppeteerMessage}`
         );

@@ -2,108 +2,220 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light Theme Variables */
+/* ==================================================================
+   CollabSkool admin theme
+   Light + dark palettes as CSS variables; the theme toggle adds/removes
+   the `dark` class on <html> (see src/context/ThemeContext.tsx).
+   Older template tokens (whiteBg, infobg, iconBlack, primary, secondary)
+   are kept and mapped onto the new palette so every page follows the theme.
+   ================================================================== */
+
 :root {
-  --foreground: #000000;
-  --background: #ffffff;
+  color-scheme: light;
 
-  --black-icon: #000000;
-  --primary-color: #202137;
-  --secondary-color: #202137;
+  /* surfaces */
+  --app-bg: #f3f6f9;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --surface-3: #eef2f7;
+  --border: #e3e8ef;
+  --border-strong: #cfd8e3;
 
-  --white-bg: #ffffff;
-  --light-white-bg: #f5f6fa;
-  --light-white-color: #a8b6e2;
+  /* text */
+  --text: #0f1c2e;
+  --text-muted: #5b6b80;
+  --text-soft: #8593a6;
+
+  /* brand (from the CS logo) */
+  --accent: #0d9488;
+  --accent-strong: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --accent-2: #0891b2;
+  --heading: #0f766e;
+
+  /* sidebar stays dark in both themes */
+  --sidebar-bg: #0b1622;
+  --sidebar-bg-2: #0f1f2e;
+  --sidebar-text: #b6c4d3;
+  --sidebar-active: rgba(45, 212, 191, 0.14);
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-pop: 0 12px 32px -8px rgba(16, 24, 40, 0.18);
+
+  /* legacy template tokens */
+  --foreground: var(--text);
+  --background: var(--app-bg);
+  --black-icon: var(--text);
+  --primary-color: var(--accent);
+  --secondary-color: var(--accent-strong);
+  --white-bg: var(--surface);
+  --light-white-bg: var(--app-bg);
+  --light-white-color: var(--text-soft);
 
   --font-lato: "Lato", sans-serif;
-  --scrollbar-bg: #f0f0f0;
-  --scrollbar-thumb: #000000;
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb: #c3ccd8;
 }
 
+.dark {
+  color-scheme: dark;
+
+  --app-bg: #0a1018;
+  --surface: #111a25;
+  --surface-2: #152131;
+  --surface-3: #1b2a3c;
+  --border: #1f2e40;
+  --border-strong: #2b3e54;
+
+  --text: #e6edf5;
+  --text-muted: #9fb0c3;
+  --text-soft: #6f8298;
+
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-2: #38bdf8;
+  --heading: #5eead4;
+
+  --sidebar-bg: #070d14;
+  --sidebar-bg-2: #0c1520;
+  --sidebar-text: #9fb0c3;
+  --sidebar-active: rgba(45, 212, 191, 0.12);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 16px 40px -10px rgba(0, 0, 0, 0.6);
+
+  --scrollbar-thumb: #2b3e54;
+}
+
+html,
 body {
-  color: var(--foreground);
-  background-color: var(--background);
+  color: var(--text);
+  background-color: var(--app-bg);
 }
 
 html {
   scrollbar-width: thin;
-  /* For Firefox */
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg);
-  /* Thumb and track colors */
 }
 
-/* Scrollbar Styles for WebKit Browsers (Chrome, Safari, Edge) */
 ::-webkit-scrollbar {
-  width: 5px;
-  /* Width of the scrollbar */
+  width: 8px;
+  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
   background: var(--scrollbar-bg);
-  /* Track color */
 }
-
 ::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb);
-  /* Thumb color */
   border-radius: 10px;
-  /* Rounded corners */
-  border: 1px solid var(--scrollbar-bg);
-  /* Adds padding around the thumb */
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--primary-color);
-  /* Thumb color on hover */
+  background-color: var(--accent);
 }
 
-/* Dark Theme Variables */
-.dark {
-  --foreground: #ffffff;
-  --background: #2e2e2e;
-
-  --black-icon: #a5a5a6;
-  --primary-color: #19142e;
-  --secondary-color: #11283e;
-
-  --white-bg: #19142e;
-  --light-white-bg: #11283e;
-  --light-white-color: #8e9bb3;
-
-  --scrollbar-bg: #2e2e2e;
-  --scrollbar-thumb: #a8b6e2;
-}
-
-/* Dark Theme Overrides */
-.dark body {
-  color: var(--foreground);
-  background-color: var(--background);
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb);
-}
-
-/* Scrollbar Hiding for Specific Elements */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
 .no-scrollbar {
   -ms-overflow-style: none;
-  /* IE and Edge */
   scrollbar-width: none;
-  /* Firefox */
 }
 
 /* required '*' sign */
 .required:after {
   content: " *";
-  color: red;
+  color: #ef4444;
 }
-
-/* button primary */
 
 .left-26 {
   left: 6.5rem;
+}
+
+/* smooth theme switch */
+body,
+.theme-transition * {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+
+/* ------------------------------------------------------------------
+   Reusable UI primitives
+   ------------------------------------------------------------------ */
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-2xl;
+    box-shadow: var(--shadow-card);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn text-white;
+    background: linear-gradient(135deg, var(--accent-strong), var(--accent-2));
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface text-content hover:bg-surface-2;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-content outline-none transition placeholder:text-soft focus:border-accent;
+  }
+  .input:focus {
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .heading {
+    color: var(--heading);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Dark mode: tame hard-coded light colours left in older pages
+   ------------------------------------------------------------------ */
+.dark .bg-white {
+  background-color: var(--surface) !important;
+}
+.dark .bg-gray-50,
+.dark .bg-slate-50,
+.dark .bg-gray-100,
+.dark .bg-slate-100 {
+  background-color: var(--surface-2) !important;
+}
+.dark .text-black,
+.dark .text-gray-900,
+.dark .text-slate-900,
+.dark .text-gray-800,
+.dark .text-slate-800 {
+  color: var(--text) !important;
+}
+.dark .text-gray-700,
+.dark .text-slate-700,
+.dark .text-gray-600,
+.dark .text-slate-600 {
+  color: var(--text-muted) !important;
+}
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .border-slate-200 {
+  border-color: var(--border) !important;
+}
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+}
+.dark option {
+  background-color: var(--surface);
+  color: var(--text);
+}
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.dark select:not(.pill-select),
+.dark textarea {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
 }

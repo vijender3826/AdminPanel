@@ -1,15 +1,19 @@
+"use client";
+
 import { useRouter } from "next/navigation";
-import { IoIosNotifications } from "react-icons/io";
+import { FiBell } from "react-icons/fi";
 
 const Notification = () => {
   const router = useRouter();
   return (
-    <div
-      className="relative group"
+    <button
+      type="button"
+      title="Notifications"
       onClick={() => router.push("/dashboard/notifications")}
+      className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface-2 text-muted transition hover:text-accent"
     >
-      <IoIosNotifications className="text-3xl group-hover:scale-110 transition cursor-pointer" />
-    </div>
+      <FiBell size={17} />
+    </button>
   );
 };
 

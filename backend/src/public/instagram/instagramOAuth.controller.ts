@@ -9,13 +9,19 @@ import { InstagramOAuthService } from "../../services/instagramOAuth.service";
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/** Small page shown in the browser after Instagram redirects back; it opens the app via deep link. */
-const renderResultPage = (res: Response, ok: boolean, message: string, username?: string) => {
-  const nonce = crypto.randomBytes(16).toString("base64");
+const buildDeepLink = (ok: boolean, message: string, username?: string) => {
   const params = new URLSearchParams({ status: ok ? "success" : "error" });
   if (username) params.set("username", username);
   if (!ok) params.set("message", message);
-  const deepLink = `${config.instagram.appDeepLink}?${params.toString()}`;
+  return `${config.instagram.appDeepLink}?${params.toString()}`;
+};
+
+const isMobileBrowser = (req: Request) => /Android|iPhone|iPad|iPod/i.test(String(req.headers["user-agent"] || ""));
+
+/** Small page shown in the browser after Instagram redirects back; it opens the app via deep link. */
+const renderResultPage = (res: Response, ok: boolean, message: string, username?: string) => {
+  const nonce = crypto.randomBytes(16).toString("base64");
+  const deepLink = buildDeepLink(ok, message, username);
 
   res.setHeader(
     "Content-Security-Policy",
@@ -73,6 +79,13 @@ export class InstagramOAuthController {
 
     try {
       const { profile } = await InstagramOAuthService.handleCallback(code, state);
+      // On a phone, redirect straight to the app. Chrome / Custom Tabs open a custom-scheme link that comes
+      // from a server redirect in the chain the user started by tapping "Allow"; the old timed JS redirect
+      // had no user gesture, so Chrome blocked it and the user stayed on the page.
+      // Desktop / web keeps the HTML page (it has no app to open).
+      if (isMobileBrowser(req)) {
+        return res.redirect(302, buildDeepLink(true, "", profile.username));
+      }
       return renderResultPage(
         res,
         true,

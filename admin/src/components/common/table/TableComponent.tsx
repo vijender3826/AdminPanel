@@ -33,6 +33,7 @@ interface OperationsAllowed {
 interface TableProps {
   sort: any;
   type: string;
+  loading?: boolean;
   columns: Column[];
   filteredData: any;
   setSortConfig: any;
@@ -145,6 +146,7 @@ const getFormattedValue = (
 const Table: React.FC<TableProps> = ({
   sort,
   type,
+  loading = false,
   columns,
   setData,
   setPaginate,
@@ -249,6 +251,7 @@ const Table: React.FC<TableProps> = ({
         <MultiPurposeComponent
           id={row?._id}
           row={row}
+          field={col.key}
           {...restProps}
           text={multiPurposeValue as any}
           onClick={customOnClick ?? handleOpenConfirmation}
@@ -266,21 +269,18 @@ const Table: React.FC<TableProps> = ({
       if (getFileCategory(imgSrc) === "image") imgSrc = imgSrc;
       else imgSrc = "/assets/bg/placeholder.avif";
       return (
-        <div className="flex min-w-48 max-w-64 space-x-2 items-center">
+        <div className="flex min-w-48 max-w-64 items-center gap-3">
           <Image
             width={100}
             height={100}
             alt="Image"
-            className="object-contain border w-9 aspect-square rounded-lg"
+            unoptimized
+            className="aspect-square w-9 rounded-xl border border-line object-cover"
             src={imgSrc}
           />
-          <div className="flex flex-col">
-            <p className="text-sm capitalize line-clamp-1 text-wrap font-medium text-iconBlack">
-              {text}
-            </p>
-            <p className="text-[10px] text-iconBlack">
-              #{row["_id"].slice(-8)}
-            </p>
+          <div className="flex min-w-0 flex-col">
+            <p className="line-clamp-1 text-sm font-semibold text-content">{text}</p>
+            <p className="font-mono text-[10px] uppercase text-soft">#{String(row["_id"] || "").slice(-8)}</p>
           </div>
         </div>
       );
@@ -313,7 +313,7 @@ const Table: React.FC<TableProps> = ({
           href={value}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 underline"
+          className="text-accent underline-offset-2 hover:underline"
         >
           {value}
         </Link>
@@ -322,10 +322,10 @@ const Table: React.FC<TableProps> = ({
 
     // If ID field, prefix with #
     if (col.key === "_id" && value)
-      return <p className="uppercase">{"#" + value.slice(-8)}</p>;
+      return <span className="font-mono text-xs uppercase text-soft">{"#" + value.slice(-8)}</span>;
 
     // Booleans as string
-    if (typeof value === "boolean") return value.toString();
+    if (typeof value === "boolean") return value ? "Yes" : "No";
 
     // Numbers - just show the number
     if (typeof value === "number") return value;
@@ -363,121 +363,109 @@ const Table: React.FC<TableProps> = ({
           onClose={() => setConfirmationVisible(false)}
         />
       </Modal>
-      <div
-        ref={targetRef}
-        className="overflow-x-scroll no-scrollbar rounded-2xl"
-      >
-        <table className="min-w-full bg-whiteBg">
-          <thead>
-            <tr className="whitespace-nowrap">
-              {columns.map((col) => (
-                <th
-                  key={col.key}
-                  style={{ maxWidth: `calc(100% / ${columns.length + 1})` }}
-                  className="p-3 text-sm text-iconBlack font-bold border border-infobg text-left cursor-pointer"
-                  onClick={() => col.sortable && handleSort(col.key)}
-                >
-                  {col.label}
-                  {col.sortable && (
-                    <>
-                      {sort.key === col.key && sort.direction === "asc" ? (
-                        <FaSortUp className="inline ml-2" />
-                      ) : sort.key === col.key && sort.direction === "desc" ? (
-                        <FaSortDown className="inline ml-2" />
-                      ) : (
-                        <FaSort className="inline ml-2" />
-                      )}
-                    </>
-                  )}
-                </th>
-              ))}
-              {operationsAllowed?.read && upid === "" && (
-                <th className="p-3 border text-center text-sm text-iconBlack border-infobg font-bold">
-                  Actions
-                </th>
-              )}
-            </tr>
-          </thead>
-          <tbody>
-            <AnimatePresence>
-              {filteredData?.length > 0 ? (
-                filteredData.map((row: any, index: number) => (
-                  <motion.tr
-                    key={row.id || index}
-                    className="border text-black border-infobg cursor-pointer"
-                    initial={{ opacity: 0, x: -50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 50 }}
-                    transition={{ duration: 0.3, delay: index * 0.05 }}
-                    onDoubleClick={() => handleRowClick(row)}
+      <div ref={targetRef} className="card overflow-hidden">
+        <div className="max-h-[70vh] overflow-auto">
+          <table className="min-w-full border-separate border-spacing-0 text-sm">
+            <thead className="sticky top-0 z-10">
+              <tr className="whitespace-nowrap">
+                {columns.map((col) => (
+                  <th
+                    key={col.key + col.label}
+                    onClick={() => col.sortable && handleSort(col.key)}
+                    className={`border-b border-line bg-surface-2 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-muted ${
+                      col.sortable ? "cursor-pointer select-none hover:text-accent" : ""
+                    }`}
                   >
-                    {columns.map((col: any) => (
-                      <td
-                        key={col.key}
-                        className="text-sm border text-iconBlack whitespace-nowrap border-infobg px-3 py-1.5"
-                      >
-                        {formatRowValue(row, col)}
+                    <span className="inline-flex items-center gap-1.5">
+                      {col.label}
+                      {col.sortable &&
+                        (sort.key === col.key && sort.direction === "asc" ? (
+                          <FaSortUp className="text-accent" />
+                        ) : sort.key === col.key && sort.direction === "desc" ? (
+                          <FaSortDown className="text-accent" />
+                        ) : (
+                          <FaSort className="opacity-40" />
+                        ))}
+                    </span>
+                  </th>
+                ))}
+                {operationsAllowed?.read && upid === "" && (
+                  <th className="sticky right-0 border-b border-l border-line bg-surface-2 px-4 py-3 text-center text-[11px] font-bold uppercase tracking-wider text-muted">
+                    Actions
+                  </th>
+                )}
+              </tr>
+            </thead>
+            <tbody>
+              {loading && filteredData?.length === 0 ? (
+                Array.from({ length: 6 }).map((_, i) => (
+                  <tr key={`sk-${i}`}>
+                    {columns.map((col) => (
+                      <td key={col.key + col.label} className="border-b border-line px-4 py-3">
+                        <div className="h-3.5 w-24 animate-pulse rounded bg-surface-3" />
                       </td>
                     ))}
-                    {operationsAllowed?.read && (
-                      <td className="text-nowrap flex justify-center border-infobg px-3 h-12 my-auto">
-                        <Actions
-                          row={row}
-                          type={type}
-                          setData={setData}
-                          setPaginate={setPaginate}
-                          setFilteredData={setFilteredData}
-                          setIsModalVisible={setIsModalVisible}
-                          setFormConfig={setFormConfig}
-                          fetchFilteredData={fetchFilteredData}
-                          operationsAllowed={operationsAllowed}
-                        />
-                      </td>
-                    )}
-                  </motion.tr>
+                    {operationsAllowed?.read && <td className="border-b border-line" />}
+                  </tr>
                 ))
+              ) : filteredData?.length > 0 ? (
+                <AnimatePresence initial={false}>
+                  {filteredData.map((row: any, index: number) => (
+                    <motion.tr
+                      key={row._id || row.id || index}
+                      className={`group transition-colors hover:bg-accent-soft ${loading ? "opacity-60" : ""}`}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                      onDoubleClick={() => handleRowClick(row)}
+                    >
+                      {columns.map((col: any) => (
+                        <td
+                          key={col.key + col.label}
+                          className="whitespace-nowrap border-b border-line px-4 py-2.5 text-content"
+                        >
+                          {formatRowValue(row, col)}
+                        </td>
+                      ))}
+                      {operationsAllowed?.read && (
+                        <td className="sticky right-0 border-b border-l border-line bg-surface px-3 py-2 group-hover:bg-surface-2">
+                          <div className="flex items-center justify-center gap-1">
+                            <Actions
+                              row={row}
+                              type={type}
+                              setData={setData}
+                              setPaginate={setPaginate}
+                              setFilteredData={setFilteredData}
+                              setIsModalVisible={setIsModalVisible}
+                              setFormConfig={setFormConfig}
+                              fetchFilteredData={fetchFilteredData}
+                              operationsAllowed={operationsAllowed}
+                            />
+                          </div>
+                        </td>
+                      )}
+                    </motion.tr>
+                  ))}
+                </AnimatePresence>
               ) : (
                 <tr>
-                  <td
-                    className="p-6 text-center text-sm text-gray-600"
-                    colSpan={columns.length + (operationsAllowed?.read ? 1 : 0)}
-                  >
-                    <div className="flex flex-col items-center justify-center gap-3">
-                      <FiInbox className="w-8 h-8 text-iconBlack opacity-60" />
-
-                      <p className="text-base font-semibold text-iconBlack">
-                        No Records Found!
-                      </p>
-
-                      <p className="text-sm text-iconBlack">
-                        We couldn&apos;t find any data that matches your current
-                        view.
-                      </p>
-
-                      <ul className="text-sm text-gray-500 list-disc list-inside text-left max-w-md">
-                        <li>
-                          Review or reset applied filters and search terms
-                        </li>
-                        <li>Ensure the date range includes valid entries</li>
-                        <li>
-                          Check if the selected status or category is correct
-                        </li>
-                        <li>
-                          If this is a new section, consider adding your first
-                          entry
-                        </li>
-                      </ul>
-
-                      <span className="text-sm italic text-gray-400 mt-2">
-                        Tip: Keep your filters broad to start, then narrow down.
+                  <td colSpan={columns.length + (operationsAllowed?.read ? 1 : 0)} className="px-6 py-14">
+                    <div className="flex flex-col items-center justify-center gap-2 text-center">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+                        <FiInbox className="h-6 w-6" />
                       </span>
+                      <p className="text-base font-bold text-content">No records found</p>
+                      <p className="max-w-sm text-sm text-muted">
+                        Nothing matches the current view. Try clearing the search or widening the date range.
+                      </p>
                     </div>
                   </td>
                 </tr>
               )}
-            </AnimatePresence>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       </div>
     </>
   );

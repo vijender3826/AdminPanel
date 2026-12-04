@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
-import { debounce } from "chart.js/helpers";
+import { FiSearch, FiX } from "react-icons/fi";
 import { FilterOption } from "@/hooks/types";
-import { BsFilterLeft } from "react-icons/bs";
 
 interface SearchFilterProps {
   searchKey?: any;
@@ -19,63 +18,66 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
   filterOptions,
 }) => {
   const [selectedOption, setSelectedOption] = React.useState(
-    Array.isArray(filterOptions) && filterOptions.length > 0
-      ? filterOptions[0]?.value
-      : ""
+    Array.isArray(filterOptions) && filterOptions.length > 0 ? filterOptions[0]?.value : "",
   );
 
   useEffect(() => {
     if (searchKey) setSelectedOption(searchKey);
   }, [searchKey]);
 
-  const handleSearchClick = () => {
+  const submit = (e?: React.FormEvent) => {
+    e?.preventDefault();
     handleSearch(searchTerm, selectedOption);
   };
 
   return (
-    <div>
-      <p className="flex text-iconBlack font-medium gap-2 text-sm items-center pb-1">
-        <BsFilterLeft size={20} /> Search
-      </p>
-      <div className="flex">
-        {filterOptions && filterOptions?.length > 0 && (
-          <select
-            className="rounded-l-lg border border-r-0 outline-none focus:outline-none bg-whiteBg text-sm text-iconBlack border-secondary p-2"
-            value={selectedOption}
-            onChange={(e) => {
-              setSearchTerm("");
-              setSelectedOption(e.target.value);
-            }}
-          >
-            {filterOptions.map((option) =>
-              option.value ? (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ) : null
-            )}
-          </select>
-        )}
+    <form onSubmit={submit} className="flex min-w-[260px] flex-1 flex-wrap items-center gap-2 sm:flex-nowrap">
+      {filterOptions && filterOptions.length > 0 && (
+        <select
+          className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-content outline-none focus:border-accent"
+          value={selectedOption}
+          onChange={(e) => {
+            setSearchTerm("");
+            setSelectedOption(e.target.value);
+          }}
+          aria-label="Search in"
+        >
+          {filterOptions.map((option) =>
+            option.value ? (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ) : null,
+          )}
+        </select>
+      )}
+      <div className="relative w-full max-w-md">
+        <FiSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-soft" />
         <input
           type="text"
           value={searchTerm}
-          placeholder="Search here..."
+          placeholder="Search…"
           onChange={(e) => setSearchTerm(e.target.value)}
-          className={`${
-            filterOptions && filterOptions.length > 0
-              ? "border border-l-0 rounded-lg rounded-l-none focus:ring-0"
-              : "border rounded-lg focus:ring-2 focus:ring-primary/50"
-          } px-3 text-sm bg-whiteBg text-iconBlack py-2 placeholder:text-iconBlack outline-none border-secondary w-full`}
+          className="input !pl-9 !pr-8"
         />
-        <button
-          type="button"
-          className="px-3 ml-2 text-sm py-2 rounded-lg hover:scale-110 transition duration-200 bg-secondary text-white"
-          onClick={debounce(handleSearchClick, 1000)}
-        >
-          Search
-        </button>
+        {searchTerm && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearchTerm("");
+              handleSearch("", selectedOption);
+            }}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-soft hover:text-content"
+            aria-label="Clear search"
+          >
+            <FiX size={14} />
+          </button>
+        )}
       </div>
-    </div>
+      <button type="submit" className="btn-primary">
+        Search
+      </button>
+    </form>
   );
 };
 

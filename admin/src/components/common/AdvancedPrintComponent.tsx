@@ -773,9 +773,9 @@ const AdvancedPrintComponent: React.FC<PrintComponentProps> = ({
         )}
 
         {/* Control Panel */}
-        <div className="no-print bg-whiteBg rounded-2xl mb-3">
-          <div className="flex p-4 border-b border-infobg items-center justify-between">
-            <h3 className="font-semibold italic text-iconBlack flex items-center space-x-2">
+        <div className="no-print card mb-3">
+          <div className="flex px-4 py-3 items-center justify-between">
+            <h3 className="text-sm font-semibold text-muted flex items-center space-x-2">
               <FiPrinter className="w-5 h-5" />
               <span>Print & Export Options</span>
             </h3>
