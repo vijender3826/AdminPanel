@@ -13,7 +13,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "5030"
-      TEST_LOGIN_ENABLED: "false"
+      # TEST_LOGIN_* come from backend/.env (only the Meta/Play reviewer number is listed there).
       EXPOSE_OTP_IN_RESPONSE: "false"
     ports:
       - "127.0.0.1:5101:5030"
