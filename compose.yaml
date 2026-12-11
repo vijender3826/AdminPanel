@@ -1,0 +1,37 @@
+name: collab
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: collab-backend
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: "5030"
+      TEST_LOGIN_ENABLED: "false"
+      EXPOSE_OTP_IN_RESPONSE: "false"
+    ports:
+      - "127.0.0.1:5101:5030"
+    shm_size: "1gb"
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_BASE_URL: https://api.collabskool.com
+        NEXT_PUBLIC_API_URL: https://api.collabskool.com
+        NEXT_PUBLIC_SOCKET_URL: https://api.collabskool.com
+        NEXT_PUBLIC_ADMIN_URL: https://admin.collabskool.com
+    container_name: collab-admin
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:5102:3000"

@@ -32,6 +32,14 @@ router.delete("/oauth", authenticateToken, InstagramOAuthController.disconnect);
 router.get("/insights", authenticateToken, InstagramOAuthController.insights);
 
 /**
+ * Meta app callbacks (public, verified by signed_request). Set these in the Meta dashboard:
+ * Instagram > API setup with Instagram login > Business login settings.
+ */
+router.post("/deauthorize", InstagramOAuthController.deauthorize);
+router.post("/data-deletion", InstagramOAuthController.dataDeletion);
+router.get("/data-deletion/status", InstagramOAuthController.dataDeletionStatus);
+
+/**
  * PROTECTED Routes - Require authentication
  */
 

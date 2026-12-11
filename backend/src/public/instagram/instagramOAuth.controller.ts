@@ -140,6 +140,51 @@ export class InstagramOAuthController {
     }
   }
 
+  /**
+   * POST /api/instagram/deauthorize — Meta "Deauthorize callback URL" (public).
+   * Meta posts `signed_request` (form-encoded) when a user removes the app from Instagram.
+   */
+  static async deauthorize(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await InstagramOAuthService.handleDeauthorize(req.body?.signed_request);
+      res.status(200).json({ success: true, ...result });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * POST /api/instagram/data-deletion — Meta "Data deletion request URL" (public).
+   * Must answer JSON `{ url, confirmation_code }`.
+   */
+  static async dataDeletion(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await InstagramOAuthService.handleDataDeletion(req.body?.signed_request);
+      res.status(200).json(result);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /** GET /api/instagram/data-deletion/status?code=... — page the user sees from Meta. */
+  static async dataDeletionStatus(req: Request, res: Response) {
+    const code = String(req.query.code || "").slice(0, 64);
+    const row: any = code ? await InstagramOAuthService.getDataDeletionStatus(code).catch(() => null) : null;
+    const title = row ? "Your Instagram data was deleted" : "Deletion request not found";
+    const body = row
+      ? `Request <b>${escapeHtml(row.confirmationCode)}</b> was completed on ${escapeHtml(new Date(row.createdAt).toUTCString())}. ` +
+        "CollabSkool no longer stores your Instagram access token, profile details, statistics or posts."
+      : "We could not find a deletion request with this code. Contact team@collabskool.com if you need help.";
+    res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'");
+    res.status(row ? 200 : 404).type("html").send(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} · CollabSkool</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0c1b23;color:#fff}
+.card{max-width:420px;margin:24px;padding:32px 24px;border-radius:24px;background:#16242c;text-align:center}
+h1{font-size:20px;margin:0 0 12px} p{margin:0;color:#b6c2c9;line-height:1.5}</style></head>
+<body><div class="card"><h1>${title}</h1><p>${body}</p></div></body></html>`);
+  }
+
   /** GET /api/instagram/insights?days=7|14|30&refresh=1 */
   static async insights(req: Request, res: Response, next: NextFunction) {
     try {
