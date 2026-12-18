@@ -116,7 +116,7 @@ export default function Contact() {
               </span>
             )}
           </label>
-          <button className="btn btn-ember" type="submit" disabled={status.kind === "sending"}>
+          <button className="btn btn-accent" type="submit" disabled={status.kind === "sending"}>
             {status.kind === "sending" ? "Sending…" : "Send message"} <Arrow />
           </button>
           <p role="status" className={`form-status ${status.kind}`}>

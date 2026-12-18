@@ -9,7 +9,7 @@ export default function NotFound() {
       <div className="wrap">
         <p className="label">404</p>
         <h1 className="display page-title">This page took a day off.</h1>
-        <Link to="/" className="btn btn-ember">
+        <Link to="/" className="btn btn-accent">
           Back to home <Arrow />
         </Link>
       </div>

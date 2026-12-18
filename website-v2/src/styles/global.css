@@ -1,18 +1,20 @@
-/* CollabSkool brand system v2 — built on the DUOD kit tokens (Ember / Carbon / Porcelain, DM Sans + DM Mono). */
+/* CollabSkool brand system v2 — DUOD kit layout + type (DM Sans / DM Mono), CollabSkool teal from the app and admin panel. */
 @font-face { font-family: "DM Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/DMSans_400Regular.ttf") format("truetype"); }
 @font-face { font-family: "DM Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/DMSans_700Bold.ttf") format("truetype"); }
 @font-face { font-family: "DM Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/DMMono_400Regular.ttf") format("truetype"); }
 
 :root {
-  --ember: #ff4b1c;
-  --ember-soft: #ffe4da;
-  --carbon: #101010;
-  --carbon-2: #1b1b1b;
-  --carbon-3: #2a2a2a;
-  --porcelain: #f7f6f2;
-  --porcelain-2: #ecebe5;
-  --muted-dark: #a8a7a2; /* secondary text on Carbon (contrast 8:1) */
-  --muted-light: #55544f; /* secondary text on Porcelain (contrast 7:1) */
+  --accent: #31c7ac;        /* app primaryColor */
+  --accent-bright: #49dcbc; /* app toggle_color */
+  --accent-deep: #186154;   /* app gradient end */
+  --accent-soft: #d7f4ee;
+  --carbon: #04100f;        /* deep teal-black, like the app background */
+  --carbon-2: #0e2420;
+  --carbon-3: #163630;
+  --porcelain: #f4f7f5;
+  --porcelain-2: #e3ece8;
+  --muted-dark: #9fbab4; /* secondary text on dark (contrast > 8:1) */
+  --muted-light: #4b5b57; /* secondary text on light (contrast > 7:1) */
 
   --sans: "DM Sans", system-ui, Arial, sans-serif;
   --mono: "DM Mono", ui-monospace, monospace;
@@ -34,7 +36,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .dark { background: var(--carbon); color: var(--porcelain); }
-.ember-bg { background: var(--ember); color: var(--carbon); }
+.accent-bg { background: var(--accent); color: var(--carbon); }
 .section { padding: clamp(72px, 10vw, 140px) 0; }
 
 .label { font: 400 14px/20px var(--mono); text-transform: uppercase; letter-spacing: .02em; }
@@ -45,10 +47,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .muted { color: var(--muted-light); }
 .dark .muted { color: var(--muted-dark); }
 
-/* Buttons: 48 px minimum, main action in Ember */
+/* Buttons: 48 px minimum, main action in the accent colour */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; padding: 0 26px; border-radius: 99px; border: 0; font: 700 18px var(--sans); letter-spacing: -.02em; text-decoration: none; cursor: pointer; transition: transform .2s ease, background .2s ease; }
 .btn:hover { transform: translateY(-2px); }
-.btn-ember { background: var(--ember); color: var(--carbon); }
+.btn-accent { background: var(--accent); color: var(--carbon); }
 .btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 .btn-carbon { background: var(--carbon); color: var(--porcelain); }
 .arrow { width: 18px; height: 18px; flex: none; }
@@ -56,15 +58,15 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .rule { border: 0; border-top: 1px solid currentColor; opacity: .18; margin: 0; }
 .grid { display: grid; gap: 20px; }
 .skip { position: absolute; left: -999px; top: 8px; }
-.skip:focus { left: 8px; z-index: 100; background: var(--ember); color: var(--carbon); padding: 10px 16px; border-radius: 99px; }
+.skip:focus { left: 8px; z-index: 100; background: var(--accent); color: var(--carbon); padding: 10px 16px; border-radius: 99px; }
 
-/* Signature "fluted glow" surface: ribbed glass over an ember light — the hero look of the brand */
+/* Signature "fluted glow" surface: ribbed glass over a teal light — the hero look of the brand */
 .glow {
   position: relative; isolation: isolate; overflow: hidden;
   background:
-    radial-gradient(60% 70% at 78% 40%, rgba(255, 75, 28, .95), rgba(255, 75, 28, 0) 70%),
-    radial-gradient(45% 55% at 20% 85%, rgba(255, 120, 60, .7), rgba(255, 75, 28, 0) 70%),
-    linear-gradient(180deg, #2a0a02, #101010 85%);
+    radial-gradient(60% 70% at 78% 40%, rgba(49, 199, 172, .75), rgba(49, 199, 172, 0) 70%),
+    radial-gradient(45% 55% at 20% 85%, rgba(24, 97, 84, .9), rgba(24, 97, 84, 0) 70%),
+    linear-gradient(180deg, #072723, #04100f 85%);
 }
 .glow::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;

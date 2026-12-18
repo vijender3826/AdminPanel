@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Arrow, PlayIcon } from "../components/Icons";
-import { PhoneMock } from "../components/PhoneMock";
+import { PhoneDemo } from "../components/PhoneDemo";
 import { Faq } from "../components/Faq";
 import { FEATURES, PLAY_STORE_URL, ROLES } from "../content";
 import { usePageTitle } from "./usePageTitle";
@@ -24,7 +24,7 @@ export default function Home() {
               videographers get booked for the shoot.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-ember" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
+              <a className="btn btn-accent" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
                 <PlayIcon /> Get it on Google Play
               </a>
               <Link className="btn btn-ghost" to="/brands">
@@ -33,7 +33,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-visual">
-            <PhoneMock />
+            <PhoneDemo />
           </div>
         </div>
         <div className="wrap hero-foot label">
@@ -108,7 +108,7 @@ export default function Home() {
       </section>
 
       {/* INSTAGRAM TRUST BAND */}
-      <section className="section ember-bg band">
+      <section className="section accent-bg band">
         <div className="wrap band-grid">
           <p className="label">04 / Real numbers</p>
           <h2 className="h2 reveal">No screenshots. No fake followers. Just your Instagram, verified.</h2>
@@ -144,7 +144,7 @@ export function DownloadBand() {
       <div className="wrap download-inner reveal">
         <p className="label">Your next collab is one tap away</p>
         <h2 className="display download-title">Get CollabSkool.</h2>
-        <a className="btn btn-ember" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
+        <a className="btn btn-accent" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
           <PlayIcon /> Get it on Google Play
         </a>
       </div>

@@ -41,7 +41,7 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
-        <a className="btn btn-ember header-cta" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
+        <a className="btn btn-accent header-cta" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
           <PlayIcon /> Get the app
         </a>
         <button
@@ -62,7 +62,7 @@ export function Header() {
               <span className="label">0{i + 1}</span> {n.label}
             </NavLink>
           ))}
-          <a className="btn btn-ember" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
+          <a className="btn btn-accent" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
             <PlayIcon /> Get the app
           </a>
         </div>

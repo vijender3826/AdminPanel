@@ -18,7 +18,7 @@ export default function RolePage({ role }: { role: RoleKey }) {
           </p>
           <h1 className="display page-title">{r.headline}</h1>
           <p className="lead page-lead">{r.intro}</p>
-          <a className="btn btn-ember" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
+          <a className="btn btn-accent" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
             <PlayIcon /> {r.cta}
           </a>
         </div>
