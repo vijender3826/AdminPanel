@@ -90,6 +90,22 @@ export class AuthService {
    * 409 for "identifier already registered under another role".
    * `data` lets clients offer "continue as <existingRole>" instead of a dead end.
    */
+  /**
+   * New accounts can only be Influencer, Brand or Videographer (the general "User" role was retired 2026-12-18).
+   * Existing general_user accounts can still log in; admins can move them to another role.
+   */
+  private static readonly SIGNUP_ROLES: UserRole[] = [
+    UserRole.INFLUENCER,
+    UserRole.BRAND,
+    UserRole.VIDEOGRAPHER,
+  ];
+
+  private static assertSignupRole(role: UserRole) {
+    if (!this.SIGNUP_ROLES.includes(role)) {
+      throw new ApiError(400, "Please sign up as an Influencer, Brand or Videographer.");
+    }
+  }
+
   private static roleConflictError(
     isEmail: boolean,
     existingRole: UserRole,
@@ -161,6 +177,8 @@ export class AuthService {
         ? { email: normalizedIdentifier }
         : { mobile: normalizedIdentifier },
     );
+
+    if (!existingUser) this.assertSignupRole(normalizedRole);
 
     if (existingUser) {
       const effectiveRole = await this.resolveEffectiveRole(existingUser);
@@ -276,6 +294,7 @@ export class AuthService {
 
     // If user doesn't exist, create new user
     if (!user) {
+      this.assertSignupRole(normalizedRole);
       isNewUser = true;
 
       // firstName and lastName are OPTIONAL - user can update later

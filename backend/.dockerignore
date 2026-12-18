@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+.env
+.env.*
+!.env.example
+.git
+logs
+*.log
+src/config/firebase-storage-service-account.json
+src/public/uploads

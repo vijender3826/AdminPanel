@@ -32,6 +32,13 @@ cd backend && npm install && npm run dev
 cd admin && npm install --legacy-peer-deps && npm run dev
 ```
 
+## Production (VPS) — the only deployed backend
+Vercel was retired on 2026-12-11. Production runs with Docker Compose on the VPS in `/var/www/collab`
+(`compose.yaml` here): `collab-backend` → 127.0.0.1:5101 (api.collabskool.com), `collab-admin` → 127.0.0.1:5102
+(admin.collabskool.com), nginx + certbot in front. The server's env is `/var/www/collab/backend/.env` (not in git).
+Deploy: `cd /var/www/collab && git pull && docker compose up -d --build backend` (add `admin` when it changed).
+Logs: `docker logs -f collab-backend`. The VPS also hosts an unrelated project (oyecam, PM2) — don't touch it.
+
 ## Rules / gotchas for anyone editing this repo
 - **Never hard-code credentials or config values** (keys, tokens, passwords, OTPs, test numbers, URLs of our servers). Read them via
   `config` from `backend/.env` and add the variable (empty) to `.env.example`. No literal fallbacks like `process.env.X || "secret"`.

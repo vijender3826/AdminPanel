@@ -92,6 +92,9 @@ const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.le
 
 export type InstagramProfile = {
   igUserId: string;
+  /** App-scoped Instagram user id (`id` from /me, `user_id` from the token exchange). Meta's deauthorize /
+   * data-deletion callbacks identify the user with this id. */
+  scopedId?: string;
   username: string;
   name?: string;
   accountType?: string;
@@ -283,6 +286,7 @@ export class InstagramOAuthService {
         if (failures.length) console.warn("Instagram profile: succeeded via", a.label, "after", failures);
         return {
           igUserId: String(data.user_id || data.id || tokenUserId),
+          scopedId: data.id ? String(data.id) : tokenUserId,
           username: data.username,
           name: data.name,
           accountType: data.account_type,
@@ -297,11 +301,16 @@ export class InstagramOAuthService {
         failures.push(`${a.label}: ${graphErrorMessage(err)}`);
       }
     }
-    throw new ApiError(
-      tokenRejected ? 401 : 502,
-      `Could not read Instagram profile: ${failures[0] ?? "unknown error"}`,
-      { attempts: failures },
-    );
+    console.warn("Instagram profile: all attempts failed", failures);
+    // graph.instagram.com answers "Unsupported request" when the account may not use this app:
+    // the Meta app is in Development mode and this Instagram account is not an accepted Instagram Tester,
+    // or the app is Live without Advanced Access for instagram_business_basic.
+    const notAllowed = failures.length > 0 && failures.every((f) => /unsupported (get )?request/i.test(f));
+    const message = notAllowed
+      ? "This Instagram account is not allowed to use the CollabSkool app yet. While the Meta app is in Development mode, " +
+        "the account must be added as an Instagram Tester and the invite accepted (Instagram > Settings > Website permissions > Apps and websites > Tester invites)."
+      : `Could not read Instagram profile: ${failures[0] ?? "unknown error"}`;
+    throw new ApiError(tokenRejected ? 401 : notAllowed ? 403 : 502, message, { attempts: failures });
   }
 
   private static async saveConnection(
@@ -323,6 +332,7 @@ export class InstagramOAuthService {
           meta: {
             oauth: true,
             igUserId: profile.igUserId,
+            igScopedId: profile.scopedId,
             name: profile.name,
             accountType: profile.accountType,
             profilePictureUrl: profile.profilePictureUrl,
@@ -399,6 +409,108 @@ export class InstagramOAuthService {
           "platforms.instagram.verificationStatus": "unverified",
         },
       },
+    );
+  }
+
+  // ------------------------------------------------------------ Meta callbacks (deauthorize / data deletion)
+  /**
+   * Verifies a Meta `signed_request` (base64url(signature).base64url(payload), HMAC-SHA256 with the
+   * Instagram app secret) and returns its payload. Throws 400 when it is missing, malformed or forged.
+   */
+  static parseSignedRequest(signedRequest: unknown): { user_id: string; [k: string]: any } {
+    this.assertConfigured();
+    if (typeof signedRequest !== "string" || !signedRequest.includes(".")) {
+      throw new ApiError(400, "Missing signed_request");
+    }
+    const [encodedSig, encodedPayload] = signedRequest.split(".", 2);
+    const fromB64Url = (s: string) => Buffer.from(s.replace(/-/g, "+").replace(/_/g, "/"), "base64");
+    const sig = fromB64Url(encodedSig);
+    const expected = crypto.createHmac("sha256", config.instagram.appSecret).update(encodedPayload).digest();
+    if (sig.length !== expected.length || !crypto.timingSafeEqual(sig, expected)) {
+      throw new ApiError(400, "Invalid signed_request signature");
+    }
+    let payload: any;
+    try {
+      payload = JSON.parse(fromB64Url(encodedPayload).toString("utf8"));
+    } catch {
+      throw new ApiError(400, "Invalid signed_request payload");
+    }
+    if (payload?.algorithm && String(payload.algorithm).toUpperCase() !== "HMAC-SHA256") {
+      throw new ApiError(400, "Unsupported signed_request algorithm");
+    }
+    if (payload?.user_id == null) throw new ApiError(400, "signed_request has no user_id");
+    return { ...payload, user_id: String(payload.user_id) };
+  }
+
+  /** Every OAuth-linked account that belongs to this Instagram user (matched on either id we store). */
+  private static async findByInstagramId(igId: string) {
+    return SocialAccount.find({
+      platform: "instagram",
+      "meta.oauth": true,
+      $or: [{ "meta.igUserId": igId }, { "meta.igScopedId": igId }],
+    });
+  }
+
+  /** User removed CollabSkool from Instagram > Apps and websites: drop the token and the verified link. */
+  static async handleDeauthorize(signedRequest: unknown) {
+    const { user_id } = this.parseSignedRequest(signedRequest);
+    const accounts = await this.findByInstagramId(user_id);
+    for (const acc of accounts) await this.disconnect(String(acc.userId));
+    console.log(`Instagram deauthorize: ig user ${user_id}, ${accounts.length} linked account(s) disconnected`);
+    return { removed: accounts.length };
+  }
+
+  /**
+   * User asked Meta to delete the data CollabSkool got from Instagram: delete the token and every
+   * Instagram-sourced field on the influencer profile, and keep a record the user can check.
+   */
+  static async handleDataDeletion(signedRequest: unknown) {
+    const { user_id } = this.parseSignedRequest(signedRequest);
+    const accounts = await this.findByInstagramId(user_id);
+    for (const acc of accounts) {
+      await SocialAccount.deleteOne({ _id: acc._id });
+      await Influencer.updateOne(
+        { userId: acc.userId },
+        {
+          $set: {
+            "platforms.instagram.isInstagramVerified": false,
+            "platforms.instagram.verificationStatus": "unverified",
+          },
+          $unset: {
+            "platforms.instagram.fullName": "",
+            "platforms.instagram.profileBio": "",
+            "platforms.instagram.profilePic": "",
+            "platforms.instagram.followers": "",
+            "platforms.instagram.following": "",
+            "platforms.instagram.posts": "",
+            "platforms.instagram.recentMedia": "",
+            "platforms.instagram.recentMediaFetchedAt": "",
+            "platforms.instagram.lastFetchedAt": "",
+          },
+        },
+      );
+    }
+    const confirmationCode = crypto.randomBytes(9).toString("base64url");
+    await mongoose.connection.collection("instagram_data_deletions").insertOne({
+      confirmationCode,
+      igUserId: user_id,
+      accountsDeleted: accounts.length,
+      status: "completed",
+      createdAt: new Date(),
+    });
+    console.log(`Instagram data deletion: ig user ${user_id}, ${accounts.length} account(s), code ${confirmationCode}`);
+    const base = String(config.baseUrl || "").replace(/\/$/, "");
+    return {
+      url: `${base}/api/instagram/data-deletion/status?code=${encodeURIComponent(confirmationCode)}`,
+      confirmation_code: confirmationCode,
+    };
+  }
+
+  static async getDataDeletionStatus(code: string) {
+    if (!code) return null;
+    return mongoose.connection.collection("instagram_data_deletions").findOne(
+      { confirmationCode: code },
+      { projection: { _id: 0, confirmationCode: 1, status: 1, createdAt: 1 } },
     );
   }
 
