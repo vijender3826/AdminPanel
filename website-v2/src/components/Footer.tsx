@@ -1,0 +1,54 @@
+import { Link } from "react-router-dom";
+import { Logo } from "./Logo";
+import { Arrow } from "./Icons";
+import { CONTACT_EMAIL, INSTAGRAM_URL, PLAY_STORE_URL } from "../content";
+
+export function Footer() {
+  return (
+    <footer className="footer dark">
+      <div className="wrap">
+        <div className="footer-top">
+          <div>
+            <Logo />
+            <p className="muted footer-tag">Brand collabs for creators in India.</p>
+          </div>
+          <a className="footer-mail h3" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL} <Arrow />
+          </a>
+        </div>
+        <hr className="rule" />
+        <div className="footer-cols">
+          <div>
+            <p className="label muted">For</p>
+            <Link to="/influencers">Influencers</Link>
+            <Link to="/brands">Brands</Link>
+            <Link to="/videographers">Videographers</Link>
+          </div>
+          <div>
+            <p className="label muted">Company</p>
+            <Link to="/about">About</Link>
+            <Link to="/contact">Contact</Link>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
+            <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer">Google Play</a>
+          </div>
+          <div>
+            <p className="label muted">Legal</p>
+            <a href="/privacy-policy.html">Privacy policy</a>
+            <a href="/terms-and-conditions.html">Terms and conditions</a>
+            <a href="/refund-policy.html">Refund policy</a>
+          </div>
+          <div>
+            <p className="label muted">Your data</p>
+            <a href="/delete-account.html">Delete your account</a>
+            <a href="/data-deletion.html">Instagram data deletion</a>
+          </div>
+        </div>
+        <hr className="rule" />
+        <div className="footer-bottom label muted">
+          <span>© {new Date().getFullYear()} Collabskool Private Limited</span>
+          <span>Made in India</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

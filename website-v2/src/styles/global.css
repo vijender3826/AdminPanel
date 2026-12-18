@@ -1,0 +1,77 @@
+/* CollabSkool brand system v2 — built on the DUOD kit tokens (Ember / Carbon / Porcelain, DM Sans + DM Mono). */
+@font-face { font-family: "DM Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/DMSans_400Regular.ttf") format("truetype"); }
+@font-face { font-family: "DM Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/DMSans_700Bold.ttf") format("truetype"); }
+@font-face { font-family: "DM Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/DMMono_400Regular.ttf") format("truetype"); }
+
+:root {
+  --ember: #ff4b1c;
+  --ember-soft: #ffe4da;
+  --carbon: #101010;
+  --carbon-2: #1b1b1b;
+  --carbon-3: #2a2a2a;
+  --porcelain: #f7f6f2;
+  --porcelain-2: #ecebe5;
+  --muted-dark: #a8a7a2; /* secondary text on Carbon (contrast 8:1) */
+  --muted-light: #55544f; /* secondary text on Porcelain (contrast 7:1) */
+
+  --sans: "DM Sans", system-ui, Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+
+  --gutter: clamp(20px, 5vw, 80px);
+  --max: 1240px;
+  --radius: 28px;
+  --radius-sm: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; font: 400 18px/1.5 var(--sans); color: var(--carbon); background: var(--porcelain); }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.dark { background: var(--carbon); color: var(--porcelain); }
+.ember-bg { background: var(--ember); color: var(--carbon); }
+.section { padding: clamp(72px, 10vw, 140px) 0; }
+
+.label { font: 400 14px/20px var(--mono); text-transform: uppercase; letter-spacing: .02em; }
+.display { font: 700 clamp(48px, 8vw, 112px)/.95 var(--sans); letter-spacing: -.055em; margin: 0; }
+.h2 { font: 700 clamp(34px, 4.6vw, 60px)/1.02 var(--sans); letter-spacing: -.045em; margin: 0; }
+.h3 { font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--sans); letter-spacing: -.03em; margin: 0; }
+.lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; max-width: 36em; }
+.muted { color: var(--muted-light); }
+.dark .muted { color: var(--muted-dark); }
+
+/* Buttons: 48 px minimum, main action in Ember */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; padding: 0 26px; border-radius: 99px; border: 0; font: 700 18px var(--sans); letter-spacing: -.02em; text-decoration: none; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-ember { background: var(--ember); color: var(--carbon); }
+.btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn-carbon { background: var(--carbon); color: var(--porcelain); }
+.arrow { width: 18px; height: 18px; flex: none; }
+
+.rule { border: 0; border-top: 1px solid currentColor; opacity: .18; margin: 0; }
+.grid { display: grid; gap: 20px; }
+.skip { position: absolute; left: -999px; top: 8px; }
+.skip:focus { left: 8px; z-index: 100; background: var(--ember); color: var(--carbon); padding: 10px 16px; border-radius: 99px; }
+
+/* Signature "fluted glow" surface: ribbed glass over an ember light — the hero look of the brand */
+.glow {
+  position: relative; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 78% 40%, rgba(255, 75, 28, .95), rgba(255, 75, 28, 0) 70%),
+    radial-gradient(45% 55% at 20% 85%, rgba(255, 120, 60, .7), rgba(255, 75, 28, 0) 70%),
+    linear-gradient(180deg, #2a0a02, #101010 85%);
+}
+.glow::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, rgba(0,0,0,.18) 2px 9px, rgba(255,255,255,0) 9px 14px);
+  mix-blend-mode: overlay;
+}
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }

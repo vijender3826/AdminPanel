@@ -1,0 +1,18 @@
+import { Link } from "react-router-dom";
+import { Arrow } from "../components/Icons";
+import { usePageTitle } from "./usePageTitle";
+
+export default function NotFound() {
+  usePageTitle("Page not found — CollabSkool");
+  return (
+    <section className="page-hero dark glow notfound">
+      <div className="wrap">
+        <p className="label">404</p>
+        <h1 className="display page-title">This page took a day off.</h1>
+        <Link to="/" className="btn btn-ember">
+          Back to home <Arrow />
+        </Link>
+      </div>
+    </section>
+  );
+}

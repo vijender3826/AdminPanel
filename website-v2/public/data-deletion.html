@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagram Data Deletion | Collab Skool</title>
+    <meta
+      name="description"
+      content="How to remove CollabSkool's access to your Instagram account and delete the Instagram data CollabSkool stores."
+    />
+    <meta
+      name="keywords"
+      content="Collab Skool privacy policy, data protection, personal information, creator platform"
+    />
+    <link rel="icon" href="favcion.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#04100f",
+              deep: "#010807",
+              panel: "#0b2420",
+              card: "#0e2f2a",
+              accent: "#3fe0c8",
+              accentDark: "#1ec5ac",
+              muted: "#9bbab4",
+            },
+            boxShadow: {
+              glow: "0 24px 80px rgba(6, 120, 104, 0.45)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        font-family: "Space Grotesk", "Cabin", sans-serif;
+        background: #010807;
+      }
+
+      .bg-grid {
+        background-image:
+          linear-gradient(rgba(18, 56, 50, 0.2) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(18, 56, 50, 0.2) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: radial-gradient(
+          circle at center,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.4) 55%,
+          transparent 80%
+        );
+      }
+
+      .shadow-core {
+        background: radial-gradient(
+          circle at 50% 20%,
+          rgba(10, 28, 25, 0.95) 0%,
+          rgba(10, 28, 25, 0.6) 35%,
+          rgba(4, 12, 11, 0.25) 60%,
+          transparent 82%
+        );
+      }
+
+      .social-follow a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 18px;
+
+        transition: all 0.35s ease;
+        text-decoration: none;
+      }
+
+      .social-follow {
+        margin-top: 16px;
+        display: flex;
+        gap: 18px;
+      }
+
+      .social-follow a:hover {
+        color: #3fe0c8; /* accent color */
+        border-color: rgba(63, 224, 200, 0.4);
+        background: rgba(63, 224, 200, 0.08);
+
+        transform: translateY(-6px) scale(1.08);
+
+        box-shadow:
+          0 0 14px rgba(63, 224, 200, 0.45),
+          inset 0 0 10px rgba(63, 224, 200, 0.15);
+      }
+
+      .footer-link {
+        display: inline-block;
+        color: rgba(255, 255, 255, 0.7);
+        transition:
+          color 0.25s ease,
+          transform 0.25s ease,
+          text-shadow 0.25s ease;
+      }
+
+      .footer-link:hover {
+        color: #3fe0c8;
+        transform: translateY(-4px);
+        text-shadow: 0 0 8px rgba(63, 224, 200, 0.35);
+      }
+      /* NAV ITEMS BASE STYLE */
+      header nav a,
+      header nav button {
+        font-size: 1rem;
+        padding: 0.5rem 0.9rem;
+        margin: 0 0.2rem;
+        border-radius: 0.5rem;
+        transition: all 0.35s ease;
+      }
+
+      /* NAV HOVER GLOW EFFECT */
+      header nav a:hover,
+      header nav button:hover {
+        background: rgba(16, 185, 129, 0.1);
+        box-shadow:
+          0 0 8px rgba(16, 185, 129, 0.6),
+          0 0 16px rgba(16, 185, 129, 0.5),
+          0 0 30px rgba(16, 185, 129, 0.4),
+          0 0 60px rgba(16, 185, 129, 0.3);
+        transform: translateY(-2px);
+        color: #00ffd9;
+      }
+
+      /* NAV GAP PERFECT SPACING */
+      header nav {
+        gap: 0.8rem;
+      }
+
+      /* MOBILE MENU HOVER SAME EFFECT */
+      #mobile-menu a:hover {
+        background: rgba(16, 185, 129, 0.1);
+        box-shadow:
+          0 0 8px rgba(16, 185, 129, 0.6),
+          0 0 16px rgba(16, 185, 129, 0.5),
+          0 0 30px rgba(16, 185, 129, 0.4),
+          0 0 60px rgba(16, 185, 129, 0.3);
+        transform: translateY(-1px);
+        color: #00ffd9;
+      }
+      footer img {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+        height: 70px !important;
+      }
+
+      footer .grid {
+        gap: 40px !important;
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <div class="relative min-h-screen overflow-x-hidden bg-deep">
+      <div class="absolute inset-0 shadow-core"></div>
+      <div class="absolute inset-0 bg-grid opacity-40"></div>
+      <div
+        class="pointer-events-none absolute left-1/2 top-[18%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-emerald-400/10 blur-[130px]"
+      ></div>
+      <div
+        class="pointer-events-none absolute left-[12%] top-[25%] h-44 w-44 rounded-full bg-emerald-400/10 blur-[90px]"
+      ></div>
+      <div
+        class="pointer-events-none absolute right-[12%] bottom-[18%] h-52 w-52 rounded-full bg-emerald-400/10 blur-[110px]"
+      ></div>
+
+      <header
+        class="fixed top-4 left-1/2 -translate-x-1/2 z-50 relative flex w-[90vw] max-w-[1680px] items-center justify-between rounded-full border border-white/10 bg-[#0a1f1c]/70 px-6 py-3 backdrop-blur"
+      >
+        <a href="index.html" class="flex items-center gap-3">
+          <img
+            src="public/images/logo2.png"
+            alt="Collab Skool"
+            class="h-16 w-auto object-contain"
+          />
+        </a>
+        <nav class="hidden items-center gap-8 text-sm text-white/80 md:flex">
+          <a href="index.html" class="transition hover:text-white">Home</a>
+          <a href="about-us.html" class="transition hover:text-white"
+            >About Us</a
+          >
+          <a href="blogs.html" class="transition hover:text-white">Blogs</a>
+          <a href="enquiry.html" class="transition hover:text-white">Enquiry</a>
+          <button
+            class="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30"
+          >
+            <span class="text-lg">&#128241;</span> Get The Mobile App
+          </button>
+          <a
+            href="contact-us.html"
+            class="rounded-full bg-accent px-5 py-2 text-xs font-semibold text-ink shadow-lg shadow-emerald-400/30 transition hover:bg-accentDark"
+          >
+            Contact Us
+          </a>
+        </nav>
+        <div class="relative md:hidden">
+          <button
+            type="button"
+            class="js-nav-toggle flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="text-lg">&#9776;</span> Menu
+          </button>
+          <div
+            id="mobile-menu"
+            class="js-nav-panel absolute right-0 mt-3 hidden w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#071c18]/95 p-4 text-sm text-white/80 shadow-glow backdrop-blur"
+          >
+            <a
+              href="index.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Home</a
+            >
+            <a
+              href="about-us.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >About Us</a
+            >
+            <a
+              href="blogs.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Blogs</a
+            >
+            <a
+              href="enquiry.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Enquiry</a
+            >
+            <a
+              href="privacy-policy.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Privacy Policy</a
+            >
+            <a
+              href="terms-and-conditions.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Terms &amp; Conditions</a
+            >
+            <a
+              href="refund-policy.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Refund Policy</a
+            >
+            <a
+              href="contact-us.html"
+              class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
+              >Contact Us</a
+            >
+            <a
+              href="#"
+              class="mt-2 flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/80 hover:border-white/30"
+            >
+              <span>Get The Mobile App</span>
+              <span class="text-lg">&#128241;</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="relative z-10 mx-auto flex w-[90vw] max-w-[900px] flex-col gap-8 pb-16 pt-28"
+      >
+        <section class="text-center">
+          <p class="text-sm uppercase tracking-[0.3em] text-white/60">Your data</p>
+          <h1 class="mt-3 text-4xl font-semibold md:text-5xl">Instagram Data Deletion</h1>
+          <p class="mx-auto mt-4 max-w-2xl text-sm text-white/70 md:text-base">When you connect Instagram to CollabSkool, we store your Instagram access token, profile details (username, name, profile photo, bio), follower and post counts, insights and your recent posts. Here is how to remove that data.</p>
+          <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.25em] text-white/70">
+            Last updated: December 11, 2026
+          </div>
+        </section>
+        <section class="flex flex-col gap-6">
+          <div id="in-app" class="rounded-2xl border border-white/10 bg-panel/80 p-6">
+            <h2 class="text-xl font-semibold">Option 1: Disconnect in the CollabSkool app</h2>
+            <div class="mt-3 space-y-3 text-sm leading-relaxed text-white/75 md:text-base">
+              <p>Open the CollabSkool app, go to your profile, open <b>Instagram</b> and tap <b>Disconnect</b>. We delete your Instagram access token immediately and stop reading your Instagram data.</p></div>
+          </div>
+          <div id="instagram" class="rounded-2xl border border-white/10 bg-panel/80 p-6">
+            <h2 class="text-xl font-semibold">Option 2: Remove CollabSkool from Instagram</h2>
+            <div class="mt-3 space-y-3 text-sm leading-relaxed text-white/75 md:text-base">
+              <ol class="list-decimal space-y-1 pl-5">
+                <li>Open Instagram and go to <b>Settings and activity</b>.</li>
+                <li>Tap <b>Website permissions</b> &rarr; <b>Apps and websites</b>.</li>
+                <li>Under <b>Active</b>, select <b>collabSkool</b> and tap <b>Remove</b>.</li>
+              </ol>
+              <p>Instagram notifies us automatically. We then delete your access token and all Instagram data we stored (profile details, statistics, insights and posts). You receive a confirmation code from Instagram that you can use to check the status of your request.</p></div>
+          </div>
+          <div id="email" class="rounded-2xl border border-white/10 bg-panel/80 p-6">
+            <h2 class="text-xl font-semibold">Option 3: Ask us by email</h2>
+            <div class="mt-3 space-y-3 text-sm leading-relaxed text-white/75 md:text-base">
+              <p>Email <a class="text-accent underline" href="mailto:team@collabskool.com?subject=Instagram%20data%20deletion%20request">team@collabskool.com</a> from the email or phone number registered with CollabSkool, with your Instagram username. We delete the data within 30 days and confirm by email.</p></div>
+          </div>
+          <div id="account" class="rounded-2xl border border-white/10 bg-panel/80 p-6">
+            <h2 class="text-xl font-semibold">Delete your whole CollabSkool account</h2>
+            <div class="mt-3 space-y-3 text-sm leading-relaxed text-white/75 md:text-base">
+              <p>To delete your CollabSkool account and all of its data, see <a class="text-accent underline" href="/delete-account">Delete your account</a>.</p></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="relative z-10 border-t border-white/10 bg-[#050f0e]">
+        <div
+          class="mx-auto flex w-[90vw] max-w-[1280px] shadow-core flex-col gap-8 py-14 md:flex-row md:items-start md:justify-between"
+        >
+          <div class="max-w-sm">
+            <div class="flex items-center gap-3">
+              <img
+                alt="Collab Skool"
+                src="public/images/logo2.png"
+                class="h-20 -mt-4 -ml-10 w-auto object-contain"
+              />
+            </div>
+            <p class="mt-3 text-lg text-white/80">
+              Connecting creators, brands & fans through meaningful
+              collaborations.
+            </p>
+          </div>
+          <div class="grid gap-20 text-xs text-white/80 sm:grid-cols-3">
+            <div>
+              <p
+                class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70"
+              >
+                Quick Links
+              </p>
+              <div class="mt-6 flex flex-col text-base gap-2">
+                <a href="index.html" class="footer-link">Home</a>
+                <a href="about-us.html" class="footer-link">About Us</a>
+                <a href="contact-us.html" class="footer-link">Contact Us</a>
+                <a href="privacy-policy.html" class="footer-link"
+                  >Privacy Policy</a
+                >
+                <a href="terms-and-conditions.html" class="footer-link"
+                  >Terms &amp; Conditions</a
+                >
+                <a href="refund-policy.html" class="footer-link"
+                  >Refund Policy</a
+                >
+              </div>
+            </div>
+            <div>
+              <p
+                class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70"
+              >
+                Who It is For
+              </p>
+              <div class="mt-6 flex flex-col text-base gap-2">
+                <span>For Influencers</span>
+                <span>For Videographers/Editor</span>
+                <span>For Brands</span>
+              </div>
+            </div>
+            <div>
+              <p
+                class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70"
+              >
+                Follow us on
+              </p>
+              <div class="social-follow">
+                <a
+                  href="https://www.instagram.com/collabskool/"
+                  aria-label="Instagram"
+                >
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="YouTube">
+                  <i class="fa-brands fa-youtube"></i>
+                </a>
+
+                <a href="#" aria-label="LinkedIn">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-white/10 py-4 text-center text-base text-white/80"
+        >
+          © <span id="year"></span> Collabs Kool. All Rights Reserved.
+        </div>
+      </footer>
+    </div>
+    <script>
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      document.querySelectorAll(".js-nav-toggle").forEach((button) => {
+        const panel = button.parentElement.querySelector(".js-nav-panel");
+        if (!panel) return;
+
+        const closeMenu = () => {
+          panel.classList.add("hidden");
+          button.setAttribute("aria-expanded", "false");
+        };
+
+        button.addEventListener("click", () => {
+          const isHidden = panel.classList.toggle("hidden");
+          button.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!button.parentElement.contains(event.target)) {
+            closeMenu();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
