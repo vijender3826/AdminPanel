@@ -19,7 +19,6 @@ type Audience = "all" | "role" | "users";
 type PickedUser = { _id: string; name: string; sub?: string; avatar?: string };
 
 const ROLES = [
-  { value: "general_user", label: "Users" },
   { value: "influencer", label: "Influencers" },
   { value: "brand", label: "Brands" },
   { value: "videographer", label: "Videographers" },

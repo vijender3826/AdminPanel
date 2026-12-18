@@ -958,10 +958,8 @@ export const userType: FormField[] = [
     name: "role",
     placeholder: "Select role",
     options: [
-      { label: "General User", value: "general_user" },
       { label: "Influencer", value: "influencer" },
       { label: "Brand", value: "brand" },
-      { label: "Educator", value: "educator" },
       { label: "Videographer", value: "videographer" },
     ],
     required: true,
@@ -1944,10 +1942,8 @@ export const userFormFields: FormField[] = [
     placeholder: "Select role",
     required: true,
     options: [
-      { label: "General User", value: "general_user" },
       { label: "Influencer", value: "influencer" },
       { label: "Brand", value: "brand" },
-      { label: "Educator", value: "educator" },
       { label: "Videographer", value: "videographer" },
     ],
   },
