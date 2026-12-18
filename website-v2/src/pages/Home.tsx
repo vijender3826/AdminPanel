@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Arrow, PlayIcon } from "../components/Icons";
 import { PhoneDemo } from "../components/PhoneDemo";
+import { FilmSection } from "../components/FilmSection";
 import { Faq } from "../components/Faq";
 import { FEATURES, PLAY_STORE_URL, ROLES } from "../content";
 import { usePageTitle } from "./usePageTitle";
@@ -42,6 +43,9 @@ export default function Home() {
           <span>Official Instagram login</span>
         </div>
       </section>
+
+      {/* FILM: the whole workflow, right below the phone */}
+      <FilmSection />
 
       {/* ROLES */}
       <section className="section">
