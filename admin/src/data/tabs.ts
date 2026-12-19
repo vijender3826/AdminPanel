@@ -371,6 +371,14 @@ export const tabs = [
     permission: "influencerManagement",
     tabs: [
       {
+        id: 505,
+        icon: FaCheckCircle,
+        label: "Private Creator Leads",
+        permission: "viewApprovedInfluencers",
+        pageTitle: "Private Creator Leads",
+        href: "/dashboard/influencer/leads",
+      },
+      {
         id: 501,
         icon: FaCheckCircle,
         label: "All Influencers",
