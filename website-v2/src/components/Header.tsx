@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Logo } from "./Logo";
 import { PlayIcon } from "./Icons";
 import { PLAY_STORE_URL } from "../content";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { to: "/influencers", label: "Influencers" },
@@ -44,6 +45,7 @@ export function Header() {
         <a className="btn btn-accent header-cta" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
           <PlayIcon /> Get the app
         </a>
+        <ThemeToggle />
         <button
           className="menu-btn"
           aria-expanded={open}

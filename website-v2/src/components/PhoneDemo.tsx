@@ -28,6 +28,33 @@ const SCENES: Scene[] = [
 const STEPS = ["Pick your role", "Verify mobile", "Connect Instagram", "Get campaigns"];
 const TOTAL = SCENES.reduce((s, x) => s + x.ms, 0);
 const PHONE = "98765 43210";
+
+/** The phone is laid out at 300 x 633 px and scaled as one piece to fit the viewport (smooth on resize). */
+const PHONE_W = 300;
+const PHONE_H = 633;
+function phoneScale() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (w <= 900) return Math.min(1.05, (w * 0.78) / PHONE_W); // stacked layout: fit the width
+  // side-by-side: leave room for the header, the step chips and some air
+  return Math.max(0.62, Math.min(1.3, (h - 230) / PHONE_H, (w * 0.3) / PHONE_W));
+}
+function usePhoneScale() {
+  const [k, setK] = useState(() => (typeof window === "undefined" ? 1 : phoneScale()));
+  useEffect(() => {
+    let raf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setK(phoneScale()));
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+  return k;
+}
 const OTP = "123456";
 
 function locate(elapsed: number) {
@@ -45,6 +72,7 @@ const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}K` : `${Math.ro
 export function PhoneDemo() {
   const [elapsed, setElapsed] = useState(0);
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
+  const scale = usePhoneScale();
   const screenRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -82,8 +110,10 @@ export function PhoneDemo() {
     if (!el) return setCursor(null);
     const s = screen.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    setCursor({ x: r.left - s.left + r.width * 0.62, y: r.top - s.top + r.height * 0.55 });
-  }, [target, i]);
+    // rects are in scaled (screen) pixels; the finger lives inside the unscaled phone
+    const f = s.width / (screen.offsetWidth || s.width);
+    setCursor({ x: (r.left - s.left + r.width * 0.62) / f, y: (r.top - s.top + r.height * 0.55) / f });
+  }, [target, i, scale]);
 
   const typed = PHONE.slice(0, Math.floor(clamp((t - 300) / 1700) * PHONE.length));
   const otpCount = Math.floor(clamp((t - 300) / 1500) * OTP.length);
@@ -91,6 +121,8 @@ export function PhoneDemo() {
 
   return (
     <div className="demo" ref={rootRef}>
+      <div className="phone-box" style={{ width: PHONE_W * scale, height: PHONE_H * scale }}>
+      <div className="phone-scale" style={{ transform: `scale(${scale})` }}>
       <div className="phone" aria-hidden="true">
         <div className="phone-notch" />
         <div className="phone-screen" ref={screenRef}>
@@ -251,6 +283,8 @@ export function PhoneDemo() {
             />
           )}
         </div>
+      </div>
+      </div>
       </div>
 
       <ol className="demo-steps" aria-label="How the app works">
