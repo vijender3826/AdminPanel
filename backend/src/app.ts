@@ -36,7 +36,6 @@ if (config.security.rateLimitEnabled) {
 // Middleware for parsing JSON and URL-encoded bodies
 app.use(
   express.json({
-    limit: "1mb", // creator-leads CSV import sends up to 512 KB of text
     verify: (req, _res, buf) => {
       const originalUrl = ((req as express.Request).originalUrl || "").toString();
       if (originalUrl.startsWith("/api/shoutout/payment/webhook")) {

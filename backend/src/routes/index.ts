@@ -55,7 +55,6 @@ import transactionRoutes from "../admin/transaction/transaction.routes";
 import privacyPolicyRoutes from "../admin/privacy-policy/privacyPolicy.routes";
 import termsAndConditionsRoutes from "../admin/terms-and-conditions/termsAndConditions.routes";
 import refundPolicyRoutes from "../admin/refund-and-cancellation/refundPolicy.routes";
-import creatorLeadRoutes from "../admin/creatorLeads/creatorLeads.routes";
 import bankAdminRoutes from "../admin/bank/bank.routes";
 
 const router = Router();
@@ -92,7 +91,6 @@ router.use("/admin/learning", learningAdminRoutes);
 
 // Applications should be mounted on a dedicated path so they don't swallow all other routes
 router.use("/admin/transactions", transactionRoutes);
-router.use("/admin/creator-leads", creatorLeadRoutes);
 router.use("/admin", adminRoutes);
 router.use("/admin", webCmsAdminRoutes);
 router.use("/admin/banks", bankAdminRoutes);
