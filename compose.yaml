@@ -18,6 +18,9 @@ services:
     ports:
       - "127.0.0.1:5101:5030"
     shm_size: "1gb"
+    volumes:
+      # Locally stored uploads (profile photos etc.) must survive rebuilds; without this every deploy wiped them.
+      - backend-uploads:/app/src/public/uploads
 
   admin:
     build:
@@ -35,3 +38,6 @@ services:
       NODE_ENV: production
     ports:
       - "127.0.0.1:5102:3000"
+
+volumes:
+  backend-uploads:
