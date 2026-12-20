@@ -3,6 +3,7 @@ import { Arrow, PlayIcon } from "../components/Icons";
 import { PhoneDemo } from "../components/PhoneDemo";
 import { FilmSection } from "../components/FilmSection";
 import { Faq } from "../components/Faq";
+import { Showcase } from "../components/Showcase";
 import { FEATURES, PLAY_STORE_URL, ROLES } from "../content";
 import { usePageTitle } from "./usePageTitle";
 
@@ -123,11 +124,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* REAL PROFILES (hidden until there are real, approved accounts) */}
+      <Showcase
+        dark
+        roles={["brands", "influencers", "videographers"]}
+        label="05 / On CollabSkool now"
+        title="Who's on CollabSkool."
+      />
+
       {/* FAQ */}
       <section className="section">
         <div className="wrap faq-grid">
           <div className="section-head reveal">
-            <p className="label muted">05 / Questions</p>
+            <p className="label muted">06 / Questions</p>
             <h2 className="h2">Quick answers.</h2>
             <Link to="/contact" className="btn btn-carbon faq-cta">
               Ask us anything <Arrow />

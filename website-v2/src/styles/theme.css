@@ -71,3 +71,12 @@ body, .dark, .glow, .header, .footer, .form, .field input, .field textarea, .the
 [data-theme="light"] .field-err,
 [data-theme="light"] .form-status.error { color: #b3261e; }
 [data-theme="light"] .form-status.ok { color: #137333; }
+
+/* ---------- showcase cards ---------- */
+[data-theme="light"] .dark .sc-card:not(.sc-join) { background: #fff; color: var(--carbon); }
+[data-theme="light"] .dark .sc-join { color: var(--carbon); }
+[data-theme="light"] .dark .sc-meta { color: var(--muted-light); }
+[data-theme="light"] .dark .sc-chip:not(.is-stat) { background: rgba(4, 16, 15, .07); }
+[data-theme="light"] .sc-open,
+[data-theme="light"] .dark .sc-open { color: var(--accent-ink); }
+[data-theme="light"] .sc-avatar { box-shadow: 0 0 0 3px #fff; }

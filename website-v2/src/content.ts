@@ -3,6 +3,17 @@
 
 export const PLAY_STORE_URL = import.meta.env.VITE_PLAY_STORE_URL as string;
 export const API_URL = import.meta.env.VITE_API_URL as string;
+
+/**
+ * Link that "opens the app": the Play Store listing shows Open when CollabSkool is installed, Install when not.
+ * The install referrer (utm_*) says which website card was tapped, e.g. "influencer_<id>".
+ */
+export const appLink = (content: string) => {
+  if (!PLAY_STORE_URL) return "#";
+  const url = new URL(PLAY_STORE_URL);
+  url.searchParams.set("referrer", `utm_source=website&utm_medium=showcase&utm_content=${content}`);
+  return url.toString();
+};
 export const CONTACT_EMAIL = "team@collabskool.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/collabskool/";
 

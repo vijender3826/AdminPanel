@@ -184,3 +184,41 @@
 /* portrait screens (phones, tablets upright): a 100vh box would be mostly empty bars, so show the film at its own 16:9 */
 @media (max-aspect-ratio: 5/4) { .film { height: auto; min-height: 0; aspect-ratio: 16 / 9; } }
 @media (max-width: 640px) { .film-sound { padding: 7px 11px; font-size: 12px; } .film-sound svg { width: 15px; height: 15px; } }
+
+/* ---------- showcase: real profiles from the API (components/Showcase.tsx) ---------- */
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: clamp(12px, 1.4vw, 20px); }
+.sc-card { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-sm); overflow: hidden; text-decoration: none; background: var(--porcelain-2); color: var(--carbon); transition: transform .3s ease, box-shadow .3s ease; animation: sc-in .6s ease both; }
+.dark .sc-card { background: var(--carbon-2); color: var(--porcelain); }
+.sc-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(4, 16, 15, .6); }
+.sc-card:hover .sc-open { text-decoration: underline; text-underline-offset: 5px; }
+@keyframes sc-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.sc-media { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(135deg, var(--accent-deep), var(--carbon-3)); }
+.sc-media > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.sc-brand .sc-media { background: #fff; }
+.sc-brand .sc-media > img:first-child { object-fit: contain; padding: 16%; }
+.sc-avatar { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--carbon-2); }
+.sc-initials { font: 700 clamp(36px, 3vw, 52px)/1 var(--sans); letter-spacing: -.04em; color: var(--accent-bright); }
+.sc-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 16px 18px 18px; }
+.sc-name { display: block; font-weight: 700; font-size: 1.05em; line-height: 1.25; }
+.sc-tick { display: inline-block; width: 1.05em; height: 1.05em; margin-left: 5px; vertical-align: -.16em; color: var(--accent); }
+.sc-meta { font: 400 13px/18px var(--mono); text-transform: uppercase; letter-spacing: .02em; color: var(--muted-light); }
+.dark .sc-meta { color: var(--muted-dark); }
+.sc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.sc-chip { font-size: 13px; line-height: 18px; padding: 3px 10px; border-radius: 99px; background: rgba(4, 16, 15, .07); }
+.dark .sc-chip { background: rgba(244, 247, 245, .09); }
+.sc-chip.is-stat { background: var(--accent); color: var(--carbon); font-weight: 700; }
+.sc-open { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--accent-deep); }
+.dark .sc-open { color: var(--accent); }
+.sc-join { justify-content: flex-start; gap: 8px; min-height: 240px; padding: 28px 24px 24px; background: transparent; border: 2px dashed rgba(49, 199, 172, .6); }
+.dark .sc-join { background: transparent; }
+.sc-join .sc-open { margin-top: 6px; padding-top: 0; }
+.sc-join-plus { font: 700 44px/1 var(--sans); color: var(--accent); }
+@media (max-width: 600px) {
+  .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sc-body { padding: 12px 12px 14px; gap: 4px; }
+  .sc-name { font-size: .95em; }
+  .sc-meta { font-size: 11px; line-height: 16px; }
+  .sc-chip { font-size: 12px; padding: 2px 8px; }
+  .sc-join { min-height: 200px; padding: 20px 14px 14px; }
+  .sc-join-plus { font-size: 36px; }
+}
