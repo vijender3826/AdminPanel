@@ -3,10 +3,11 @@ import { API_URL, appLink, type RoleKey } from "../content";
 import { Arrow } from "./Icons";
 
 /**
- * Real brands, influencers and videographers on CollabSkool, from GET /api/web/showcase.
- * The API only returns active accounts with an approved profile (never demo or test accounts), so the
- * section stays honest: it shows nothing until real people are there, and grows as they join.
- * Every card opens the app (Play Store listing: "Open" if installed, "Install" if not).
+ * Brands, influencers and videographers on CollabSkool, from GET /api/web/showcase.
+ * Real accounts (active, approved profile) come first. While a role has only a few, the API tops it up with
+ * demo accounts flagged `sample`: those are always labelled "Sample" here and never show a person's photo,
+ * followers or a verified badge, so no example profile passes for a real one. Samples vanish on their own
+ * once enough real people have joined. Every card opens the app (Play Store: "Open" if installed).
  */
 
 export interface ShowcaseCard {
@@ -19,6 +20,7 @@ export interface ShowcaseCard {
   tags: string[];
   followers?: number;
   verified?: boolean;
+  sample?: boolean;
 }
 type ShowcaseData = Record<RoleKey, ShowcaseCard[]>;
 
@@ -55,13 +57,18 @@ function Card({ card }: { card: ShowcaseCard }) {
   const role = GROUPS[`${card.role}s` as RoleKey].singular;
   return (
     <a
-      className={`sc-card sc-${card.role}`}
-      href={appLink(`${card.role}_${card.id}`)}
+      className={`sc-card sc-${card.role}${card.sample ? " is-sample" : ""}`}
+      href={appLink(`${card.sample ? "sample_" : ""}${card.role}_${card.id}`)}
       target="_blank"
       rel="noreferrer"
-      aria-label={`${card.name}, ${role}${card.city ? ` in ${card.city}` : ""}. Open in the CollabSkool app`}
+      aria-label={`${card.sample ? "Sample profile: " : ""}${card.name}, ${role}${card.city ? ` in ${card.city}` : ""}. Open in the CollabSkool app`}
     >
       <span className={`sc-media${card.cover ? " is-cover" : ""}`}>
+        {card.sample && (
+          <span className="sc-badge" aria-hidden="true">
+            Sample
+          </span>
+        )}
         {image && !broken ? (
           <img src={image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
         ) : (
@@ -149,10 +156,14 @@ export function Showcase({ roles, label, title, dark, max = 8 }: ShowcaseProps) 
     };
   }, []);
 
-  const cards = data ? interleave(roles.map((r) => data[r] || []), max) : [];
-  if (cards.length === 0) return null; // nothing real to show yet (or the API is unreachable)
-  const shown = (r: RoleKey) => cards.filter((c) => `${c.role}s` === r).length;
-  const joinRoles = roles.filter((r) => shown(r) < JOIN_CARD_BELOW);
+  const lists = roles.map((r) => data?.[r] || []);
+  // Real profiles always before samples, whatever their role.
+  const real = interleave(lists.map((l) => l.filter((c) => !c.sample)), max);
+  const samples = interleave(lists.map((l) => l.filter((c) => c.sample)), max - real.length);
+  const cards = [...real, ...samples];
+  if (cards.length === 0) return null; // nothing to show (or the API is unreachable)
+  const count = (list: ShowcaseCard[], r: RoleKey) => list.filter((c) => `${c.role}s` === r).length;
+  const joinRoles = roles.filter((r) => count(real, r) < JOIN_CARD_BELOW);
   const headingId = `showcase-${roles.join("-")}`;
 
   return (
@@ -163,14 +174,17 @@ export function Showcase({ roles, label, title, dark, max = 8 }: ShowcaseProps) 
           <h2 className="h2" id={headingId}>
             {title}
           </h2>
-          <p className="muted">Tap a profile to continue in the CollabSkool app.</p>
+          <p className="muted">
+            Tap a profile to continue in the CollabSkool app.
+            {samples.length > 0 && " Cards marked Sample are example profiles, not real accounts."}
+          </p>
         </div>
         <div className="sc-grid">
           {cards.map((c) => (
             <Card key={c.id} card={c} />
           ))}
           {joinRoles.map((r) => (
-            <JoinCard key={r} role={r} alone={shown(r) === 0} />
+            <JoinCard key={r} role={r} alone={count(cards, r) === 0} />
           ))}
         </div>
       </div>

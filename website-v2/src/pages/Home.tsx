@@ -124,12 +124,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* REAL PROFILES (hidden until there are real, approved accounts) */}
+      {/* PROFILES: real accounts first; demo accounts only as labelled samples */}
       <Showcase
         dark
         roles={["brands", "influencers", "videographers"]}
-        label="05 / On CollabSkool now"
-        title="Who's on CollabSkool."
+        label="05 / Profiles"
+        title="Brands, creators and crews."
       />
 
       {/* FAQ */}

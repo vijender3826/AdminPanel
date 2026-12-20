@@ -9,11 +9,15 @@ import { config } from "../../config/config";
 
 /**
  * GET /api/web/showcase?limit=12
- * Public cards for the marketing website: real, active accounts with an approved role profile.
+ * Profile cards for the marketing website: real, active accounts with an approved role profile.
  *
  * Only display fields leave the server (name, photo, city, a few tags, follower count): no contact details,
- * Instagram tokens or media. Accounts created by `npm run seed:demo` (listed in demo_seed_records), any
- * @example.com account and the test-login numbers are never shown, so the website lists real people only.
+ * Instagram tokens or media. Test-login numbers and @example.com accounts are never real cards.
+ *
+ * While a role has fewer than SAMPLES_UNTIL real profiles, it is topped up with the `npm run seed:demo`
+ * accounts (demo_seed_records) marked `sample: true`, so the website can label them. Samples carry no photo of
+ * a person (the demo portraits are stock photos of real people), no follower count and no verified badge.
+ * They disappear on their own once a role has enough real profiles.
  */
 
 type Role = "influencer" | "brand" | "videographer";
@@ -27,12 +31,16 @@ export interface ShowcaseCard {
   tags: string[];
   followers?: number;
   verified?: boolean;
+  sample?: boolean;
 }
+type Cards = Record<Role, ShowcaseCard[]>;
 
 const CACHE_MS = 5 * 60 * 1000;
 const MAX_LIMIT = 24;
+const SAMPLES_UNTIL = 4;
 let cache: { at: number; limit: number; data: Record<string, ShowcaseCard[]> } | null = null;
 
+const ROLES = [UserRole.INFLUENCER, UserRole.BRAND, UserRole.VIDEOGRAPHER];
 const isHttpUrl = (v: unknown): v is string => typeof v === "string" && /^https?:\/\//i.test(v.trim());
 // Hide free-text junk ("ru4", "") but keep real labels such as "Food & Travel" or "Social Media Reels".
 const cleanTags = (values: unknown[], max = 2) =>
@@ -43,24 +51,12 @@ const fullName = (u: any) => [u?.firstName, u?.lastName].map((s) => String(s || 
 const isTestMobile = (mobile: string) =>
   config.testLogin.mobiles.includes(mobile) || config.testLogin.mobilePrefixes.some((p) => mobile.startsWith(p));
 
-const loadShowcase = async (limit: number): Promise<Record<string, ShowcaseCard[]>> => {
-  const demo = await mongoose.connection
-    .db!.collection("demo_seed_records")
-    .findOne({ model: "User" }, { projection: { ids: 1 } });
-  const demoIds = ((demo?.ids as mongoose.Types.ObjectId[]) || []).map((id) => new mongoose.Types.ObjectId(String(id)));
-
-  const users = (
-    await User.find({
-      _id: { $nin: demoIds },
-      role: { $in: [UserRole.INFLUENCER, UserRole.BRAND, UserRole.VIDEOGRAPHER] },
-      status: UserStatus.ACTIVE,
-      email: { $not: /@example\.com$/i },
-    })
-      .select("firstName lastName avatar role city mobile createdAt")
-      .lean()
-  ).filter((u: any) => !isTestMobile(String(u.mobile || "")));
-  const userById = new Map(users.map((u: any) => [String(u._id), u]));
-  const ids = users.map((u: any) => u._id);
+/** Cards for the given users' approved role profiles, best first (photo, verified audience, newest). */
+const buildCards = async (users: any[], sample: boolean): Promise<Cards> => {
+  const cards: Cards = { influencer: [], brand: [], videographer: [] };
+  if (!users.length) return cards;
+  const userById = new Map(users.map((u) => [String(u._id), u]));
+  const ids = users.map((u) => u._id);
 
   const [influencers, brands, videographers] = await Promise.all([
     Influencer.find({ userId: { $in: ids }, status: "approved" })
@@ -73,50 +69,53 @@ const loadShowcase = async (limit: number): Promise<Record<string, ShowcaseCard[
   ]);
 
   const industryIds = brands.map((b: any) => b.industry).filter(Boolean);
-  const industries = industryIds.length
-    ? await Industry.find({ _id: { $in: industryIds } }).select("name").lean()
-    : [];
+  const industries = industryIds.length ? await Industry.find({ _id: { $in: industryIds } }).select("name").lean() : [];
   const industryName = new Map(industries.map((i: any) => [String(i._id), i.name]));
-
-  const cards: Record<Role, ShowcaseCard[]> = { influencer: [], brand: [], videographer: [] };
+  const joinedAt = new Map<string, number>();
+  const ownerOf = (p: any, role: UserRole) => {
+    const u = userById.get(String(p.userId));
+    if (!u || u.role !== role) return null;
+    joinedAt.set(String(p._id), new Date(u.createdAt || 0).getTime());
+    return u;
+  };
 
   for (const p of influencers as any[]) {
-    const u = userById.get(String(p.userId));
-    if (!u || u.role !== UserRole.INFLUENCER) continue;
+    const u = ownerOf(p, UserRole.INFLUENCER);
     const ig = p.platforms?.instagram || {};
-    const name = fullName(u) || String(ig.fullName || "").trim();
+    const name = u && (fullName(u) || String(ig.fullName || "").trim());
     if (!name) continue;
     cards.influencer.push({
       id: String(p._id),
       role: "influencer",
       name,
-      avatar: isHttpUrl(u.avatar) ? u.avatar : undefined,
+      avatar: !sample && isHttpUrl(u.avatar) ? u.avatar : undefined,
       city: p.city || u.city || undefined,
       tags: cleanTags(p.niches || []),
-      followers: ig.isInstagramVerified && Number(ig.followers) > 0 ? Number(ig.followers) : undefined,
-      verified: !!ig.isInstagramVerified,
+      followers: !sample && ig.isInstagramVerified && Number(ig.followers) > 0 ? Number(ig.followers) : undefined,
+      verified: !sample && !!ig.isInstagramVerified,
+      ...(sample && { sample: true }),
     });
   }
 
   for (const p of brands as any[]) {
-    const u = userById.get(String(p.userId));
-    if (!u || u.role !== UserRole.BRAND) continue;
-    const name = String(p.companyName || "").trim() || fullName(u);
+    const u = ownerOf(p, UserRole.BRAND);
+    const name = u && (String(p.companyName || "").trim() || fullName(u));
     if (!name) continue;
     cards.brand.push({
       id: String(p._id),
       role: "brand",
       name,
-      avatar: isHttpUrl(p.logo) ? p.logo : isHttpUrl(u.avatar) ? u.avatar : undefined,
+      // a sample brand keeps only its generated logo, never the demo contact person's portrait
+      avatar: isHttpUrl(p.logo) ? p.logo : !sample && isHttpUrl(u.avatar) ? u.avatar : undefined,
       city: p.city || u.city || undefined,
       tags: cleanTags([industryName.get(String(p.industry))], 1),
+      ...(sample && { sample: true }),
     });
   }
 
   for (const p of videographers as any[]) {
-    const u = userById.get(String(p.userId));
-    if (!u || u.role !== UserRole.VIDEOGRAPHER) continue;
-    const name = fullName(u);
+    const u = ownerOf(p, UserRole.VIDEOGRAPHER);
+    const name = u && fullName(u);
     if (!name) continue;
     const items = (p.portfolio || []) as any[];
     const featured = items.find((i) => i?.isFeatured && isHttpUrl(i?.thumbnail)) || items.find((i) => isHttpUrl(i?.thumbnail));
@@ -125,29 +124,47 @@ const loadShowcase = async (limit: number): Promise<Record<string, ShowcaseCard[
       id: String(p._id),
       role: "videographer",
       name,
-      avatar: isHttpUrl(u.avatar) ? u.avatar : undefined,
-      cover: featured?.thumbnail || imagePost?.url || undefined,
+      avatar: !sample && isHttpUrl(u.avatar) ? u.avatar : undefined,
+      cover: sample ? undefined : featured?.thumbnail || imagePost?.url || undefined,
       city: p.city || u.city || undefined,
       tags: cleanTags(p.categories || []),
+      ...(sample && { sample: true }),
     });
   }
 
-  // Profiles with a photo first, then the biggest verified audience, then the newest.
-  const joinedAt = new Map<string, number>();
-  for (const p of [...influencers, ...brands, ...videographers] as any[]) {
-    joinedAt.set(String(p._id), new Date(userById.get(String(p.userId))?.createdAt || 0).getTime());
-  }
-  const createdAt = (c: ShowcaseCard) => joinedAt.get(c.id) || 0;
   const rank = (a: ShowcaseCard, b: ShowcaseCard) =>
     Number(!!(b.avatar || b.cover)) - Number(!!(a.avatar || a.cover)) ||
     (b.followers || 0) - (a.followers || 0) ||
-    createdAt(b) - createdAt(a);
+    (joinedAt.get(b.id) || 0) - (joinedAt.get(a.id) || 0);
+  (Object.keys(cards) as Role[]).forEach((r) => cards[r].sort(rank));
+  return cards;
+};
 
-  return {
-    influencers: cards.influencer.sort(rank).slice(0, limit),
-    brands: cards.brand.sort(rank).slice(0, limit),
-    videographers: cards.videographer.sort(rank).slice(0, limit),
+const loadShowcase = async (limit: number): Promise<Record<string, ShowcaseCard[]>> => {
+  const demo = await mongoose.connection
+    .db!.collection("demo_seed_records")
+    .findOne({ model: "User" }, { projection: { ids: 1 } });
+  const demoIds = ((demo?.ids as mongoose.Types.ObjectId[]) || []).map((id) => new mongoose.Types.ObjectId(String(id)));
+  const fields = "firstName lastName avatar role city mobile createdAt";
+
+  const [realUsers, demoUsers] = await Promise.all([
+    User.find({ _id: { $nin: demoIds }, role: { $in: ROLES }, status: UserStatus.ACTIVE, email: { $not: /@example\.com$/i } })
+      .select(fields)
+      .lean(),
+    demoIds.length
+      ? User.find({ _id: { $in: demoIds }, role: { $in: ROLES }, status: UserStatus.ACTIVE }).select(fields).lean()
+      : Promise.resolve([]),
+  ]);
+  const [real, samples] = await Promise.all([
+    buildCards(realUsers.filter((u: any) => !isTestMobile(String(u.mobile || ""))), false),
+    buildCards(demoUsers, true),
+  ]);
+
+  const pick = (role: Role) => {
+    const list = real[role].slice(0, limit);
+    return list.length >= SAMPLES_UNTIL ? list : [...list, ...samples[role]].slice(0, limit);
   };
+  return { influencers: pick("influencer"), brands: pick("brand"), videographers: pick("videographer") };
 };
 
 export const getWebShowcase = async (req: Request, res: Response, next: NextFunction) => {

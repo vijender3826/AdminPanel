@@ -5,13 +5,6 @@ import { DownloadBand } from "./Home";
 import { Showcase } from "../components/Showcase";
 import { usePageTitle } from "./usePageTitle";
 
-// Each role page shows who that role works with on CollabSkool.
-const COUNTERPARTS: Record<RoleKey, { roles: RoleKey[]; title: string }> = {
-  influencers: { roles: ["brands"], title: "Brands on CollabSkool." },
-  brands: { roles: ["influencers", "videographers"], title: "Creators and videographers on CollabSkool." },
-  videographers: { roles: ["brands", "influencers"], title: "Brands and creators on CollabSkool." },
-};
-
 export default function RolePage({ role }: { role: RoleKey }) {
   const r = ROLES.find((x) => x.key === role)!;
   const others = ROLES.filter((x) => x.key !== role);
@@ -67,11 +60,8 @@ export default function RolePage({ role }: { role: RoleKey }) {
         </div>
       </section>
 
-      <Showcase
-        roles={COUNTERPARTS[role].roles}
-        label="On CollabSkool now"
-        title={COUNTERPARTS[role].title}
-      />
+      {/* Only this role's profiles on its own page */}
+      <Showcase roles={[role]} label="Profiles" title={`${r.name} profiles.`} max={12} />
 
       <section className="section">
         <div className="wrap">
