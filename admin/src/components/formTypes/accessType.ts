@@ -1896,12 +1896,16 @@ export const userFormFields: FormField[] = [
     required: true,
   },
   {
+    // Only the 10 digits after +91: the backend stores countryCode "+91" itself.
     type: "stringNumeric",
     label: "Mobile Number",
     name: "mobile",
-    placeholder: "Enter mobile number",
+    prefix: "+91",
+    placeholder: "10-digit mobile number",
     required: true,
-    maxLength: 15,
+    maxLength: 10,
+    validation: (value: any) =>
+      /^\d{10}$/.test(String(value ?? "")) ? null : "Enter the 10-digit mobile number",
   },
   {
     type: "password",
@@ -1914,13 +1918,6 @@ export const userFormFields: FormField[] = [
     label: "Date of Birth",
     name: "dateOfBirth",
     placeholder: "Select date of birth",
-  },
-  {
-    type: "text",
-    label: "Country Code",
-    name: "countryCode",
-    placeholder: "e.g. +91",
-    required: true,
   },
   {
     type: "select",

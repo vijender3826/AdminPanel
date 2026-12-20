@@ -104,6 +104,8 @@ export interface FormField {
   widthFull?: boolean;
   isMultiple?: boolean;
   placeholder?: string;
+  /** Fixed text shown inside the input before the value, not part of it (e.g. "+91"). */
+  prefix?: string;
   confirmPlaceholder?: string;
   validation?: (value: any) => string | null;
   isDisabled?: boolean;

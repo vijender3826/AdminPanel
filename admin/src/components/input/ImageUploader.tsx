@@ -15,7 +15,11 @@ interface SingleImageUploaderProps {
   setFormData: (newState: any) => void; // Function to update parent state
 }
 
+// Absolute URLs, blob previews, and "/uploads/..." paths saved by older backend versions (the admin proxies
+// /uploads to the API, see next.config.ts).
 const isValidUrl = (urlString: string): boolean => {
+  if (typeof urlString !== "string" || !urlString) return false;
+  if (urlString.startsWith("/") && !urlString.startsWith("//")) return true;
   try {
     new URL(urlString);
     return true;
@@ -98,6 +102,7 @@ const SingleImageUploader: FC<SingleImageUploaderProps> = ({
             {isValidUrl(selectedImage) ? (
               <>
                 <Image
+                  unoptimized // any storage host (Firebase, API server), and blob: previews
                   width={100}
                   height={100}
                   alt="Selected"

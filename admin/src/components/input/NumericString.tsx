@@ -7,6 +7,7 @@ interface NumericStringInputProps {
     value?: string;
     required?: boolean;
     placeholder?: string;
+    prefix?: string; // fixed text before the value, e.g. "+91" (not submitted)
     isDisabled?: boolean;
     maxLength?: number; // Maximum length for the input
     defaultValue?: string;
@@ -29,6 +30,12 @@ const NumericStringInput: FC<NumericStringInputProps> = ({
         {field.label}
         {field.required && <span className="text-red-500">*</span>}
       </label>
+      <div className="relative">
+      {field.prefix && (
+        <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 select-none">
+          {field.prefix}
+        </span>
+      )}
       <input
         type="text"
         id={field.name}
@@ -49,8 +56,9 @@ const NumericStringInput: FC<NumericStringInputProps> = ({
           }
         }}
         maxLength={field.maxLength}
-        className={`border border-gray-300 rounded-lg p-2 w-full text-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${className}`}
+        className={`border border-gray-300 rounded-lg p-2 w-full text-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${field.prefix ? "pl-12" : ""} ${className ?? ""}`}
       />
+      </div>
     </div>
   );
 };
