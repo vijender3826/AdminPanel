@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CollabSkool — Brand collabs for creators in India</title>
+    <meta
+      name="description"
+      content="CollabSkool connects influencers, brands and videographers in India. Verified Instagram profiles, paid campaigns and shoots, all in one app."
+    />
+    <meta name="theme-color" content="#04100f" />
+    <script>
+      // Apply the saved theme before first paint (no flash). Default: dark, the brand look.
+      (function () {
+        var t = "dark";
+        try { t = localStorage.getItem("cs-theme") || "dark"; } catch (e) {}
+        var q = /[?&]theme=(light|dark)/.exec(location.search);
+        if (q) t = q[1];
+        document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+        if (t === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f4f7f5");
+      })();
+    </script>
+    <meta property="og:title" content="CollabSkool — Brand collabs for creators in India" />
+    <meta
+      property="og:description"
+      content="Influencers, brands and videographers. Verified profiles, paid campaigns, one app."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://collabskool.com/" />
+    <link rel="icon" type="image/png" href="/brand/logo-mark.png" />
+    <link rel="apple-touch-icon" href="/brand/logo-mark.png" />
+    <meta property="og:image" content="https://collabskool.com/brand/og-image.png" />
+    <link rel="preload" href="/fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

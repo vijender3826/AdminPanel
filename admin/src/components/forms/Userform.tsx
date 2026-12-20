@@ -16,29 +16,41 @@ interface UserformProps {
   setFilteredData?: any;
 }
 
-// fields we don't want editable when editing
-const disabled = ["email", "mobile"];
+// fields we don't want editable when editing (the mobile number is the user's OTP login)
+const disabled = ["mobile"];
 // fields we don't want to show when editing
 const removed = ["password"];
+// When editing, only these stay required: older/OTP accounts often have no email, last name, username or
+// gender, and a required empty field blocked saving anything else (avatar, hero image, role…).
+const requiredWhenEditing = ["firstName", "mobile", "role", "status"];
+
+// Stored mobiles are the 10 digits after +91; strip a +91/0 prefix if an older record has one.
+const toLocalMobile = (value: any) => {
+  const digits = String(value ?? "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+  return digits;
+};
 
 const normalizeUserData = (entry: any) => ({
   ...entry,
-  mobile: entry?.mobile ?? entry?.phone ?? "",
+  mobile: toLocalMobile(entry?.mobile ?? entry?.phone ?? ""),
   role: entry?.role ?? entry?.roles ?? entry?.roleType ?? "",
   status: entry?.status ?? entry?.userStatus ?? "",
 });
 
-const UserActiveform: React.FC<UserformProps> = (props: any) => {
+const Userform: React.FC<UserformProps> = (props: any) => {
   const data = props.data;
   const formType = props.formType;
   const [submitting, setSubmitting] = useState(false);
   const normalizedData = useMemo(() => normalizeUserData(data), [data]);
 
   const formField = useMemo(() => {
-    const fields = data?._id
-      ? populateFormFields(userFormFields, normalizedData, disabled, removed)
-      : userFormFields;
-    return fields;
+    if (!data?._id) return userFormFields;
+    return populateFormFields(userFormFields, normalizedData, disabled, removed).map((field: any) => ({
+      ...field,
+      required: field.required && requiredWhenEditing.includes(field.name),
+    }));
   }, [data?._id, normalizedData]);
 
   const [formData, setFormData] = useState<any>(
@@ -201,4 +213,4 @@ const UserActiveform: React.FC<UserformProps> = (props: any) => {
   );
 };
 
-export default UserActiveform;
+export default Userform;

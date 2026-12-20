@@ -12,6 +12,7 @@ import {
   getWebFeatures,
   getWebHeroSection,
 } from "./web.controller";
+import { getWebShowcase } from "./showcase.controller";
 
 const router = Router();
 
@@ -29,5 +30,7 @@ router.get("/about-us", getWebAboutUs);
 router.get("/founder", getWebFounder);
 router.get("/features", getWebFeatures);
 router.get("/hero", getWebHeroSection);
+// Real brands / influencers / videographers for the website (no demo accounts, display fields only)
+router.get("/showcase", getWebShowcase);
 
 export default router;

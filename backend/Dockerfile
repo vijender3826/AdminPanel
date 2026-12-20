@@ -28,7 +28,8 @@ RUN npm ci --omit=dev
 
 COPY --from=builder /app/dist ./dist
 
-RUN chown -R pptruser:pptruser /app
+# Upload dir exists in the image so the named volume (compose.yaml) is created owned by pptruser, not root.
+RUN mkdir -p /app/src/public/uploads && chown -R pptruser:pptruser /app
 
 USER pptruser
 

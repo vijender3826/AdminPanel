@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+*.tsbuildinfo
+video-src/out
+__pycache__

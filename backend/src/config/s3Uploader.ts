@@ -124,7 +124,12 @@ const uploadLocally = async (fileBuffer: Buffer, originalname: string, folder: s
   const uploadsDir = path.resolve(process.cwd(), "src", "public", "uploads", folder);
   await fs.mkdir(uploadsDir, { recursive: true });
   await fs.writeFile(path.join(uploadsDir, fileName), fileBuffer);
-  return `/uploads/${folder}/${fileName}`;
+  const relative = `/uploads/${folder}/${fileName}`;
+  // Absolute URL (APP_BASE_URL = this API's public origin): a bare "/uploads/..." path cannot be shown by the
+  // mobile app, and on the admin domain it only works through the admin's /uploads proxy.
+  const base = String(config.baseUrl || "").replace(/\/$/, "");
+  if (!base) console.warn("⚠️ APP_BASE_URL is not set -> local upload saved with a relative URL:", relative);
+  return base ? `${base}${relative}` : relative;
 };
 
 export const uploadToS3 = async (

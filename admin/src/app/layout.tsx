@@ -73,11 +73,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* Apply the saved light/dark theme before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body className={`${lato.className} relative antialiased bg-app text-content`}>
+        {/* Apply the saved light/dark theme before first paint. Inline at the top of <body>, not in a
+            hand-written <head>: that <head> collided with Next's streamed metadata (hydration error #418). */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} suppressHydrationWarning />
         <ThemeProvider>
           <AuthProvider>
             <div className="flex">

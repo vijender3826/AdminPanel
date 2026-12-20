@@ -21,6 +21,7 @@ import {
 } from "../modals/rewardTransaction.model";
 import mongoose from "mongoose";
 import { config } from "../config/config";
+import { DEFAULT_COUNTRY_CODE, normalizeIndianMobile } from "../utils/phone";
 
 /** Test/demo login numbers come from .env (TEST_LOGIN_*), never from code. */
 const isTestLoginMobile = (mobile: string): boolean => {
@@ -54,7 +55,7 @@ export class AuthService {
     const value = String(identifier || "").trim();
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     if (isEmail) return value.toLowerCase();
-    return value.replace(/\D/g, "");
+    return normalizeIndianMobile(value); // 10 digits after +91, as stored
   }
 
   private static isEmailIdentifier(identifier: string) {
@@ -63,7 +64,7 @@ export class AuthService {
 
   private static isPhoneIdentifier(identifier: string) {
     const normalized = this.normalizeIdentifier(identifier);
-    return /^\d{8,15}$/.test(normalized);
+    return /^\d{10}$/.test(normalized);
   }
 
   private static getRoleLabel(role: UserRole) {
@@ -392,6 +393,7 @@ export class AuthService {
       // Only add mobile if provided
       if (userMobile) {
         userCreateData.mobile = userMobile;
+        userCreateData.countryCode = DEFAULT_COUNTRY_CODE;
       }
 
       // Only add firstName/lastName if they were provided and trimmed

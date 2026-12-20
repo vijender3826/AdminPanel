@@ -5,6 +5,7 @@ import { config } from "../../config/config";
 import ApiResponse from "../../utils/ApiResponse";
 import { randomBytes } from "crypto";
 import { extractImageUrl } from "../../utils/helper";
+import { DEFAULT_COUNTRY_CODE, isValidIndianMobile, normalizeIndianMobile } from "../../utils/phone";
 import { sendEmail } from "../../utils/emailService";
 import { Request, Response, NextFunction } from "express";
 import { CommonService } from "../../services/common.services";
@@ -52,8 +53,9 @@ export class UserController {
     return String(value || "").trim().toLowerCase();
   }
 
+  /** Mobiles are stored as the 10 digits after +91 (see utils/phone). */
   private static normalizePhoneValue(value?: string) {
-    return String(value || "").trim().replace(/\D/g, "");
+    return normalizeIndianMobile(value);
   }
 
   private static normalizeOptionalString(value: any) {
@@ -332,7 +334,7 @@ export class UserController {
         agreedToTerms,
         privacyPolicyAccepted,
         interests = [],
-        accountType = UserRole.GENERAL_USER,
+        accountType,
         fcmToken,
       } = req.body;
 
@@ -355,10 +357,13 @@ export class UserController {
         return map[raw] || (raw as UserRole);
       };
 
+      // accountType (app) or role/roles (admin form); general user only when none is given.
+      // accountType used to default to general_user, which silently dropped the role picked in the admin form.
       const accountTypeInput =
         normalizeRoleInput(accountType) ||
         normalizeRoleInput(role) ||
-        normalizeRoleInput(Array.isArray(roles) ? roles[0] : roles);
+        normalizeRoleInput(Array.isArray(roles) ? roles[0] : roles) ||
+        UserRole.GENERAL_USER;
 
       // Validate required fields - email and mobile are mandatory, firstName/lastName optional
       if (!email || !mobile || !password) {
@@ -372,13 +377,20 @@ export class UserController {
           .json(new ApiError(400, `Missing required fields: ${missingFields.join(", ")}`));
       }
 
+      if (!isValidIndianMobile(mobile)) {
+        return res
+          .status(400)
+          .json(new ApiError(400, "Enter the 10-digit mobile number (without +91)"));
+      }
+
       // If firstName or lastName are provided, trim them (but don't require them)
       const trimmedFirstName = firstName ? String(firstName).trim() : undefined;
       const trimmedLastName = lastName ? String(lastName).trim() : undefined;
 
       // Check duplicate
+      // username only when given: { username: undefined } would match every user without one
       const exists = await User.findOne({
-        $or: [{ email: normalizedEmail }, { mobile }, { username }],
+        $or: [{ email: normalizedEmail }, { mobile }, ...(username ? [{ username }] : [])],
       });
 
       if (exists) {
@@ -421,6 +433,7 @@ export class UserController {
       const ownerData: Partial<IUser> = {
         email: normalizedEmail,
         mobile,
+        countryCode: DEFAULT_COUNTRY_CODE,
         password,
         username,
         ...(trimmedFirstName && { firstName: trimmedFirstName }),
@@ -1058,6 +1071,41 @@ export class UserController {
         }
       }
 
+      // Mobile: only the 10 digits after +91 are stored; the country code is always +91.
+      const mobileRaw =
+        body.mobile !== undefined && body.mobile !== null ? String(body.mobile).trim() : "";
+      const normalizedMobile = mobileRaw ? normalizeIndianMobile(mobileRaw) : "";
+      if (mobileRaw) {
+        if (!isValidIndianMobile(normalizedMobile)) {
+          return res
+            .status(400)
+            .json(new ApiError(400, "Enter the 10-digit mobile number (without +91)"));
+        }
+        const mobileExists = await User.findOne({
+          mobile: normalizedMobile,
+          _id: { $ne: existingUser._id },
+        });
+        if (mobileExists) {
+          return res
+            .status(409)
+            .json(new ApiError(409, "Mobile number already in use by another account."));
+        }
+      }
+
+      const usernameRaw =
+        typeof body.username === "string" ? body.username.trim() : "";
+      if (usernameRaw && usernameRaw !== existingUser.username) {
+        const usernameExists = await User.findOne({
+          username: usernameRaw,
+          _id: { $ne: existingUser._id },
+        });
+        if (usernameExists) {
+          return res
+            .status(409)
+            .json(new ApiError(409, "Username already taken. Please choose another."));
+        }
+      }
+
       const parseNotifications = (input: any, fallback: any = {}) => {
         if (input === undefined || input === null) return undefined;
 
@@ -1141,7 +1189,6 @@ export class UserController {
         "headline",
         "location",
         "website",
-        "mobile",
         "username",
         "pan",
         "gstin",
@@ -1184,6 +1231,13 @@ export class UserController {
           payload[field] = value;
         }
       });
+
+      if (normalizedMobile && normalizedMobile !== existingUser.mobile) {
+        payload.mobile = normalizedMobile;
+      }
+      if (existingUser.countryCode !== DEFAULT_COUNTRY_CODE) {
+        payload.countryCode = DEFAULT_COUNTRY_CODE;
+      }
 
       const notificationsValue = parseNotifications(
         body.notifications,
