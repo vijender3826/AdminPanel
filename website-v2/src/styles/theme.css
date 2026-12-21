@@ -9,7 +9,12 @@ html { color-scheme: dark; }
 html[data-theme="light"] { color-scheme: light; }
 
 [data-theme="light"] {
-  --accent-ink: #127a68; /* teal for text on light surfaces (4.9:1 on porcelain); --accent stays for fills */
+  --mint: #076a5c;
+  --night: #f4f7f5;
+  --sub: #405754;
+  --halo: #bcf5e6;
+  --tint: #0d917b1a;
+  --accent-ink: #106f5f; /* teal for text on light surfaces (4.9:1 on porcelain); --accent stays for fills */
   --surface-tint: #e4efeb; /* replaces the dark sections */
   --line: rgba(4, 16, 15, .16);
 }
@@ -34,28 +39,11 @@ body, .dark, .glow, .header, .footer, .form, .field input, .field textarea, .the
   mix-blend-mode: normal;
 }
 
-/* ---------- header ---------- */
-[data-theme="light"] .header { color: var(--carbon); }
-[data-theme="light"] .header.is-scrolled,
-[data-theme="light"] .header.is-open { background: rgba(244, 247, 245, .86); box-shadow: 0 1px 0 var(--line); }
-[data-theme="light"] .nav-link.active { background: rgba(4, 16, 15, .07); }
-[data-theme="light"] .theme-toggle { background: rgba(4, 16, 15, .07); }
-[data-theme="light"] .theme-toggle:hover { background: rgba(49, 199, 172, .3); }
-[data-theme="light"] .hero-kicker { color: var(--carbon); }
-
-/* ---------- teal text needs a darker teal on light backgrounds ---------- */
-[data-theme="light"] .logo-word span,
+[data-theme="light"] .hero.dark, [data-theme="light"] .header.dark { color: var(--carbon); }
+[data-theme="light"] .hero.dark { background: radial-gradient(ellipse 48% 74% at 75% 45%, var(--halo), transparent 80%), var(--night); }
 [data-theme="light"] .step-num,
-[data-theme="light"] .feature-label,
-[data-theme="light"] .mobile-link .label,
-[data-theme="light"] .founder-badge,
-[data-theme="light"] .hero-foot span::before,
-[data-theme="light"] .faq-icon { color: var(--accent-ink); }
 [data-theme="light"] .footer-mail:hover,
 [data-theme="light"] .footer-cols a:hover { color: var(--accent-ink); }
-/* surfaces that stay dark keep the bright teal */
-[data-theme="light"] .role-brands .logo-word span,
-[data-theme="light"] .film .accent-text { color: var(--accent); }
 
 /* ---------- lines that were tuned for dark ---------- */
 [data-theme="light"] .footer .rule { opacity: .25; }

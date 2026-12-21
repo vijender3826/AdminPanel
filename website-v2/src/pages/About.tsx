@@ -8,10 +8,9 @@ export default function About() {
       <section className="page-hero dark glow">
         <div className="wrap">
           <p className="label">About CollabSkool</p>
-          <h1 className="display page-title">Creators, brands and crew — finally in one room.</h1>
+          <h1 className="display page-title">Who’s behind a collab?</h1>
           <p className="lead page-lead">
-            Creators struggled to show their real reach. Brands struggled to find the right talent. Videographers lived
-            in DMs. CollabSkool puts all three in one app, with verified data and payments built in.
+            A brand with a brief, a creator who knows their audience and a videographer who can bring an idea to life. CollabSkool gives them a place to work together.
           </p>
         </div>
       </section>
@@ -20,13 +19,13 @@ export default function About() {
         <div className="wrap about-grid">
           <div className="reveal">
             <p className="label muted">What we believe</p>
-            <h2 className="h2">Real numbers. Fair pay. Less chasing.</h2>
+            <h2 className="h2">How we bring people together.</h2>
           </div>
           <div className="about-points">
             {[
-              ["Verified beats viral", "Brands decide on real Instagram data, not screenshots. Creators get offers that fit their audience."],
-              ["Every role earns", "Influencers, videographers and editors all get paid for their part of the collab."],
-              ["One place for the work", "Brief, chat, delivery and payment live together, so nothing gets lost in DMs."],
+              ["Show the work", "Portfolios and Instagram insights help a brand understand a creator’s style and audience."],
+              ["Set expectations", "Campaign briefs describe what a brand needs, from the format of a reel to the shoot location."],
+              ["Keep in touch", "Creators and brands can discuss the work in chat and track progress in the app."],
             ].map(([t, d]) => (
               <article key={t} className="about-point reveal">
                 <h3 className="h3">{t}</h3>
@@ -45,7 +44,7 @@ export default function About() {
             Vijender started CollabSkool to build a place where every creator can grow, every brand can find the right
             voice, and every collab is fair to everyone involved.
           </p>
-          <p className="label founder-badge">Collabskool Private Limited · Recognised by DPIIT, Startup India</p>
+          <p className="label founder-badge">Collabskool Private Limited</p>
         </div>
       </section>
 

@@ -4,11 +4,17 @@
 @font-face { font-family: "DM Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/DMMono_400Regular.ttf") format("truetype"); }
 
 :root {
-  --accent: #31c7ac;        /* app primaryColor */
+  --night: #081311;
+  --line: #d1fff424;
+  --mint: #55edc3;
+  --halo: #0b4237;
+  --tint: #43e9b51a;
+  --sub: #c1cdca;
+  --accent: #52e6be;        /* app primaryColor */
   --accent-bright: #49dcbc; /* app toggle_color */
   --accent-deep: #186154;   /* app gradient end */
   --accent-soft: #d7f4ee;
-  --carbon: #04100f;        /* deep teal-black, like the app background */
+  --carbon: #081311;        /* deep teal-black, like the app background */
   --carbon-2: #0e2420;
   --carbon-3: #163630;
   --porcelain: #f4f7f5;
@@ -21,15 +27,17 @@
 
   /* Fluid layout: grows smoothly on big monitors, tightens on small laptops. */
   --gutter: clamp(18px, 4.5vw, 96px);
-  --max: clamp(1100px, 72vw, 1640px);
-  --header-h: clamp(60px, 8.5vh, 76px);
+  --max: 1280px;
+  --header-h: clamp(68px, 6.2vw, 88px);
   --radius: 28px;
   --radius-sm: 16px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: calc(var(--header-h) + 14px); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body:has(dialog[open]) { overflow: hidden; }
+main:focus { outline: 0; }
 body { margin: 0; font: 400 clamp(16px, 0.3vw + 12.5px, 20px)/1.5 var(--sans); color: var(--carbon); background: var(--porcelain); }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -41,7 +49,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .accent-bg { background: var(--accent); color: var(--carbon); }
 .section { padding: clamp(56px, min(9vw, 14vh), 150px) 0; }
 
-.label { font: 400 14px/20px var(--mono); text-transform: uppercase; letter-spacing: .02em; }
+.label { font: 400 13px/20px var(--mono); text-transform: uppercase; letter-spacing: .085em; }
 .display { font: 700 clamp(44px, min(8vw, 13vh), 128px)/.95 var(--sans); letter-spacing: -.055em; margin: 0; }
 .h2 { font: 700 clamp(30px, min(4.4vw, 7.6vh), 68px)/1.02 var(--sans); letter-spacing: -.045em; margin: 0; }
 .h3 { font: 700 clamp(20px, min(1.9vw, 3.6vh), 30px)/1.15 var(--sans); letter-spacing: -.03em; margin: 0; }
@@ -63,6 +71,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip:focus { left: 8px; z-index: 100; background: var(--accent); color: var(--carbon); padding: 10px 16px; border-radius: 99px; }
 
+@media (max-width: 420px) {
+  .h2 { font-size: 29px; }
+  .label { font-size: 12px; }
+}
+
 /* Signature "fluted glow" surface: ribbed glass over a teal light — the hero look of the brand */
 .glow {
   position: relative; isolation: isolate; overflow: hidden;
@@ -77,6 +90,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   mix-blend-mode: overlay;
 }
 
-/* Reveal on scroll */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
+/* Content stays visible without IntersectionObserver and during keyboard jumps. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.in { animation: lift .48s ease both; }
+}

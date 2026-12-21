@@ -10,7 +10,7 @@ export function Faq() {
             <span className="h3">{f.q}</span>
             <Plus />
           </summary>
-          <p className="lead muted">{f.a}</p>
+          <p className="lead muted">{f.a} {f.q.includes("delete") && <a href="/delete-account.html">Account deletion steps</a>}</p>
         </details>
       ))}
     </div>

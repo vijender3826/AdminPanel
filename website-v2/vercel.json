@@ -1,0 +1,83 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/enquiry.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/blogs.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-detail.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/delete-account",
+      "destination": "/delete-account.html",
+      "permanent": true
+    },
+    {
+      "source": "/data-deletion",
+      "destination": "/data-deletion.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms-and-conditions.html",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/refund-policy.html",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/p/:role/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:page(influencers|brands|videographers|about|contact)",
+      "destination": "/index.html"
+    }
+  ]
+}
