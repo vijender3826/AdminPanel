@@ -36,12 +36,12 @@
     },
     {
       "source": "/blogs.html",
-      "destination": "/",
+      "destination": "/blog",
       "permanent": true
     },
     {
       "source": "/blog-detail.html",
-      "destination": "/",
+      "destination": "/blog",
       "permanent": true
     },
     {
@@ -76,7 +76,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/:page(influencers|brands|videographers|about|contact)",
+      "source": "/:page(influencers|brands|videographers|about|contact|creator|brand|videographer|contact-us|auto-dm|best-auto-dm-tool|pricing|blog|download|careers)",
       "destination": "/index.html"
     }
   ]

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { APP_STORE_URL, appLink } from "../content";
 import { Arrow } from "./Icons";
 
@@ -32,6 +32,7 @@ export function StoreLinks({ placement, scan = false }: { placement: string; sca
 
 export function GetApp() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [role, setRole] = useState("Influencer");
   return (
     <>
       <button type="button" className="btn btn-accent header-cta" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
@@ -42,6 +43,13 @@ export function GetApp() {
         <div className="dialog-body">
           <button className="close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
           <h2 id="get-title" className="h2">Get CollabSkool</h2>
+          <p className="role-label">Choose your role</p>
+          <div className="role-options" role="group" aria-label="Choose your role">
+            {["Influencer", "Brand", "Videographer", "User"].map((option) => (
+              <button key={option} type="button" aria-pressed={role === option} onClick={() => setRole(option)}>{option}</button>
+            ))}
+          </div>
+          <p className="muted">Download the app and select {role} during sign-up.</p>
           <p className="muted"><span className="qr-help">Scan with your phone or </span>choose your app store.</p>
           <StoreLinks placement="header" scan />
         </div>

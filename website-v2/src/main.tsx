@@ -6,6 +6,8 @@ import "./styles/global.css";
 import "./styles/components.css";
 import "./styles/demo.css";
 import "./styles/theme.css";
+import "./styles/landing.css";
+import "./styles/roles.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

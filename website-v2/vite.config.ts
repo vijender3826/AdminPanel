@@ -1,7 +1,34 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type ProxyOptions } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig(({ mode }) => {
+// Local website only. Never forward unrelated API paths, session cookies,
+// or a cross-site request with its Origin stripped.
+export const localProxy: ProxyOptions = {
+  target: "http://127.0.0.1:5030",
+  changeOrigin: true,
+  bypass(req) {
+    const host = req.headers.host;
+    if (!host || !/^(localhost|127\.0\.0\.1):\d+$/.test(host)) return false;
+    if (req.headers.origin && req.headers.origin !== "http://" + host) return false;
+    const site = req.headers["sec-fetch-site"];
+    if (site && site !== "same-origin" && site !== "none") return false;
+    const route = req.url?.split("?", 1)[0] ?? "";
+    if (!route.startsWith("/") || route.startsWith("//") || route.includes("\\") ||
+        /%(?:2f|5c|2e)/i.test(route) || /\/\.{1,2}(?:\/|$)/.test(route)) return false;
+    if (route === "/api/contact/create") {
+      if (req.method !== "POST" || req.headers.origin !== "http://" + host ||
+          !/^application\/json(?:\s*;|$)/i.test(req.headers["content-type"] ?? "")) return false;
+    } else if (req.method !== "GET" || !(route === "/api/web/showcase" || route.startsWith("/uploads/"))) {
+      return false;
+    }
+    delete req.headers.origin;
+    delete req.headers.referer;
+    delete req.headers.cookie;
+    delete req.headers.authorization;
+  },
+};
+
+export default defineConfig(({ mode, command, isPreview }) => {
   // Use Play App Signing's public SHA-256, never an upload/debug key or a fabricated fingerprint.
   const fingerprint = loadEnv(mode, process.cwd(), "ANDROID_APP_").ANDROID_APP_SHA256?.trim();
   return {
@@ -33,6 +60,15 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
-    server: { port: 5173 },
+    server: {
+      port: 5173,
+      ...(command === "serve" && !isPreview && {
+        cors: false,
+        proxy: {
+          "^/api/(web/showcase|contact/create)(\\?|$)": localProxy,
+          "/uploads/": localProxy,
+        },
+      }),
+    },
   };
 });

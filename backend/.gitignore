@@ -45,6 +45,7 @@ src/public/uploads/
 
 # Firebase Storage service-account key (project collabhire-zxvly4)
 src/config/firebase-storage-service-account.json
+src/config/*-firebase-adminsdk-*.json
 
 # Downloaded demo photos cache (seed:demo)
 scripts/demo-media/.cache/

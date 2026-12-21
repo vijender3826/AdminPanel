@@ -1,17 +1,20 @@
 import { DownloadBand } from "./Home";
 import { usePageTitle } from "./usePageTitle";
+import { Showcase } from "../components/Showcase";
+import { FilmSection } from "../components/FilmSection";
 
 export default function About() {
   usePageTitle("About — CollabSkool");
   return (
     <>
-      <section className="page-hero dark glow">
+      <section className="page-hero dark glow info-stage">
         <div className="wrap">
-          <p className="label">About CollabSkool</p>
+          <p className="launch-label"><span aria-hidden="true">✦</span> About CollabSkool</p>
           <h1 className="display page-title">Who’s behind a collab?</h1>
           <p className="lead page-lead">
             A brand with a brief, a creator who knows their audience and a videographer who can bring an idea to life. CollabSkool gives them a place to work together.
           </p>
+          <FilmSection />
         </div>
       </section>
 
@@ -48,6 +51,7 @@ export default function About() {
         </div>
       </section>
 
+      <Showcase dark roles={["influencers", "brands", "videographers"]} title="Inside the marketplace." />
       <DownloadBand />
     </>
   );
