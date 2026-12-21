@@ -1,90 +1,57 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { PlayIcon } from "./Icons";
+import { StoreLinks } from "./StoreLinks";
 
-const POSTER = "/video/collabskool-film-poster.jpg";
-
-/** 4K for big/retina screens on a normal connection, 1080p otherwise. */
 function pickSource() {
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
-  const slow = nav.connection?.saveData || /2g|3g/.test(nav.connection?.effectiveType ?? "");
-  const px = window.screen.width * (window.devicePixelRatio || 1);
-  return !slow && px >= 2560 ? "/video/collabskool-film-2160.mp4" : "/video/collabskool-film-1080.mp4";
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
+  const small = connection?.saveData || /2g|3g/.test(connection?.effectiveType ?? "") || window.innerWidth < 760;
+  return `/video/tour-${small ? "540" : "1080"}.mp4`;
 }
 
 export function FilmSection() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [src, setSrc] = useState<string>();
-  const [muted, setMuted] = useState(true);
-  const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Load only when the section gets near the viewport; play while visible, pause when not.
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    v.muted = true; // React does not always reflect `muted` as an attribute; autoplay needs it
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setSrc((s) => s ?? pickSource());
-          if (!reduced) v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
-      },
-      { rootMargin: "200px 0px", threshold: 0.25 },
-    );
-    io.observe(v);
-    return () => {
-      io.disconnect();
-    };
-  }, [reduced]);
-
-  useEffect(() => {
-    const v = ref.current;
-    if (v && src && !reduced) v.play().catch(() => {});
-  }, [src, reduced]);
-
-  const toggleSound = () => {
-    const v = ref.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    if (!v.muted) {
-      v.currentTime = 0;
-      v.play().catch(() => {});
-    }
-    setMuted(v.muted);
-  };
-
+  const dialog = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(false);
+  function watch() {
+    const player = video.current!;
+    setFailed(false);
+    dialog.current?.showModal();
+    player.poster = "/video/tour.jpg";
+    player.src = pickSource();
+    player.play().catch(() => { /* Native controls stay available if playback needs another tap. */ });
+  }
+  function stop() {
+    const player = video.current!;
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+  }
   return (
-    <section className="film" aria-labelledby="film-title">
-      <h2 id="film-title" className="sr-only">
-        CollabSkool in 24 seconds: signup to paid
-      </h2>
-    <div className="film-frame">
-        <video
-          ref={ref}
-          src={src}
-          poster={POSTER}
-          muted
-          loop
-          playsInline
-          preload="none"
-          controls={reduced}
-          aria-label="CollabSkool film: pick a role, verify your mobile, connect Instagram, get a brand campaign, get the shoot booked and get paid."
-        />
-        {!reduced && (
-          <button type="button" className="film-sound" onClick={toggleSound} aria-pressed={!muted}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
-              {muted ? (
-                <path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" strokeWidth="2" />
-              ) : (
-                <path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" strokeWidth="2" fill="none" />
-              )}
-            </svg>
-            {muted ? "Sound on" : "Sound off"}
-          </button>
-        )}
-      </div>
-    </section>
+    <>
+      <button className="watch" onClick={watch} aria-haspopup="dialog">
+        <span><PlayIcon /></span> Watch how it works <small>0:24</small>
+      </button>
+      <dialog className="film-dialog" ref={dialog} onClose={stop} aria-labelledby="film-title"
+        onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+        <div className="dialog-body">
+          <button className="close" aria-label="Close video" onClick={() => dialog.current?.close()}>×</button>
+          <h2 id="film-title" className="h3">Inside CollabSkool</h2>
+          <p className="muted">Illustrated walkthrough with a fictional brief and example amounts.</p>
+          <video ref={video} playsInline controls preload="none" aria-label="Sample campaign walkthrough"
+            onError={e => { if (e.currentTarget.hasAttribute("src")) setFailed(true); }}>
+            <track src="/video/tour.vtt" kind="captions" srcLang="en" label="English" />
+          </video>
+          {failed && <p role="alert">Video unavailable. Read the walkthrough below.</p>}
+          <details open={failed}>
+            <summary>Read the walkthrough</summary>
+            <p>Music plays. Choose a role and verify your mobile with an OTP. An influencer connects a
+              professional Instagram account, checks a café’s campaign brief and applies to create a reel.
+              The brand selects a creator and books a videographer. After delivery, the example shows a payment
+              in the creator’s wallet. The film ends with the Google Play and App Store options.</p>
+          </details>
+          <StoreLinks placement="film" />
+        </div>
+      </dialog>
+    </>
   );
 }

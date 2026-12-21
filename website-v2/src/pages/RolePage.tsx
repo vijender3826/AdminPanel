@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Arrow, PlayIcon } from "../components/Icons";
-import { PLAY_STORE_URL, ROLES, type RoleKey } from "../content";
+import { StoreLinks } from "../components/StoreLinks";
+import { Arrow } from "../components/Icons";
+import { ROLES, type RoleKey } from "../content";
 import { DownloadBand } from "./Home";
 import { Showcase } from "../components/Showcase";
 import { usePageTitle } from "./usePageTitle";
@@ -19,9 +20,7 @@ export default function RolePage({ role }: { role: RoleKey }) {
           </p>
           <h1 className="display page-title">{r.headline}</h1>
           <p className="lead page-lead">{r.intro}</p>
-          <a className="btn btn-accent" href={PLAY_STORE_URL} target="_blank" rel="noreferrer">
-            <PlayIcon /> {r.cta}
-          </a>
+          <StoreLinks placement={r.key} />
         </div>
       </section>
 
@@ -61,11 +60,11 @@ export default function RolePage({ role }: { role: RoleKey }) {
       </section>
 
       {/* Only this role's profiles on its own page */}
-      <Showcase roles={[role]} label="Profiles" title={`${r.name} profiles.`} max={12} />
+      <Showcase roles={[role]} title={`${r.name} profiles.`} />
 
       <section className="section">
         <div className="wrap">
-          <p className="label muted">Not a {r.name.toLowerCase()}?</p>
+          <p className="label muted">Explore another role</p>
           <div className="other-roles">
             {others.map((o) => (
               <Link key={o.key} to={`/${o.key}`} className="other-role reveal">

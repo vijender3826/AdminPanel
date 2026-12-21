@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
 import { Arrow } from "./Icons";
-import { CONTACT_EMAIL, INSTAGRAM_URL, PLAY_STORE_URL } from "../content";
+import { APP_STORE_URL, CONTACT_EMAIL, INSTAGRAM_URL, PLAY_STORE_URL } from "../content";
 
 export function Footer() {
   return (
@@ -30,6 +30,7 @@ export function Footer() {
             <Link to="/contact">Contact</Link>
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
             <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer">Google Play</a>
+            <a href={APP_STORE_URL} target="_blank" rel="noreferrer">App Store</a>
           </div>
           <div>
             <p className="label muted">Legal</p>
