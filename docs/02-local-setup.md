@@ -76,6 +76,18 @@ See `collabskool-app/docs/02-local-setup.md`. Short version: phone over USB, `ad
 `flutter run --dart-define=API_HOST=http://127.0.0.1:5030`.
 
 ## Troubleshooting
+
+### Windows Atlas discovery in development
+
+If Node reports `querySrv ECONNREFUSED` while Windows can resolve the Atlas hostname, restart the backend with a fresh `npm run dev` in `backend/`. An existing nodemon process keeps its previous launch command even after `rs`. Only use the normal server with a database approved for startup writes. The startup path can maintain indexes and initialize an admin.
+
+The development command preloads `scripts/dev-bootstrap.cjs`, which loads `scripts/dev-atlas-dns.cjs`. It keeps working Node lookups and uses the Windows DNS client on transient Atlas SRV or TXT errors. Both MongoClient and Mongoose use the fallback. It makes no system DNS changes and leaves production entrypoints alone. Run `node --test scripts/atlas-dns.test.cjs` for synthetic checks without a connection.
+
+### Firebase Storage and push notifications
+
+The storage app is separate from the default Firebase messaging app. Check the Storage project and the existing storage-specific configuration. Relative service-account paths resolve from the backend working directory. The documented local Storage resource is the git-ignored `backend/src/config/firebase-storage-service-account.json`. Never substitute a messaging key or paste key contents into chat or logs.
+
+When that configured file is missing, the development bootstrap also accepts a single matching `collabhire-zxvly4-firebase-adminsdk-*.json` in the same directory for the matching Storage bucket and project. Explicit alternate paths and base64 configuration take precedence. Do not change bucket access or rerun seeds to troubleshoot missing images.
 | Symptom | Cause / fix |
 |---|---|
 | `Missing DB_URL or DB_NAME` / exits on start | `.env` missing or values in a commented line |

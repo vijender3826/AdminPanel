@@ -159,6 +159,7 @@ export class BrandController {
           },
         },
         { $unwind: "$user" },
+        { $match: { "user.role": "brand", "user.status": "active" } },
         {
           $lookup: {
             from: "industries",
@@ -324,6 +325,7 @@ export class BrandController {
           },
         },
         { $unwind: "$user" },
+        { $match: { "user.role": "brand", "user.status": "active" } },
         {
           $lookup: {
             from: "industries",

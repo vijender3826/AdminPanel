@@ -1,6 +1,8 @@
 export const PLAY_STORE_URL = import.meta.env.VITE_PLAY_STORE_URL as string;
 export const APP_STORE_URL = import.meta.env.VITE_APP_STORE_URL as string;
-export const API_URL = import.meta.env.VITE_API_URL as string;
+const configuredApi = import.meta.env.VITE_API_URL as string;
+export const API_URL = import.meta.env.DEV && /^http:\/\/(?:127\.0\.0\.1|localhost):5030\/?$/.test(configuredApi)
+  ? "" : configuredApi;
 export const CONTACT_EMAIL = "team@collabskool.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/collabskool/";
 

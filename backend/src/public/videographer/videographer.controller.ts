@@ -152,6 +152,7 @@ const getPublicVideographerDoc = async (
   const profile = await fetchProfileWithUser({
     _id: ensureObjectId(profileId),
     status: "approved",
+    visibility: "public",
   });
 
   if (!profile) {
@@ -204,6 +205,8 @@ const fetchProfileWithUser = async (match: any) => {
       },
     },
     { $unwind: "$user" },
+    // The same helper serves the owner's private editor. Keep its query unchanged.
+    ...(match.visibility === "public" ? [{ $match: { "user.role": "videographer", "user.status": "active" } }] : []),
     {
       $project: {
         _id: 1,
@@ -260,7 +263,7 @@ export class VideographerController {
       const limitNumber = Math.max(Number(limit) || 20, 1);
       const skip = (pageNumber - 1) * limitNumber;
       const isTop = ["true", "1", "yes"].includes(String(top).toLowerCase());
-      const match: any = { status: "approved" };
+      const match: any = { status: "approved", visibility: "public" };
       if (category) match.categories = { $in: normalizeArray(category) };
       if (skill) match.skills = { $in: normalizeArray(skill) };
 
@@ -275,6 +278,7 @@ export class VideographerController {
           },
         },
         { $unwind: "$user" },
+        { $match: { "user.role": "videographer", "user.status": "active" } },
         {
           $lookup: {
             from: "testimonials",

@@ -23,10 +23,15 @@ export function Footer() {
             <Link to="/influencers">Influencers</Link>
             <Link to="/brands">Brands</Link>
             <Link to="/videographers">Videographers</Link>
+            <Link to="/download">Download the app</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/auto-dm">AutoDM · Coming soon</Link>
           </div>
           <div>
             <p className="label muted">Company</p>
             <Link to="/about">About</Link>
+            <Link to="/blog">Campaign guides</Link>
+            <Link to="/careers">Careers</Link>
             <Link to="/contact">Contact</Link>
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a>
             <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer">Google Play</a>
