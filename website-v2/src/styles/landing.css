@@ -42,8 +42,6 @@
   color: var(--cta-ink); box-shadow: inset 0 0 0 1px #fff3,0 3px 18px #0b6b6130;
 }
 .header-cta:hover, .hero-btn:hover { box-shadow: inset 0 0 0 1px #fff8,0 3px 20px #0b6b6160; }
-.logo-word { font-size: 23px; }
-.logo-mark { width: 34px; height: 34px; }
 .theme-toggle { width: 42px; height: 42px; }
 .theme-icon { width: 18px; height: 18px; }
 
@@ -149,8 +147,7 @@
   .store-dialog .role-options button { padding-inline: 4px; min-height: 44px; }
   .header.dark { top: 10px; }
   .header-row { height: 55px; padding-inline: 12px; gap: 6px; }
-  .logo-mark { width: 27px; height: 27px; }
-  .logo-word { font-size: clamp(16px,4.7vw,22px); }
+  .header .logo img { height: clamp(18px,5.9vw,26px); }
   .theme-toggle { width: 33px; }
   .header-cta { padding: 0 12px; min-height: 40px; }
   .header-cta .arrow { display: none; }

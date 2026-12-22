@@ -50,11 +50,11 @@ def sleigh():
         for x in (-1.0, 0, 1.0): tube([(x, y, .46), (x + .12, y, .22), (x, y, .02)], .042, M["gilt"])
     # brand mark on the side
     m = mat("logo", "#ffffff", .5); n, l = m.node_tree.nodes, m.node_tree.links
-    t = n.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(LOGO); t.interpolation = "Cubic"; q = n["Principled BSDF"]
+    t = n.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(LOGO % "light"); t.interpolation = "Cubic"; q = n["Principled BSDF"]
     l.new(t.outputs["Alpha"], q.inputs["Alpha"]); q.inputs["Base Color"].default_value = rgb("#fff3d6")
-    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=.2); uv = bm.loops.layers.uv.verify()
+    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=.3); uv = bm.loops.layers.uv.verify()
     for f in bm.faces:
-        for lp in f.loops: lp[uv].uv = (lp.vert.co.x / .4 + .5, lp.vert.co.y / .4 + .5)
+        for lp in f.loops: lp[uv].uv = (lp.vert.co.x / .6 + .5, lp.vert.co.y / .6 + .5)
     bm.transform(Matrix.Translation((0, -W - .012, .83)) @ Euler((rad(90), 0, 0)).to_matrix().to_4x4())
     me = bpy.data.meshes.new("mark"); bm.to_mesh(me); bm.free(); add("mark", me, m)
     # sack and presents behind Santa

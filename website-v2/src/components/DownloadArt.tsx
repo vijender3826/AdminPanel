@@ -71,7 +71,7 @@ export function DownloadArt() {
           </g></g>
           <g transform="translate(20 38)"><g className="dl-card dl-reel">
             <rect x="366" y="318" width="112" height="140" rx="20" />
-            <image href="/editorial/fashion.jpg" x="374" y="326" width="96" height="124" preserveAspectRatio="xMidYMin slice" clipPath="inset(0 round 14px)" />
+            <image href="/editorial/fashion.webp" x="374" y="326" width="96" height="124" preserveAspectRatio="xMidYMin slice" clipPath="inset(0 round 14px)" />
             <circle cx="422" cy="388" r="20" fill="#fff" />
             <path d="m416 378 16 10-16 10Z" fill="#0b6b61" />
           </g></g>
@@ -81,7 +81,7 @@ export function DownloadArt() {
             <text x="404" y="160">₹</text>
           </g>
         </svg>
-        <div className="dl-logo"><img src="/brand/logo-mark.png" alt="" width="220" height="220" /></div>
+        <div className="dl-logo"><img src="/brand/logo-mark.svg" alt="" width="220" height="110" /></div>
       </div>
       <button type="button" className="reel-pause dl-pause" onClick={() => setPaused(p => !p)}
         aria-label={paused ? "Play the animation" : "Pause the animation"}>

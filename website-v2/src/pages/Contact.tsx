@@ -3,7 +3,6 @@ import { Arrow } from "../components/Icons";
 import { Mascot } from "../components/Mascot";
 import { Showcase } from "../components/Showcase";
 import { API_URL, CONTACT_EMAIL, INSTAGRAM_URL } from "../content";
-import { usePageTitle } from "./usePageTitle";
 
 type Status = { kind: "idle" | "sending" | "ok" | "error"; text?: string };
 type Errors = Partial<Record<"name" | "email" | "phone" | "message", string>>;
@@ -18,7 +17,6 @@ function validate(v: Record<string, string>): Errors {
 }
 
 export default function Contact() {
-  usePageTitle("Contact — CollabSkool");
   const [values, setValues] = useState({ name: "", email: "", phone: "", topic: "Brand", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });

@@ -6,7 +6,7 @@ from mathutils import Vector as V, Matrix, Euler, Quaternion, noise
 from mathutils.bvhtree import BVHTree
 
 FUR = True
-LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../public/brand/logo-mark.png")
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo-%s.png")  # light: on dark surfaces, green: on pale ones
 random.seed(4)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)

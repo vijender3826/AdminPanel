@@ -51,6 +51,14 @@ def head(mood="smile", brow=0):
 
 
 # ---------------------------------------------------------------- body
+def decal(kind):
+    m = mat("logo-" + kind, "#ffffff", .55); n, l = m.node_tree.nodes, m.node_tree.links
+    t = n.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(LOGO % kind); t.interpolation = "Cubic"
+    b = n["Principled BSDF"]; l.new(t.outputs["Color"], b.inputs["Base Color"]); l.new(t.outputs["Alpha"], b.inputs["Alpha"])
+    l.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = .25
+    return m
+
+
 def torso():
     before = set(col.objects)
     body = fuse([blob((0, 0, 1.42), (.6, .47, .5), M["shirt"]), blob((0, 0, 1.75), (.46, .36, .33), M["shirt"]),
@@ -59,18 +67,14 @@ def torso():
     for dz, r, m in ((0, .4, "shirt"), (.045, .385, "gold"), (.09, .36, "shirt")): ring((0, -.01, 1.95 + dz), r, .042, M[m], rot=(6, 0, 0), sq=(1, .86, 1))
     # logo, wrapped onto the chest
     import bmesh
-    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=40, y_segments=40, size=.29, calc_uvs=True)
+    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=40, y_segments=40, size=.36, calc_uvs=True)
     bm.loops.layers.uv.verify()
     uv = bm.loops.layers.uv.active
     for f in bm.faces:
-        for lp in f.loops: lp[uv].uv = (lp.vert.co.x / .58 + .5, lp.vert.co.y / .58 + .5)
+        for lp in f.loops: lp[uv].uv = (lp.vert.co.x / .72 + .5, lp.vert.co.y / .72 + .5)
     bm.transform(Matrix.Translation((0, -1.2, 1.47)) @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4())
     me = bpy.data.meshes.new("logo"); bm.to_mesh(me); bm.free()
-    m = mat("logo", "#ffffff", .55); n, l = m.node_tree.nodes, m.node_tree.links
-    t = n.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(LOGO); t.interpolation = "Cubic"
-    b = n["Principled BSDF"]; l.new(t.outputs["Color"], b.inputs["Base Color"]); l.new(t.outputs["Alpha"], b.inputs["Alpha"])
-    l.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = .25
-    o = add("logo", me, m)
+    o = add("logo", me, decal("light"))
     w = o.modifiers.new("w", "SHRINKWRAP"); w.target = body; w.wrap_method = "PROJECT"; w.use_project_z = False; w.use_project_y = True
     w.use_negative_direction = w.use_positive_direction = True; w.offset = .012; w.cull_face = "BACK"
     fur(fuse([blob((0, .56, 1.0), .2, M["cream"])], .03, 2, name="tail"), .09, 1600)
@@ -187,12 +191,12 @@ def laptop(c):
     box((x, y - .47, z + .33), (1.02, .035, .68), M["metal"], rot=(17, 0, 0), bevel=.015)
     # lid faces the viewer: put the mark on it
     import bmesh
-    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=.17)
+    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=.24)
     uv = bm.loops.layers.uv.verify()
     for f in bm.faces:
-        for lp in f.loops: lp[uv].uv = (lp.vert.co.x / .34 + .5, lp.vert.co.y / .34 + .5)
+        for lp in f.loops: lp[uv].uv = (lp.vert.co.x / .48 + .5, lp.vert.co.y / .48 + .5)
     bm.transform(Matrix.Translation((x, y - .4935, z + .335)) @ Euler((math.radians(90 + 17), 0, 0)).to_matrix().to_4x4())
-    me = bpy.data.meshes.new("lid"); bm.to_mesh(me); bm.free(); add("lid", me, bpy.data.materials["logo"])
+    me = bpy.data.meshes.new("lid"); bm.to_mesh(me); bm.free(); add("lid", me, decal("green"))
 
 
 def envelope(c, rot):

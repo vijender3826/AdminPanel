@@ -65,7 +65,7 @@ export function PhoneDemo() {
           <div className="device" aria-hidden="true">
             <div className="status">9:41 <i /> 5G</div>
             <div key={step} className="screen">
-              <div className="phone-brand"><img src="/brand/logo-mark.png" alt="" width="28" height="28" /> CollabSkool</div>
+              <div className="phone-brand"><img src="/brand/logo-mark.svg" alt="" width="34" height="17" /> CollabSkool</div>
               <strong>{steps[step].name}</strong>
               {step === 0 && ["User", "Influencer", "Brand", "Videographer"].map(role =>
                 <div key={role} className={role === "Influencer" ? "option selected" : "option"}>{role}</div>)}
@@ -75,7 +75,7 @@ export function PhoneDemo() {
                 <div className="otp">● ● ● ● ● ●</div>
               </>}
               {step === 2 && <>
-                <img className="demo-avatar" src="/editorial/fashion.jpg" alt="" />
+                <img className="demo-avatar" src="/editorial/fashion.webp" loading="lazy" alt="" />
                 <b>Your portfolio</b>
                 <span>Add your niche and city</span>
                 <div className="option selected">Instagram connected</div>

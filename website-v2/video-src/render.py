@@ -23,8 +23,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
-FONT_DIR = os.path.join(SITE, "public", "fonts")
-LOGO_PATH = os.path.join(SITE, "public", "brand", "logo-mark.png")
+FONT_DIR = os.path.join(SITE, "video-src", "fonts")
+LOGO_DIR = os.path.join(HERE, "logo")
 
 FPS = int(os.environ.get("FILM_FPS", "60"))
 DUR = 24.0
@@ -250,9 +250,9 @@ class Canvas:
         self.cam = Cam()
         self._tcache = {}
         self._icache = {}
-        logo = Image.open(LOGO_PATH).convert("RGBA")
-        self.logo = np.asarray(logo).astype(np.float32) / 255.0
-        portrait = Image.open(os.path.join(SITE, "public", "editorial", "fashion.jpg")).convert("RGBA")
+        self.logo, self.name = (np.asarray(Image.open(os.path.join(LOGO_DIR, f)).convert("RGBA")).astype(np.float32) / 255.0
+                                for f in ("mark.png", "name.png"))
+        portrait = Image.open(os.path.join(SITE, "public", "editorial", "fashion.webp")).convert("RGBA")
         side = portrait.width
         mask = Image.new("L", (side, side))
         ImageDraw.Draw(mask).ellipse((0, 0, side - 1, side - 1), fill=255)
@@ -509,12 +509,8 @@ def card(c, x, y, w, h, a=1.0, sc=1.0, r=30, fill=C2, edge=EDGE, hi=0.0):
     c.rrect_line(x, y, w * sc, h * sc, r * sc, 2.0 + hi, edge * (1 - hi) + ACC * hi, a)
 
 
-def wordmark(c, x, y, size, a=1.0, anchor="m"):
-    w1 = measure("Collab", size)
-    w2 = measure("Skool", size)
-    x0 = x - (w1 + w2) / 2 if anchor == "m" else x
-    c.text("Collab", x0, y, size, WHITE, a, "b", "lm")
-    c.text("Skool", x0 + w1, y, size, ACC, a, "b", "lm")
+def wordmark(c, x, y, size, a=1.0):
+    c.image(c.name, x, y, size * 0.8, a)
 
 
 def label(c, txt, x, y, a=1.0, anchor="mm", col=ACC, size=21):
@@ -653,7 +649,7 @@ CUES = {
 def scene0(c, t):
     x = X[0]
     al, sc, dy = pop(t, 0.95, 0.6)
-    c.image(c.logo, x, -150 + dy, 150 * sc, al)
+    c.image(c.logo, x, -150 + dy, 130 * sc, al)
     a2, sc2, dy2 = pop(t, 1.02, 0.6)
     wordmark(c, x, -10 + dy2, 104 * sc2, a2)
     a3 = seg(t, 1.3, 1.7)
@@ -958,7 +954,7 @@ def scene8(c, t):
     x = X[8]
     al, sc, dy = pop(t, 21.35, 0.6)
     c.glow_dot(x, -170, 220, ACC, 0.16 * al)
-    c.image(c.logo, x, -175 + dy, 170 * sc, al)
+    c.image(c.logo, x, -165 + dy, 145 * sc, al)
     a2, sc2, dy2 = pop(t, 21.45, 0.6)
     wordmark(c, x, 22 + dy2, 104 * sc2, a2)
     a3 = seg(t, 21.85, 22.15)

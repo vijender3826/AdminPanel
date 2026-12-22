@@ -1,5 +1,4 @@
 import { DownloadBand } from "./Home";
-import { usePageTitle } from "./usePageTitle";
 import { Mascot } from "../components/Mascot";
 import { Showcase } from "../components/Showcase";
 import { FilmSection } from "../components/FilmSection";
@@ -18,7 +17,6 @@ const journey = [
 ];
 
 export default function About() {
-  usePageTitle("About — CollabSkool");
   return (
     <>
       <section className="page-hero dark glow info-stage">

@@ -2,7 +2,7 @@
 
 The campaign art and demo portraits were created with the built-in image generator from text descriptions of fictional adults. They are illustrative assets, not testimonials, verified creators or a source of user identity. No account photos, personal records or source code were supplied to the generator.
 
-The campaign crops are `public/editorial/film.jpg`, `public/editorial/fashion.jpg` and `public/editorial/beauty.jpg`. They also support the illustrated tour. The 37 local portrait JPEGs in `../backend/scripts/demo-media/` come from the generated artwork. The [inventory](../backend/scripts/demo-portraits.sha256.json) records filenames and SHA-256 digests. Use these only for fictional data. They are never a fallback for live marketplace cards.
+The campaign crops are `public/editorial/film.webp`, `public/editorial/fashion.webp` and `public/editorial/beauty.webp`. They also support the illustrated tour. The 37 local portrait JPEGs in `../backend/scripts/demo-media/` come from the generated artwork. The [inventory](../backend/scripts/demo-portraits.sha256.json) records filenames and SHA-256 digests. Use these only for fictional data. They are never a fallback for live marketplace cards.
 
 ## Home hero reels
 
@@ -18,6 +18,14 @@ Use case: photorealistic-natural. Create a precise square contact sheet of 36 di
 
 ## About page
 `public/about/` holds files from the previous website (`../website/public/images`), cropped, resized and converted to WebP: three app screens with example profiles, the founder's photo and the DPIIT #startupindia logo. The people, ratings and follower counts in the app screens are design samples.
+
+## Logo
+The brand owner's originals are in `brand-src/`: the wordmark, the flat mark and the gradient mark, all on white. They are not published. The files the website uses were traced from them, cropped to the drawing, with no background:
+- `public/brand/logo.svg` and `logo-dark.svg`: mark and name, for the light and the dark theme. Same shapes, only the `fill` differs.
+- `public/brand/logo-mark.svg`: the gradient mark alone (phone demo, download page).
+- `public/brand/logo-mark.png`: 512 px on white, for search engines. `app-icon.png` and `public/favicon.ico`: white mark on green.
+- `public/brand/og-image.jpg`: the 1200x630 picture shown when a link is shared.
+- `tools/mascot/logo-light.png` and `logo-green.png` (rabbit, laptop, sleigh) and `video-src/logo/` (tour film): cut-outs for the renders. Render again after changing them.
 
 ## Mascot
 The CollabSkool rabbit is an original 3D character modelled in code for this website: `tools/mascot/rabbit.py`. No image generator, stock model or third-party character was used. `public/mascot/<pose>.webp` are transparent renders shared by both themes, and `look.webp` is a sheet of 13 frames of the head turning.

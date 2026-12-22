@@ -5,7 +5,6 @@ import { Mascot } from "../components/Mascot";
 import { Showcase } from "../components/Showcase";
 import { StoreLinks } from "../components/StoreLinks";
 import { ROLES } from "../content";
-import { usePageTitle } from "./usePageTitle";
 
 const steps = [
   ["Install the app", "Scan a code with your phone or open your app store. The download is free."],
@@ -14,7 +13,6 @@ const steps = [
 ];
 
 export default function Download() {
-  usePageTitle("Get CollabSkool — Android and iPhone");
   return (
     <>
       <section className="page-hero dark glow info-stage dl-hero">

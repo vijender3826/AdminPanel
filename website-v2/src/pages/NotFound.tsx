@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
 import { Arrow } from "../components/Icons";
 import { Mascot } from "../components/Mascot";
-import { usePageTitle } from "./usePageTitle";
 
 export default function NotFound() {
-  usePageTitle("Page not found — CollabSkool");
   return (
     <section className="page-hero dark glow notfound">
       <div className="wrap mascot-row">

@@ -9,7 +9,6 @@ import { LookingMascot, Mascot } from "../components/Mascot";
 import { Showcase } from "../components/Showcase";
 import { StoreLinks } from "../components/StoreLinks";
 import { ROLES } from "../content";
-import { usePageTitle } from "./usePageTitle";
 
 const paths = {
   influencers: ["I’m a creator", "Find campaigns that fit your audience and apply to work with brands.", "Explore campaigns"],
@@ -24,7 +23,6 @@ const roleIcons = {
 };
 
 export default function Home() {
-  usePageTitle("CollabSkool — Brand collabs for creators in India");
   return (
     <>
       <Hero />

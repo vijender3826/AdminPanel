@@ -6,7 +6,7 @@ import { Plans } from "../components/Plans";
 import { Mascot } from "../components/Mascot";
 import { FilmSection } from "../components/FilmSection";
 import { ROLES } from "../content";
-import { usePageTitle } from "./usePageTitle";
+import { GuideList } from "./Guide";
 
 const pages = {
   "auto-dm": {
@@ -46,7 +46,6 @@ const pages = {
 
 export default function Explore({ page }: { page: keyof typeof pages }) {
   const { label, title, intro, sections } = pages[page];
-  usePageTitle(`${title} — CollabSkool`);
   return (
     <>
       <section className="page-hero dark glow info-stage">
@@ -60,6 +59,14 @@ export default function Explore({ page }: { page: keyof typeof pages }) {
         </div>
       </section>
       {page === "pricing" && <Plans />}
+      {page === "blog" && (
+        <section className="section dark">
+          <div className="wrap">
+            <h2 className="h2">Guides for creators and brands.</h2>
+            <GuideList />
+          </div>
+        </section>
+      )}
       <section className="section role-benefits">
         <div className="wrap">
           <div className="perks guide-list">
@@ -74,7 +81,7 @@ export default function Explore({ page }: { page: keyof typeof pages }) {
               </article>;
             })}
           </div>
-          {page === "pricing" && <Link className="jump-link" to="/refund-policy.html" reloadDocument>Read the refund policy <Arrow /></Link>}
+          {page === "pricing" && <Link className="jump-link" to="/refund-policy" reloadDocument>Read the refund policy <Arrow /></Link>}
           {page === "pricing" && <br />}
           <Link className="jump-link" to="/contact">Ask a question <Arrow /></Link>
         </div>

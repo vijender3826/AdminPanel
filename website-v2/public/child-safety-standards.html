@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Child Safety Standards (CSAE) Policy | CollabSkool</title>
+  <link rel="canonical" href="https://collabskool.com/child-safety-standards" />
+  <meta name="description"
+    content="CollabSkool Child Safety Standards (CSAE) Policy covering prohibited content, reporting, enforcement, and cooperation with authorities." />
+  <meta name="keywords"
+    content="CollabSkool child safety standards, CSAE policy, child protection, abuse reporting, platform safety" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#04100f",
+            deep: "#010807",
+            panel: "#0b2420",
+            card: "#0e2f2a",
+            accent: "#3fe0c8",
+            accentDark: "#1ec5ac",
+          },
+          boxShadow: {
+            glow: "0 24px 80px rgba(6, 120, 104, 0.45)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: "Space Grotesk", "Cabin", sans-serif;
+      background: #010807;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(18, 56, 50, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 56, 50, 0.2) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask: radial-gradient(circle at center,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.4) 55%,
+          transparent 80%);
+      mask-image: radial-gradient(circle at center,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.4) 55%,
+          transparent 80%);
+    }
+
+    .shadow-core {
+      background: radial-gradient(circle at 50% 20%,
+          rgba(10, 28, 25, 0.95) 0%,
+          rgba(10, 28, 25, 0.6) 35%,
+          rgba(4, 12, 11, 0.25) 60%,
+          transparent 82%);
+    }
+
+    .footer-link {
+      display: inline-block;
+      color: rgba(255, 255, 255, 0.7);
+      transition:
+        color 0.25s ease,
+        transform 0.25s ease,
+        text-shadow 0.25s ease;
+    }
+
+    .footer-link:hover {
+      color: #3fe0c8;
+      transform: translateX(4px);
+      text-shadow: 0 0 12px rgba(63, 224, 200, 0.35);
+    }
+
+    .social-follow a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 18px;
+      transition: all 0.35s ease;
+      text-decoration: none;
+    }
+
+    .social-follow {
+      margin-top: 16px;
+      display: flex;
+      gap: 18px;
+    }
+
+    .social-follow a:hover {
+      color: #3fe0c8;
+      border-color: rgba(63, 224, 200, 0.4);
+      background: rgba(63, 224, 200, 0.08);
+      transform: translateY(-6px) scale(1.08);
+      box-shadow:
+        0 0 14px rgba(63, 224, 200, 0.45),
+        inset 0 0 10px rgba(63, 224, 200, 0.15);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="relative min-h-screen text-white">
+    <div class="bg-grid pointer-events-none absolute inset-0 opacity-40"></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(63,224,200,0.12),transparent_35%),linear-gradient(180deg,rgba(1,8,7,0.2),rgba(1,8,7,0.92))]">
+    </div>
+
+    <header
+      class="fixed top-4 left-1/2 z-50 flex w-[90vw] max-w-[1280px] -translate-x-1/2 items-center justify-between rounded-full border border-white/10 bg-[#0a1f1c]/70 px-6 py-3 backdrop-blur">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/brand/logo-dark.svg" alt="CollabSkool" class="h-6 w-auto sm:h-9" />
+      </a>
+      <nav class="hidden items-center gap-8 text-sm text-white/100 xl:flex">
+        <a href="/" class="transition hover:text-white">Home</a>
+        <a href="/about" class="transition hover:text-white">About Us</a>
+        <a href="/blog" class="transition hover:text-white">Blogs</a>
+        <a href="/contact" class="transition hover:text-white">Enquiry</a>
+        <button
+          class="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30">
+          <span class="text-lg">&#128241;</span> Get The Mobile App
+        </button>
+        <a href="/contact"
+          class="rounded-full bg-accent px-5 py-2 text-xs font-semibold text-ink shadow-lg shadow-emerald-400/30 transition hover:bg-accentDark">
+          Contact Us
+        </a>
+      </nav>
+      <div class="relative xl:hidden">
+        <button type="button"
+          class="js-nav-toggle flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30"
+          aria-expanded="false" aria-controls="mobile-menu">
+          <span class="text-lg">&#9776;</span> Menu
+        </button>
+        <div id="mobile-menu"
+          class="js-nav-panel absolute right-0 mt-3 hidden w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#071c18]/95 p-4 text-sm text-white/80 shadow-glow backdrop-blur">
+          <a href="/" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Home</a>
+          <a href="/about" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">About Us</a>
+          <a href="/blog" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Blogs</a>
+          <a href="/contact" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Enquiry</a>
+          <a href="/privacy-policy" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Privacy
+            Policy</a>
+          <a href="/terms-and-conditions" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Terms
+            &amp; Conditions</a>
+          <a href="/refund-policy" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Refund
+            Policy</a>
+          <a href="/child-safety-standards" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Child
+            Safety Standards (CSAE)</a>
+          <a href="/contact" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Contact Us</a>
+          <a href="#"
+            class="mt-2 flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/80 hover:border-white/30">
+            <span>Get The Mobile App</span>
+            <span class="text-lg">&#128241;</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto flex w-[90vw] max-w-[1200px] flex-col gap-10 pb-16 pt-28 ">
+      <section class="text-center">
+        <p class="text-sm uppercase tracking-[0.3em] text-white/60">Policy</p>
+        <h1 class="mt-3 text-4xl font-semibold md:text-5xl">Child Safety Standards (CSAE) Policy</h1>
+        <p class="mx-auto mt-4 max-w-3xl text-sm text-white/70 md:text-base">
+          CollabSkool does not permit child sexual abuse, exploitation, grooming, or any content that sexualizes or
+          endangers minors. We remove violations, restrict offending accounts, and escalate credible reports through
+          the appropriate channels.
+        </p>
+        <div
+          class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.25em] text-white/70">
+          Last updated: June 1, 2026
+        </div>
+      </section>
+
+      <section class="grid gap-8 sticky top-24 z-20 ">
+
+
+        <div class="space-y-6 text-sm text-white/75">
+          <article id="zero-tolerance" class="rounded-2xl border border-white/10 bg-[#071c18]/80 p-6">
+            <h2 class="text-xl font-semibold text-white">Zero Tolerance</h2>
+            <p class="mt-3">
+              We enforce a zero-tolerance policy for child sexual abuse and exploitation, including any attempt to
+              create, share, request, promote, store, or distribute such material on the platform.
+            </p>
+          </article>
+
+          <article id="age-safety" class="rounded-2xl border border-white/10 bg-[#071c18]/80 p-6">
+            <h2 class="text-xl font-semibold text-white">Age Safety</h2>
+            <p class="mt-3">
+              Users must follow our age and identity rules when creating an account or participating in collaborations.
+              If we believe an account is associated with abusive or suspicious behavior involving minors, we may
+              suspend the account immediately while reviewing the report.
+            </p>
+          </article>
+
+          <article id="content-rules" class="rounded-2xl border border-white/10 bg-[#071c18]/80 p-6">
+            <h2 class="text-xl font-semibold text-white">Prohibited Content</h2>
+            <ul class="mt-4 list-disc space-y-2 pl-5 text-white/70">
+              <li>Any sexual content involving minors, real or simulated.</li>
+              <li>Grooming behavior, coercion, enticement, or sexualized communication with minors.</li>
+              <li>Content that promotes, normalizes, or facilitates child exploitation.</li>
+              <li>Links, instructions, or requests that encourage abuse, trafficking, or illegal contact.</li>
+              <li>Attempts to bypass moderation, reporting, or safety controls.</li>
+            </ul>
+          </article>
+
+          <article id="reporting" class="rounded-2xl border border-white/10 bg-[#071c18]/80 p-6">
+            <h2 class="text-xl font-semibold text-white">Reporting</h2>
+            <p class="mt-3">
+              If you find any content or behavior that may violate this policy, report it immediately by emailing
+              team@collabskool.com with the relevant profile, message, URL, screenshot, or other supporting details.
+              If a child is in immediate danger, contact local emergency services first.
+            </p>
+          </article>
+
+          <article id="enforcement" class="rounded-2xl border border-white/10 bg-[#071c18]/80 p-6">
+            <h2 class="text-xl font-semibold text-white">Enforcement</h2>
+            <p class="mt-3">
+              We may remove content, disable messaging, suspend accounts, preserve evidence, and take other protective
+              actions when needed to protect users and the public.
+            </p>
+          </article>
+
+          <article id="cooperation" class="rounded-2xl border border-white/10 bg-[#071c18]/80 p-6">
+            <h2 class="text-xl font-semibold text-white">Cooperation With Authorities</h2>
+            <p class="mt-3">
+              Where required, we cooperate with law enforcement and relevant safety organizations in response to
+              credible child safety concerns or legal requests.
+            </p>
+          </article>
+
+          <article id="contact" class="rounded-2xl border border-white/10 bg-[#071c18]/80 p-6">
+            <h2 class="text-xl font-semibold text-white">Updates</h2>
+            <p class="mt-3">
+              This policy may be updated to reflect product changes, legal requirements, or improved safety practices.
+              Please review this page periodically for the latest version.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10 bg-[#050f0e]">
+      <div
+        class="mx-auto flex w-[90vw] max-w-[1280px] shadow-core flex-col gap-8 py-14 md:flex-row md:items-start md:justify-between">
+        <div class="max-w-sm">
+          <div class="flex items-center gap-3">
+            <img alt="CollabSkool" src="/brand/logo-dark.svg" class="h-9 w-auto" />
+          </div>
+          <p class="mt-3 text-lg text-white/80">
+            Connecting creators, brands & fans through meaningful collaborations.
+          </p>
+        </div>
+        <div class="grid gap-20 text-xs text-white/80 sm:grid-cols-3">
+          <div>
+            <p class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70">Quick Links</p>
+            <div class="mt-6 flex flex-col text-base gap-2">
+              <a href="/" class="footer-link">Home</a>
+              <a href="/about" class="footer-link">About Us</a>
+              <a href="/contact" class="footer-link">Contact Us</a>
+              <a href="/privacy-policy" class="footer-link">Privacy Policy</a>
+              <a href="/terms-and-conditions" class="footer-link">Terms &amp; Conditions</a>
+              <a href="/refund-policy" class="footer-link">Refund Policy</a>
+              <a href="/child-safety-standards" class="footer-link">Child Safety Standards (CSAE)</a>
+            </div>
+          </div>
+          <div>
+            <p class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70">Who It is For</p>
+            <div class="mt-6 flex flex-col text-base gap-2">
+              <span>For Influencers</span>
+              <span>For Videographers/Editor</span>
+              <span>For Brands</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-lg font-semibold uppercase tracking-[0.2em] text-white/70">Follow us on</p>
+            <div class="social-follow">
+              <a href="https://www.instagram.com/collabskool/" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="#" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="#" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-4 text-center text-base text-white/80">
+        &copy; <span id="year"></span> CollabSkool. All Rights Reserved.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    document.querySelectorAll(".js-nav-toggle").forEach((button) => {
+      const panel = button.parentElement.querySelector(".js-nav-panel");
+      if (!panel) return;
+
+      const closeMenu = () => {
+        panel.classList.add("hidden");
+        button.setAttribute("aria-expanded", "false");
+      };
+
+      button.addEventListener("click", () => {
+        const isHidden = panel.classList.toggle("hidden");
+        button.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      document.addEventListener("click", (event) => {
+        if (panel.classList.contains("hidden")) return;
+        if (button.contains(event.target) || panel.contains(event.target)) return;
+        closeMenu();
+      });
+
+      panel.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+    });
+  </script>
+</body>
+
+</html>

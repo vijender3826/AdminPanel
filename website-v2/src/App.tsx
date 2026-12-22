@@ -11,6 +11,9 @@ import ProfileDownload from "./pages/ProfileDownload";
 import NotFound from "./pages/NotFound";
 import Explore from "./pages/Explore";
 import Download from "./pages/Download";
+import Guide from "./pages/Guide";
+import { applySeo } from "./seo";
+import { useClientValue } from "./components/useClientValue";
 import { XMAS } from "./christmas/season";
 
 const Christmas = lazy(() => import("./christmas/Christmas"));
@@ -29,6 +32,9 @@ function ScrollToTop() {
 
 export default function App() {
   useReveal();
+  const { pathname } = useLocation();
+  useEffect(() => applySeo(pathname), [pathname]);
+  const christmas = useClientValue(XMAS, false);
   return (
     <>
       <a href="#main" className="skip">
@@ -53,13 +59,14 @@ export default function App() {
           <Route path="/pricing" element={<Explore page="pricing" />} />
           <Route path="/careers" element={<Explore page="careers" />} />
           <Route path="/blog" element={<Explore page="blog" />} />
+          <Route path="/blog/:slug" element={<Guide />} />
           <Route path="/download" element={<Download />} />
           <Route path="/p/:role/:id" element={<ProfileDownload />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-      {XMAS && <Suspense fallback={null}><Christmas /></Suspense>}
+      {christmas && <Suspense fallback={null}><Christmas /></Suspense>}
     </>
   );
 }

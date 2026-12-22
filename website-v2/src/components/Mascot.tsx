@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 import { XMAS } from "../christmas/season";
+import { useClientValue } from "./useClientValue";
 
 // The Christmas set is the same poses with a Santa hat and settled snow.
-const DIR = XMAS ? "/mascot/christmas" : "/mascot";
+const useDir = () => useClientValue(XMAS ? "/mascot/christmas" : "/mascot", "/mascot");
 
 // Pixel sizes of public/mascot/<pose>.webp. The renders are transparent and shared by both themes.
 const SIZES = {
@@ -13,10 +14,10 @@ export type Pose = keyof typeof SIZES;
 
 /** The CollabSkool rabbit. Decorative: the text next to it always carries the meaning. */
 export function Mascot({ pose, className = "", eager = false }: { pose: Pose; className?: string; eager?: boolean }) {
-  const [width, height] = SIZES[pose];
+  const [width, height] = SIZES[pose], dir = useDir();
   return (
     <span className={`mascot mascot-${pose} ${className}`} aria-hidden="true">
-      <img src={`${DIR}/${pose}.webp`} alt="" width={width} height={height}
+      <img src={`${dir}/${pose}.webp`} alt="" width={width} height={height}
         loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />
     </span>
   );
@@ -26,7 +27,7 @@ const FRAMES = 13;
 
 /** The rabbit turning its head towards the pointer. One sheet of 13 frames, left to right. */
 export function LookingMascot({ className = "" }: { className?: string }) {
-  const box = useRef<HTMLElement>(null);
+  const box = useRef<HTMLElement>(null), dir = useDir();
   useEffect(() => {
     const el = box.current!;
     if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
@@ -50,8 +51,8 @@ export function LookingMascot({ className = "" }: { className?: string }) {
   }, []);
   return (
     <picture ref={box} className={`mascot mascot-look ${className}`} aria-hidden="true">
-      <source media="(hover: none), (prefers-reduced-motion: reduce)" srcSet={`${DIR}/wave.webp`} />
-      <img src={`${DIR}/look.webp`} alt="" width={431} height={640} loading="lazy" decoding="async" draggable={false} />
+      <source media="(hover: none), (prefers-reduced-motion: reduce)" srcSet={`${dir}/wave.webp`} />
+      <img src={`${dir}/look.webp`} alt="" width={431} height={640} loading="lazy" decoding="async" draggable={false} />
     </picture>
   );
 }

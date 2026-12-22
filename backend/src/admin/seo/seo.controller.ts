@@ -3,11 +3,12 @@ import { SeoMeta } from "../../modals/seo.model";
 import ApiResponse from "../../utils/ApiResponse";
 import { NextFunction, Request, Response } from "express";
 import { CommonService } from "../../services/common.services";
-import { config } from "../../config/config";
 
 const SeoService = new CommonService(SeoMeta);
 const GLOBAL_SEO_SLUG = "global";
-const getFrontendBaseUrl = () => String(config.frontendUrl || "").replace(/\/$/, "");
+// FRONTEND_URL is the admin panel. Never derive a public page's canonical, og:url or sitemap address from it:
+// that tells Google the real page is the (noindex) admin login. Without a value from the SEO form, send nothing
+// and the website keeps the tags of its own HTML.
 const PAGE_PATHS: Record<string, string> = {
   home: "/index.html",
   index: "/index.html",
@@ -63,7 +64,7 @@ const mergeSeoData = (globalSeo: any, pageSeo: any, requestedSlug: string) => {
     globalSeo?.metaDescription ||
     metaDescription;
   const ogImage = pageSeo?.ogImage || globalSeo?.ogImage || "";
-  const ogUrl = pageSeo?.ogUrl || globalSeo?.ogUrl || `${getFrontendBaseUrl()}${pagePath}`;
+  const ogUrl = pageSeo?.ogUrl || "";
   const ogType = pageSeo?.ogType || globalSeo?.ogType || "website";
   const twitterTitle =
     pageSeo?.twitterTitle ||
@@ -93,10 +94,7 @@ const mergeSeoData = (globalSeo: any, pageSeo: any, requestedSlug: string) => {
     metaTitle: title,
     metaDescription,
     metaKeywords: pageSeo?.metaKeywords || globalSeo?.metaKeywords || [],
-    canonicalUrl:
-      pageSeo?.canonicalUrl ||
-      globalSeo?.canonicalUrl ||
-      `${getFrontendBaseUrl()}${pagePath}`,
+    canonicalUrl: pageSeo?.canonicalUrl || "", // a global canonical would merge every page into one
     noIndex: Boolean(pageSeo?.noIndex ?? globalSeo?.noIndex ?? false),
     noFollow: Boolean(pageSeo?.noFollow ?? globalSeo?.noFollow ?? false),
     ogTitle,
@@ -125,20 +123,20 @@ const buildPublicSeoResponse = async (slug?: string) => {
   if (!globalSeo && !pageSeo) {
     return {
       pageSlug: normalizedSlug,
-      title: "CollabSkool",
-      metaTitle: "CollabSkool",
+      title: "",
+      metaTitle: "",
       metaDescription: "",
       metaKeywords: [],
-      ogTitle: "CollabSkool",
+      ogTitle: "",
       ogDescription: "",
       ogImage: "",
-      ogUrl: `${getFrontendBaseUrl()}/`,
+      ogUrl: "",
       ogType: "website",
-      twitterTitle: "CollabSkool",
+      twitterTitle: "",
       twitterDescription: "",
       twitterImage: "",
       twitterCard: "summary",
-      canonicalUrl: `${getFrontendBaseUrl()}/`,
+      canonicalUrl: "",
       noIndex: false,
       noFollow: false,
       favicon: "",
@@ -252,7 +250,6 @@ export class SeoController {
       const robots = seo.robotsTxt?.trim() || [
         "User-agent: *",
         `Allow: /`,
-        `Sitemap: ${getFrontendBaseUrl()}/sitemap.xml`,
       ].join("\n");
 
       res.setHeader("Content-Type", "text/plain; charset=utf-8");
@@ -278,12 +275,8 @@ export class SeoController {
       }
 
       const urls = records
-        .filter((record) => record.pageSlug && record.pageSlug !== GLOBAL_SEO_SLUG && !record.noIndex)
-        .map((record) => {
-          const path = PAGE_PATHS[normalizeSlug(record.pageSlug)] || `/${normalizeSlug(record.pageSlug)}.html`;
-          const loc = record.canonicalUrl || `${getFrontendBaseUrl()}${path}`;
-          return `<url><loc>${loc}</loc></url>`;
-        });
+        .filter((record) => record.pageSlug && record.pageSlug !== GLOBAL_SEO_SLUG && !record.noIndex && record.canonicalUrl)
+        .map((record) => `<url><loc>${record.canonicalUrl}</loc></url>`);
 
       const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`;
       res.setHeader("Content-Type", "application/xml; charset=utf-8");

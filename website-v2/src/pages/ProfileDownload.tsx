@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import { APP_STORE_URL, appLink } from "../content";
 import { isProfileId, isProfileRole } from "../profiles";
 import { StoreLinks } from "../components/StoreLinks";
-import { usePageTitle } from "./usePageTitle";
 import NotFound from "./NotFound";
 
 // The OS handles verified HTTPS links before React loads. A browser reaching
@@ -11,7 +10,6 @@ import NotFound from "./NotFound";
 export default function ProfileDownload() {
   const { role, id } = useParams();
   const valid = isProfileRole(role) && isProfileId(id);
-  usePageTitle(valid ? "Get CollabSkool" : "Page not found");
   useEffect(() => {
     if (!valid) return;
     if (/android/i.test(navigator.userAgent)) location.replace(appLink("profile_" + role));

@@ -9,17 +9,14 @@ function current(): Theme {
 
 /** Sun/moon switch. index.html sets data-theme before first paint, so there is no flash. */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => (typeof document === "undefined" ? "light" : current()));
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f4fbf8" : "#061412");
-  }, [theme]);
+  const [theme, setTheme] = useState<Theme>("light"); // same as the prerendered page; the real one follows below
+  useEffect(() => setTheme(current()), []);
 
   const next: Theme = theme === "dark" ? "light" : "dark";
   const change = () => {
     setTheme(next);
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f4fbf8" : "#061412");
     try {
       localStorage.setItem(KEY, next); // only a real choice is remembered, not the default
     } catch {

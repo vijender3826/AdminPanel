@@ -10,7 +10,7 @@ export function Footer() {
         <div className="footer-top">
           <div>
             <Logo />
-            <p className="muted footer-tag">Brand collabs for creators in India.</p>
+            <p className="muted footer-tag">Influencer marketing and brand collabs in India.</p>
           </div>
           <a className="footer-mail h3" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL} <Arrow />
@@ -39,14 +39,15 @@ export function Footer() {
           </div>
           <div>
             <p className="label muted">Legal</p>
-            <a href="/privacy-policy.html">Privacy policy</a>
-            <a href="/terms-and-conditions.html">Terms and conditions</a>
-            <a href="/refund-policy.html">Refund policy</a>
+            <a href="/privacy-policy">Privacy policy</a>
+            <a href="/terms-and-conditions">Terms and conditions</a>
+            <a href="/refund-policy">Refund policy</a>
+            <a href="/child-safety-standards">Child safety</a>
           </div>
           <div>
             <p className="label muted">Your data</p>
-            <a href="/delete-account.html">Delete your account</a>
-            <a href="/data-deletion.html">Instagram data deletion</a>
+            <a href="/delete-account">Delete your account</a>
+            <a href="/data-deletion">Instagram data deletion</a>
           </div>
         </div>
         <hr className="rule" />
