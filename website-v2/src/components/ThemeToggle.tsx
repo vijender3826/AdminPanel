@@ -14,7 +14,7 @@ export function ThemeToggle() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f4f7f5" : "#04100f");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#faf9ff" : "#0a0813");
     try {
       localStorage.setItem(KEY, theme);
     } catch {

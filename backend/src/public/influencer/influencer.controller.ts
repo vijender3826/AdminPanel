@@ -225,6 +225,28 @@ const mergeShoutoutPayload = (
   };
 };
 
+// Public profiles never need verification secrets, sync errors or private portfolio posts.
+const publicPlatforms = {
+  instagram: {
+    handle: "$platforms.instagram.handle",
+    followers: "$platforms.instagram.followers",
+    following: "$platforms.instagram.following",
+    posts: "$platforms.instagram.posts",
+    isInstagramVerified: "$platforms.instagram.isInstagramVerified",
+    isVerified: "$platforms.instagram.isVerified",
+    profilePic: "$platforms.instagram.profilePic",
+  },
+  youtube: "$platforms.youtube",
+  facebook: "$platforms.facebook",
+};
+const publicPortfolio = {
+  $filter: {
+    input: { $ifNull: ["$portfolio", []] },
+    as: "entry",
+    cond: { $ne: ["$$entry.visibility", "private"] },
+  },
+};
+
 export class InfluencerController {
   // --------------------- PUBLIC BROWSE ---------------------
   static async listPublic(
@@ -271,6 +293,7 @@ export class InfluencerController {
           },
         },
         { $unwind: "$user" },
+        { $match: { "user.role": "influencer", "user.status": "active" } },
         ...(searchMatch ? [{ $match: searchMatch }] : []),
         {
           $lookup: {
@@ -356,11 +379,11 @@ export class InfluencerController {
           bio: 1,
           niches: 1,
           languages: 1,
-          platforms: 1,
+          platforms: publicPlatforms,
           followers: 1,
           engagementRate: 1,
           shoutout: 1,
-          portfolio: 1,
+          portfolio: publicPortfolio,
           birthdayWishesEnabled: 1,
           status: 1,
           rating: 1,
@@ -444,6 +467,7 @@ export class InfluencerController {
           },
         },
         { $unwind: "$user" },
+        { $match: { "user.role": "influencer", "user.status": "active" } },
         ...(String(gender || "").trim()
           ? [
               {
@@ -460,12 +484,12 @@ export class InfluencerController {
             bio: 1,
             niches: 1,
             languages: 1,
-            platforms: 1,
+            platforms: publicPlatforms,
             followers: 1,
             effectiveFollowers: 1,
             engagementRate: 1,
             shoutout: 1,
-            portfolio: 1,
+            portfolio: publicPortfolio,
             birthdayWishesEnabled: 1,
             status: 1,
             rating: 1,
@@ -543,17 +567,18 @@ export class InfluencerController {
           },
         },
         { $unwind: "$user" },
+        { $match: { "user.role": "influencer", "user.status": "active" } },
         {
           $project: {
             _id: 1,
             bio: 1,
             niches: 1,
             languages: 1,
-            platforms: 1,
+            platforms: publicPlatforms,
             followers: 1,
             engagementRate: 1,
             shoutout: 1,
-            portfolio: 1,
+            portfolio: publicPortfolio,
             birthdayWishesEnabled: 1,
             status: 1,
             rating: 1,

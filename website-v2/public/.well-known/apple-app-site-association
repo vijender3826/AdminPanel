@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "M44HP5MJH3.com.collabskool",
+        "paths": [
+          "/p/influencer/*",
+          "/p/brand/*",
+          "/p/videographer/*"
+        ]
+      }
+    ]
+  }
+}

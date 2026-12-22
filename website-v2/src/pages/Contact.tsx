@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Arrow } from "../components/Icons";
+import { Showcase } from "../components/Showcase";
 import { API_URL, CONTACT_EMAIL, INSTAGRAM_URL } from "../content";
 import { usePageTitle } from "./usePageTitle";
 
@@ -33,6 +34,7 @@ export default function Contact() {
     try {
       const res = await fetch(`${API_URL}/api/contact/create`, {
         method: "POST",
+        referrerPolicy: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: values.name.trim(),
@@ -68,13 +70,14 @@ export default function Contact() {
   );
 
   return (
+    <>
     <section className="section contact">
       <div className="wrap contact-grid">
         <div>
-          <p className="label muted">Contact</p>
-          <h1 className="display contact-title">Say hello.</h1>
+          <p className="launch-label">✦ Contact CollabSkool</p>
+          <h1 className="display contact-title">Let’s talk.</h1>
           <p className="lead muted">
-            Brand partnerships, creator questions or help with your account — send a note and a real person replies.
+            Planning a campaign or need help with your account? Choose a topic and tell us what you need.
           </p>
           <div className="contact-direct">
             <a href={`mailto:${CONTACT_EMAIL}`} className="h3">
@@ -125,5 +128,7 @@ export default function Contact() {
         </form>
       </div>
     </section>
+    <Showcase dark roles={["influencers", "brands", "videographers"]} title="Explore profiles." />
+    </>
   );
 }

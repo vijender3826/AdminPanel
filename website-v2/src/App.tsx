@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { useReveal } from "./components/useReveal";
@@ -7,13 +7,18 @@ import Home from "./pages/Home";
 import RolePage from "./pages/RolePage";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import ProfileDownload from "./pages/ProfileDownload";
 import NotFound from "./pages/NotFound";
+import Explore from "./pages/Explore";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  // Braces matter: newer Chrome returns a Promise from scrollTo, and an effect must not return one.
+  const previous = useRef(pathname);
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (previous.current === pathname) return;
+    previous.current = pathname;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.getElementById("main")?.focus({ preventScroll: true });
   }, [pathname]);
   return null;
 }
@@ -27,7 +32,7 @@ export default function App() {
       </a>
       <ScrollToTop />
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/influencers" element={<RolePage key="influencers" role="influencers" />} />
@@ -35,6 +40,17 @@ export default function App() {
           <Route path="/videographers" element={<RolePage key="videographers" role="videographers" />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/creator" element={<Navigate to="/influencers" replace />} />
+          <Route path="/brand" element={<Navigate to="/brands" replace />} />
+          <Route path="/videographer" element={<Navigate to="/videographers" replace />} />
+          <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
+          <Route path="/best-auto-dm-tool" element={<Navigate to="/auto-dm" replace />} />
+          <Route path="/auto-dm" element={<Explore page="auto-dm" />} />
+          <Route path="/pricing" element={<Explore page="pricing" />} />
+          <Route path="/careers" element={<Explore page="careers" />} />
+          <Route path="/blog" element={<Explore page="blog" />} />
+          <Route path="/download" element={<Explore page="download" />} />
+          <Route path="/p/:role/:id" element={<ProfileDownload />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

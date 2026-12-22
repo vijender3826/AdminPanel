@@ -17,6 +17,13 @@ RewriteRule ^delete-account$ /delete-account.html [L,R=301]
 # Never serve repo/editor folders
 RewriteRule (^|/)\.(git|vscode)(/|$) - [F]
 
+# Serve verified-link metadata directly, never with the SPA fallback.
+<Files "apple-app-site-association">
+  ForceType application/json
+</Files>
+RewriteRule ^\.well-known/ - [L]
+RewriteRule ^(privacy-policy|terms-and-conditions|refund-policy)$ /$1.html [L,R=301]
+
 # Real files (legal .html pages, assets) are served as-is; everything else is the React app
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d

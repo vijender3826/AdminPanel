@@ -30,7 +30,7 @@ router.get("/about-us", getWebAboutUs);
 router.get("/founder", getWebFounder);
 router.get("/features", getWebFeatures);
 router.get("/hero", getWebHeroSection);
-// Real brands / influencers / videographers for the website (no demo accounts, display fields only)
+// At most two members per role. Optional fictional examples have their own group.
 router.get("/showcase", getWebShowcase);
 
 export default router;

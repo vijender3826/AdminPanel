@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CollabSkool brand film: "Collabs that pay."
+"""CollabSkool brand film: "Find your next collab."
 
 Every frame is drawn in code (numpy + OpenCV + Pillow) and piped to ffmpeg.
 One continuous camera move, one teal light line that does every job:
@@ -26,7 +26,7 @@ SITE = os.path.dirname(HERE)
 FONT_DIR = os.path.join(SITE, "public", "fonts")
 LOGO_PATH = os.path.join(SITE, "public", "brand", "logo-mark.png")
 
-FPS = 60
+FPS = int(os.environ.get("FILM_FPS", "60"))
 DUR = 24.0
 NFRAMES = int(round(DUR * FPS))
 
@@ -252,6 +252,13 @@ class Canvas:
         self._icache = {}
         logo = Image.open(LOGO_PATH).convert("RGBA")
         self.logo = np.asarray(logo).astype(np.float32) / 255.0
+        portrait = Image.open(os.path.join(SITE, "public", "editorial", "fashion.jpg")).convert("RGBA")
+        side = portrait.width
+        mask = Image.new("L", (side, side))
+        ImageDraw.Draw(mask).ellipse((0, 0, side - 1, side - 1), fill=255)
+        portrait = portrait.crop((0, 0, side, side))
+        portrait.putalpha(mask)
+        self.portrait = np.asarray(portrait, dtype=np.float32) / 255.0
         by = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32)
         self.dither = (np.tile(by, (H // 4 + 1, W // 4 + 1))[:H, :W] / 16.0 - 0.47) / 255.0
 
@@ -541,8 +548,7 @@ def finger(c, t, x, y, t_tap, t_in=0.25):
 
 def avatar(c, x, y, r, a=1.0):
     c.circle(x, y, r, ACC, a, grad=([DEEP, ACC, BRIGHT], -60))
-    c.circle(x, y - 0.3 * r, 0.33 * r, SOFT, 0.95 * a)
-    c.rrect(x, y + 0.42 * r, 1.05 * r, 0.62 * r, 0.31 * r, SOFT, 0.95 * a)
+    c.image(c.portrait, x, y, 1.92 * r, a)
 
 
 def ig_glyph(c, x, y, s, a=1.0):
@@ -583,11 +589,10 @@ def rupees(v):
 
 # ------------------------------------------------------------------ scene geometry
 PX = X[2] - 330          # phone x
-HEAD7 = "Collabs that "
-HEAD7_SIZE = 168
-_w1 = measure("Collabs ", HEAD7_SIZE)
-_w2 = measure("that ", HEAD7_SIZE)
-_w3 = measure("pay.", HEAD7_SIZE)
+HEAD7_SIZE = 148
+_w1 = measure("Find your ", HEAD7_SIZE)
+_w2 = measure("next ", HEAD7_SIZE)
+_w3 = measure("collab.", HEAD7_SIZE)
 H7_X0 = X[7] - (_w1 + _w2 + _w3) / 2
 
 LEGS = [
@@ -658,7 +663,7 @@ def scene0(c, t):
         c.glow_dot(x, 70, lerp(60, 520, e_out(b)), ACC, 0.6 * (1 - b))
 
 
-ROLES = [("Influencer", "Get verified. Get paid campaigns.", "star"),
+ROLES = [("Influencer", "Apply to brand campaigns.", "star"),
          ("Brand", "Post a brief. Hire creators.", "case"),
          ("Videographer", "Get booked for the shoot.", "cam")]
 
@@ -666,7 +671,7 @@ ROLES = [("Influencer", "Get verified. Get paid campaigns.", "star"),
 def scene1(c, t):
     x = X[1]
     label(c, "01  \u00b7  PICK YOUR ROLE", x, -330, seg(t, 2.6, 2.9))
-    heading(c, t, 2.7, x, -262, ["Three roles. One app."], 62)
+    heading(c, t, 2.7, x, -262, ["Choose your role."], 62)
     sel = e_out(seg(t, 4.0, 4.3))
     for i, (name, desc, g) in enumerate(ROLES):
         cx, cy = x + (i - 1) * 520, 30
@@ -698,11 +703,11 @@ def scene2(c, t):
     c.rrect(PX, py - 360, 104, 26, 13, hexc("000000"), al)
     wordmark(c, PX, py - 300, 26, al)
     c.text("Verify your number", PX, py - 232, 30, WHITE, al, "b")
-    c.text("We'll send a 6-digit OTP", PX, py - 196, 19, MUTED, al, "r")
+    c.text("Verify with an OTP", PX, py - 196, 19, MUTED, al, "r")
     # number field
     c.rrect(PX, py - 150, 300, 64, 16, C3, al)
     c.rrect_line(PX, py - 150, 300, 64, 16, 2, EDGE, al)
-    digits = "9876543210"
+    digits = "98XXXXXXXX"
     n = int(clamp((t - 5.9) / 0.06 + 1, 0, 10)) if t >= 5.9 else 0
     typed = digits[:n]
     shown = typed[:5] + (" " + typed[5:] if n > 5 else "")
@@ -740,23 +745,23 @@ def scene2(c, t):
     tx = x + 80
     label(c, "02  \u00b7  VERIFY", tx, -150, seg(t, 5.25, 5.5), anchor="lm")
     heading(c, t, 5.3, tx, -82, ["Sign up with your", "mobile number."], 66, anchor="lm",
-            sub="One OTP. No passwords. No long forms.")
+            sub="Enter the OTP to continue.")
 
 
 def scene3(c, t):
     x = X[3]
     label(c, "03  \u00b7  CONNECT INSTAGRAM", x, -410, seg(t, 8.05, 8.35))
-    heading(c, t, 8.1, x, -345, ["Your real reach, verified."], 60)
+    heading(c, t, 8.1, x, -345, ["Connect a professional account."], 60)
     al, sc, dy = pop(t, 8.2)
     ax, ix = x - 520, x + 520
     c.glow_dot(ax, -40, 170, ACC, 0.12 * al)
     avatar(c, ax, -40 + dy, 105 * sc, al)
-    c.text("@aanya.creates", ax, 102 + dy, 27, WHITE, al, "b")
-    c.text("Creator", ax, 138 + dy, 21, MUTED, al, "r")
+    c.text("Example creator", ax, 102 + dy, 27, WHITE, al, "b")
+    c.text("Example only", ax, 138 + dy, 21, MUTED, al, "r")
     al2, sc2, dy2 = pop(t, 8.3)
     ig_glyph(c, ix, -40 + dy2, 200 * sc2, al2)
     c.text("Instagram", ix, 102 + dy2, 27, WHITE, al2, "b")
-    c.text("Official login", ix, 138 + dy2, 21, MUTED, al2, "r")
+    c.text("Creator or Business", ix, 138 + dy2, 21, MUTED, al2, "r")
     # status chip
     conn = seg(t, 9.05, 9.15)
     a_wait = seg(t, 8.6, 8.8) * (1 - conn)
@@ -824,12 +829,12 @@ def scene4(c, t):
     ky += dy2
     card(c, kx, ky, 420, 440, al2, sc2, 32)
     avatar(c, kx, ky - 105, 72 * sc2, al2)
-    c.text("@aanya.creates", kx, ky + 8, 29, WHITE, al2, "b")
+    c.text("Example creator", kx, ky + 8, 29, WHITE, al2, "b")
     c.text("Lifestyle creator  \u00b7  Mumbai", kx, ky + 46, 20, MUTED, al2, "r")
-    c.text("12.4K followers  \u00b7  4.8% eng.", kx, ky + 96, 19, WHITE, al2 * 0.85, "m")
+    c.text("Sample insights", kx, ky + 96, 19, WHITE, al2 * 0.85, "m")
     c.rrect(kx, ky + 160, 310, 48, 24, ACC, 0.14 * al2)
     ig_glyph(c, kx - 122, ky + 160, 26, al2)
-    c.text("Verified with Instagram", kx + 18, ky + 160, 19, SOFT, al2, "b")
+    c.text("Instagram connected", kx + 18, ky + 160, 19, SOFT, al2, "b")
     # match badge
     ma, msc, _ = pop(t, 12.62, 0.45)
     if ma > 0:
@@ -938,7 +943,7 @@ def scene6(c, t):
 def scene7(c, t):
     y = -30
     xs = [H7_X0, H7_X0 + _w1, H7_X0 + _w1 + _w2]
-    words = [("Collabs", WHITE, 19.1), ("that", WHITE, 19.22), ("pay.", ACC, 19.38)]
+    words = [("Find your", WHITE, 19.1), ("next", WHITE, 19.22), ("collab.", ACC, 19.38)]
     for (wd, col, t0), wx in zip(words, xs):
         al, sc, dy = pop(t, t0, 0.55)
         c.text(wd, wx, y + dy * 1.5, HEAD7_SIZE, col, al, "b", "lm")
@@ -962,9 +967,9 @@ def scene8(c, t):
     c.rrect(x, 272 + pdy, 420 * psc, 80 * psc, 40, WHITE, pa)
     tri = [(x - 176 * psc, 272 + pdy - 18 * psc), (x - 176 * psc, 272 + pdy + 18 * psc), (x - 146 * psc, 272 + pdy)]
     c.poly(tri, ACC, pa)
-    c.text("Get it on Google Play", x + 26 * psc, 272 + pdy, 28 * psc, INK, pa, "b")
+    c.text("Get CollabSkool", x + 26 * psc, 272 + pdy, 28 * psc, INK, pa, "b")
     a4 = seg(t, 22.25, 22.6)
-    label(c, "MADE IN INDIA  \u00b7  FREE TO JOIN", x, 362, a4, col=MUTED, size=20)
+    label(c, "GOOGLE PLAY  \u00b7  APP STORE", x, 362, a4, col=MUTED, size=20)
 
 
 SCENES = [scene0, scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8]
@@ -1036,6 +1041,8 @@ def render_frame(c, t):
     nx, _, nz = camera(min(DUR, t + 1 / FPS))
     c.motion_blur((nx - cx) * c.S * cz * 0.9)
     hud(c, t)
+    c.cam = Cam(0, 0, 1)
+    label(c, "SAMPLE CAMPAIGN", 880, -474, seg(t, 7.8, 8.1) * (1 - seg(t, 18.8, 19.1)), anchor="rm", size=23, col=MUTED)
     c.fade_to_bg(e_inout(seg(t, DUR - 0.5, DUR)))
     return c.output()
 

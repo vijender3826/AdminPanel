@@ -113,8 +113,8 @@ async function remoteMedia(url: string, name: string, folder: string): Promise<s
     return "";
   }
 }
-const portraitIdx = { female: 0, male: 0 };
-const nextPortrait = (g: "male" | "female") => photo(g === "female" ? "woman" : "man", portraitIdx[g]++, "avatars");
+// Fictional seed definitions only. Never infer an avatar from a real user's name.
+const portrait = (name: string) => localFile(`${slugify(name)}.jpg`, "avatars");
 
 // ------------------------------------------------------------------ cleanup
 const USER_LINKED: Array<[string, string]> = [
@@ -228,7 +228,7 @@ async function seedAll() {
       email: d.email || `${slugify(d.first)}.${slugify(d.last)}${group}${i}@example.com`,
       username: d.username || `${slugify(d.first)}.${slugify(d.last)}`.replace(/-/g, ""), password: DEMO_PASSWORD, role: d.role,
       interests: d.interests || [], bio: d.bio, headline: d.headline, location: `${d.city}, ${d.state}`, website: d.website,
-      avatar: d.avatar || (await nextPortrait(d.gender)), gender: d.gender, city: d.city, state: d.state, country: "India",
+      avatar: d.avatar || (await portrait(`${d.first} ${d.last}`)), gender: d.gender, city: d.city, state: d.state, country: "India",
       social: d.instagram ? { instagram: `https://instagram.com/${d.instagram}` } : undefined,
       rating: Math.round((4 + rand()) * 10) / 10, status: d.status || "active", verificationStatus: d.status === "pending_verification" ? "pending" : "verified",
       isEmailVerified: true, isMobileVerified: true, agreedToTerms: true, privacyPolicyAccepted: true, notifications: notifDefaults,
@@ -243,7 +243,7 @@ async function seedAll() {
   console.log("⭐ Influencers (with portfolio photos)…");
   const influencers: Array<{ user: any; profile: any; def: C.InfluencerDef }> = [];
   for (const [i, d] of C.INFLUENCERS.entries()) {
-    const avatar = await nextPortrait(d.gender);
+    const avatar = await portrait(`${d.first} ${d.last}`);
     const user = await createUser(1, i + 1, { ...d, role: "influencer", headline: d.headline, bio: d.bio, interests: d.niches, avatar, username: d.handle.replace(/\./g, "_"), instagram: d.handle, status: d.status === "approved" ? "active" : "pending_verification" });
     const portfolio = [];
     const recentMedia = [];
@@ -567,7 +567,7 @@ async function seedAll() {
   if (role) {
     for (const [k, a] of C.AGENTS.entries()) {
       const existing = await M("Agent").findOne({ email: `${slugify(a.name).replace(/-/g, ".")}@example.com` });
-      agents.push(existing || (await make("Agent", { name: a.name, role: role._id, email: `${slugify(a.name).replace(/-/g, ".")}@example.com`, mobile: mobile(5, k + 1), password: DEMO_PASSWORD, department: a.department, profilePictureUrl: await nextPortrait(a.gender), bio: `${a.department} specialist`, location: "Hyderabad", availability: true, activeTickets: randInt(2, 9), resolvedTickets: randInt(40, 300), skills: a.skills })));
+      agents.push(existing || (await make("Agent", { name: a.name, role: role._id, email: `${slugify(a.name).replace(/-/g, ".")}@example.com`, mobile: mobile(5, k + 1), password: DEMO_PASSWORD, department: a.department, profilePictureUrl: await portrait(a.name), bio: `${a.department} specialist`, location: "Hyderabad", availability: true, activeTickets: randInt(2, 9), resolvedTickets: randInt(40, 300), skills: a.skills })));
     }
   }
   for (const [k, t] of C.TICKETS.entries()) {
