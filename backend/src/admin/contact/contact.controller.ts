@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { WebContact } from "../../modals/webContact.model";
 import ApiResponse from "../../utils/ApiResponse";
+import { sendContactMail } from "../../utils/contactEmail";
 
 /**
  * CREATE contact message
@@ -18,6 +19,13 @@ export const createContact = async (req: Request, res: Response): Promise<void> 
       return;
     }
 
+    const fields = [name, email, phone, message];
+    if (fields.some((v) => typeof v !== "string") || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email.trim()) ||
+        name.length > 120 || email.length > 200 || phone.length > 30 || message.length > 5000) {
+      res.status(400).json({ success: false, message: "Please check the details and try again." });
+      return;
+    }
+
     const contact = await WebContact.create({
       name,
       email,
@@ -25,6 +33,9 @@ export const createContact = async (req: Request, res: Response): Promise<void> 
       message,
       status: "pending",
     });
+
+    // Sent in the background so the visitor never waits for the mail server.
+    void sendContactMail({ name: contact.name, email: contact.email, phone: contact.phone, message: contact.message });
 
     res.status(201).json({
       success: true,

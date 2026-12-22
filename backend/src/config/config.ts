@@ -61,6 +61,8 @@ export const config = {
     port: process.env.EMAIL_PORT,
     user: process.env.EMAIL_USER,
     from: process.env.EMAIL_USER,
+    // Inbox for website enquiries; the sending mailbox itself when not set.
+    contactTo: process.env.CONTACT_NOTIFY_EMAIL || process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASSWORD,
     secure: toBool(process.env.EMAIL_SECURE),
     enabled: toBool(process.env.EMAIL_ENABLED),
