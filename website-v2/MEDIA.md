@@ -21,4 +21,9 @@ Use case: photorealistic-natural. Create a precise square contact sheet of 36 di
 
 ## Mascot
 The CollabSkool rabbit is an original 3D character modelled in code for this website: `tools/mascot/rabbit.py`. No image generator, stock model or third-party character was used. `public/mascot/<pose>.webp` are transparent renders shared by both themes, and `look.webp` is a sheet of 13 frames of the head turning.
-To render a pose again or add one, install Blender's Python module in a Python 3.11 environment (`pip install "bpy==4.5.18"`) and run `python tools/mascot/rabbit.py wave wave.png 760 110`. Then convert the PNG to WebP and list its size in `src/components/Mascot.tsx`.
+To render a pose again or add one, install Blender's Python module in a Python 3.11 environment (`pip install "bpy==4.5.18"`) and run `python tools/mascot/rabbit.py wave wave.png 760 110`. Then convert the PNG to WebP and list its size in `src/components/Mascot.tsx`. Shared modelling helpers are in `tools/mascot/kit.py`.
+
+## Christmas theme
+Code: `src/christmas/`. It switches itself on from 1 December to 6 January by the visitor's clock; preview any day with `?xmas=on` or `?xmas=off`. To remove it, delete that folder, `public/christmas/`, `public/mascot/christmas/` and the `XMAS` lines in `main.tsx`, `App.tsx` and `Mascot.tsx`.
+Santa, the sleigh and the reindeer are original models: `tools/mascot/santa.py`. `public/christmas/deer.webp` and `rudolph.webp` hold 8 gallop frames each (`santa.py deer out.png 300 90 <frame/8>`). `public/mascot/christmas/` is the normal rabbit rendered with the last argument set to 1 (`rabbit.py wave wave.png 760 110 1 0 1`), which adds the hat and the snow.
+The bells are synthesised in the browser (`bells.ts`); no recording is used. The tune is the chorus of "Jingle Bells" (James Pierpont, 1857), which is in the public domain.

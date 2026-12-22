@@ -1,4 +1,8 @@
 import { useEffect, useRef } from "react";
+import { XMAS } from "../christmas/season";
+
+// The Christmas set is the same poses with a Santa hat and settled snow.
+const DIR = XMAS ? "/mascot/christmas" : "/mascot";
 
 // Pixel sizes of public/mascot/<pose>.webp. The renders are transparent and shared by both themes.
 const SIZES = {
@@ -12,7 +16,7 @@ export function Mascot({ pose, className = "", eager = false }: { pose: Pose; cl
   const [width, height] = SIZES[pose];
   return (
     <span className={`mascot mascot-${pose} ${className}`} aria-hidden="true">
-      <img src={`/mascot/${pose}.webp`} alt="" width={width} height={height}
+      <img src={`${DIR}/${pose}.webp`} alt="" width={width} height={height}
         loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />
     </span>
   );
@@ -46,8 +50,8 @@ export function LookingMascot({ className = "" }: { className?: string }) {
   }, []);
   return (
     <picture ref={box} className={`mascot mascot-look ${className}`} aria-hidden="true">
-      <source media="(hover: none), (prefers-reduced-motion: reduce)" srcSet="/mascot/wave.webp" />
-      <img src="/mascot/look.webp" alt="" width={431} height={640} loading="lazy" decoding="async" draggable={false} />
+      <source media="(hover: none), (prefers-reduced-motion: reduce)" srcSet={`${DIR}/wave.webp`} />
+      <img src={`${DIR}/look.webp`} alt="" width={431} height={640} loading="lazy" decoding="async" draggable={false} />
     </picture>
   );
 }
