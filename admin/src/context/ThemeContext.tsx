@@ -59,5 +59,5 @@ export const useTheme = () => {
   return ctx;
 };
 
-/** Runs before React hydrates: saved choice, else the OS preference. */
-export const themeInitScript = `(function(){try{var k='${THEME_STORAGE_KEY}';var t=localStorage.getItem(k);if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+/** Runs before React hydrates: saved choice, else light. */
+export const themeInitScript = `(function(){try{var k='${THEME_STORAGE_KEY}';if(localStorage.getItem(k)==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;

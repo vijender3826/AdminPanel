@@ -1,0 +1,147 @@
+/* Pricing plans, About and Download pages. */
+
+/* ---------- plans ---------- */
+.plans { background: linear-gradient(155deg,var(--porcelain),var(--porcelain-2)); }
+.plans .section-head { margin-bottom: clamp(28px,3.4vw,46px); }
+.plans .section-head .lead { margin: 0; }
+.plans-retry { justify-self: start; }
+.plan-grid, .plan-features, .journey { list-style: none; margin: 0; padding: 0; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); gap: 16px; }
+.plan {
+  display: flex; flex-direction: column; gap: 6px; padding: 26px; max-width: 420px; border-radius: 24px;
+  background: var(--panel); border: 1px solid var(--rim); box-shadow: 0 15px 45px #0b3a3310;
+}
+.plan p { margin: 0; }
+.plan.is-pro { border: 2px solid var(--cta); padding: 25px; box-shadow: 0 22px 60px -20px #0b6b6166; }
+.plan-price { font-size: 16px; }
+.plan-price strong { font-size: clamp(38px,3.2vw,50px); line-height: 1.15; letter-spacing: -.055em; }
+.plan-note { font-size: 14px; }
+.plan-features { display: grid; gap: 10px; margin: 16px 0 24px; font-size: 16px; line-height: 1.4; }
+.plan-features li { display: flex; gap: 10px; }
+.plan-features svg { flex: none; width: 20px; height: 22px; fill: none; stroke: var(--accent-deep); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.plan-cta { margin-top: auto; box-shadow: inset 0 0 0 1.5px var(--rim); }
+.plan.is-pro .plan-cta { background: var(--cta); color: var(--cta-ink); box-shadow: none; }
+
+/* ---------- about ---------- */
+.about-intro { overflow: hidden; background: linear-gradient(155deg,var(--porcelain),var(--porcelain-2)); }
+.about-intro-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 6%; align-items: center; }
+.about-intro .lead { margin: 22px 0 0; }
+.about-phones { margin: 0; text-align: center; font-size: 14px; }
+.about-phones div { display: flex; justify-content: center; align-items: center; padding: 12px 0 26px; background: radial-gradient(closest-side,var(--walk-glow),transparent); }
+.about-phones img { width: 34%; height: auto; filter: drop-shadow(0 22px 26px #00110e40); }
+.about-phones img:nth-child(2) { width: 41%; z-index: 1; margin-inline: -8%; }
+.about-phones img:nth-child(1) { transform: rotate(-7deg); }
+.about-phones img:nth-child(3) { transform: rotate(7deg); }
+.founder-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 7%; align-items: center; }
+.founder-photo { width: 100%; max-width: 440px; height: auto; border-radius: 28px; justify-self: center; box-shadow: 0 0 0 1px var(--rim),0 0 0 14px var(--tint),0 30px 70px -20px #00110e80; }
+.founder .eyebrow { margin: 0; }
+.founder-role { font-weight: 700; color: var(--mint); }
+.dark .founder-badge { color: var(--mint); }
+.journey-head { align-self: start; position: sticky; top: calc(var(--header-h) + 24px); }
+.dpiit { width: fit-content; margin-top: 34px; padding: 18px 24px 20px; border-radius: 20px; background: #0b2b27; color: #b4f3e8; }
+.dpiit img { width: 212px; height: auto; }
+.journey li { position: relative; padding: 0 0 44px 74px; }
+.journey li:last-child { padding-bottom: 0; }
+.journey li:not(:last-child)::before { content: ""; position: absolute; left: 23px; top: 54px; bottom: 6px; border-left: 2px dashed var(--rim); }
+.journey-num { position: absolute; left: 0; top: -6px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 20px; }
+.journey p { margin: 12px 0 0; max-width: 60ch; }
+@media (max-width: 900px) {
+  .about-intro-grid, .founder-grid { grid-template-columns: 1fr; gap: 44px; }
+  .journey-head { position: static; }
+  .founder-photo { justify-self: start; max-width: 360px; }
+}
+@media (max-width: 560px) {
+  .journey li { padding-left: 58px; }
+  .journey-num { width: 40px; height: 40px; font-size: 17px; }
+  .journey li:not(:last-child)::before { left: 19px; top: 44px; }
+}
+
+/* ---------- download ---------- */
+.dl-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 4%; align-items: center; text-align: left; }
+.dl-hero.info-stage { padding-block: clamp(116px,9vw,140px) clamp(40px,4vw,70px); }
+.dl-hero.info-stage .page-title { margin-inline: 0; font-size: clamp(46px,5.6vw,84px); }
+.dl-hero.info-stage .page-lead { margin: 22px 0 30px; max-width: 30em; }
+.dl-stores { position: relative; width: fit-content; }
+.dl-hero .stores { justify-content: start; }
+.dl-note { position: absolute; left: calc(100% + 14px); top: 4px; margin: 0; color: var(--mint); }
+.dl-note .note { display: block; font: 600 36px/1 "Caveat", cursive; rotate: 6deg; white-space: nowrap; margin-left: 34px; }
+.dl-note .doodle { width: 62px; position: absolute; top: 34px; left: 0; }
+.dl-art { position: relative; width: 100%; max-width: 620px; justify-self: center; }
+.dl-stage { position: relative; }
+.dl-stage svg { width: 100%; height: auto; overflow: visible; }
+.dl-stage text { font: 700 17px var(--sans); fill: #f4fbf8; text-anchor: middle; letter-spacing: -.02em; }
+.dl-orbit { fill: none; stroke: var(--mint); stroke-width: 1.6; stroke-dasharray: 3 11; stroke-linecap: round; opacity: .6; }
+.dl-orbit.is-inner { opacity: .35; }
+.dl-spark { fill: var(--mint); }
+.dl-track, .dl-ring { fill: none; stroke: #ffffff26; stroke-width: 6; }
+.dl-ring { stroke: #6fe3d1; stroke-linecap: round; stroke-dasharray: 1; }
+.dl-wave { fill: none; stroke: #6fe3d1; stroke-width: 3; opacity: 0; }
+.dl-drop { fill: none; stroke: #b4f3e8; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.dl-stage .dl-name { font-size: 22px; }
+.dl-stage :is(.dl-wait,.dl-ready) { font-size: 13px; font-weight: 400; fill: #b4f3e8; }
+.dl-wait { opacity: 0; }
+.dl-stage .dl-open text { fill: #06211d; }
+.dl-logo { position: absolute; left: 41.7%; top: 32.5%; width: 16.6%; aspect-ratio: 1; }
+.dl-logo img { width: 100%; height: 100%; object-fit: contain; }
+/* A light passes over the mark, cut to its shape. */
+.dl-logo::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(115deg,transparent 42%,#fffd 50%,transparent 58%) 130% 0/300% 100% no-repeat;
+  -webkit-mask: url(/brand/logo-mark.png) center/contain no-repeat; mask: url(/brand/logo-mark.png) center/contain no-repeat;
+}
+.dl-chip { stroke: #ffffff80; stroke-width: 1.5; filter: drop-shadow(0 8px 12px #00110e40); }
+.dl-icon { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.dl-card { filter: drop-shadow(0 12px 18px #00110e4d); }
+.dl-card > :is(rect,circle):first-child { fill: var(--panel); stroke: var(--rim); }
+.dl-stage .dl-card text { fill: var(--dl-ink); }
+.dl-stage .dl-chat text { font-size: 13px; text-anchor: start; }
+.dl-hero { --dl-ink: #f4fbf8; }
+[data-theme="light"] .dl-hero { --dl-ink: #061412; }
+.dl-card .dl-line { fill: var(--tint); }
+.dl-tick { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.dl-stage .dl-coin > circle:first-child { fill: #ffd25e; stroke: #fff6d8; stroke-width: 2; }
+.dl-rim { fill: none; stroke: #c98a12; stroke-width: 2; stroke-dasharray: 2 5; }
+.dl-stage .dl-coin text { fill: #6b4300; font-size: 28px; }
+.dl-pause { right: 0; bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .dl-pause { display: none; } }
+
+/* One 7 s story: drop, fill, light up, rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .dl-art { --story: 7s; }
+  .dl-orbit { animation: dl-dash 3s linear infinite; }
+  .dl-spin { transform-origin: 300px 300px; animation: dl-turn 44s linear infinite; }
+  .dl-upright { animation: dl-turn 44s linear infinite reverse; }
+  .dl-spark { animation: dl-twinkle 2.8s ease-in-out infinite; }
+  .dl-phone, .dl-logo { animation: dl-float 6s ease-in-out infinite; }
+  .dl-chat { animation: dl-bob 4.6s ease-in-out infinite; }
+  .dl-reel { animation: dl-bob 5.4s -2s ease-in-out infinite; }
+  .dl-coin { animation: dl-bob 3.9s -1s ease-in-out infinite; }
+  .dl-drop { animation: dl-drop var(--story) infinite; }
+  .dl-ring { animation: dl-fill var(--story) infinite; }
+  .dl-wave { transform-origin: 300px 245px; animation: dl-wave var(--story) ease-out infinite; }
+  .dl-wait { animation: dl-wait var(--story) infinite; }
+  .dl-ready, .dl-open { animation: dl-ready var(--story) infinite; }
+  .dl-logo img { animation: dl-pop var(--story) infinite; }
+  .dl-logo::after { animation: dl-shine var(--story) infinite; }
+  .is-paused .dl-stage *, .is-paused .dl-logo::after { animation-play-state: paused; }
+}
+@keyframes dl-dash { to { stroke-dashoffset: -42; } }
+@keyframes dl-turn { to { transform: rotate(360deg); } }
+@keyframes dl-twinkle { 50% { transform: scale(.35) rotate(45deg); opacity: .4; } }
+@keyframes dl-float { 50% { transform: translateY(-1.4%); } }
+@keyframes dl-bob { 50% { transform: translateY(-13px) rotate(1.5deg); } }
+@keyframes dl-drop { 0% { opacity: 0; transform: translateY(-46px); } 5%, 9% { opacity: 1; } 13%, 100% { opacity: 0; transform: translateY(34px); } }
+@keyframes dl-fill { 0%, 9% { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } 24% { stroke-dashoffset: .55; } 30% { stroke-dashoffset: .48; } 42%, 95% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes dl-wave { 0%, 42% { transform: scale(1); opacity: 0; } 43% { opacity: .9; } 60%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes dl-wait { 0%, 7% { opacity: 0; } 10%, 40% { opacity: 1; } 43%, 100% { opacity: 0; } }
+@keyframes dl-ready { 0%, 42% { opacity: 0; } 46%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dl-pop { 0%, 41% { transform: scale(.84); opacity: .4; } 47% { transform: scale(1.14); opacity: 1; } 52%, 95% { transform: none; opacity: 1; } 100% { transform: scale(.84); opacity: .4; } }
+@keyframes dl-shine { 0%, 52% { background-position: 130% 0; } 70%, 100% { background-position: -30% 0; } }
+
+@media (max-width: 1240px) { .dl-note { display: none; } }
+@media (max-width: 920px) {
+  .dl-grid { grid-template-columns: 1fr; gap: 26px; text-align: center; justify-items: center; }
+  .dl-hero.info-stage .page-title, .dl-hero.info-stage .page-lead { margin-inline: auto; }
+  .dl-hero .stores { justify-content: center; }
+  .dl-stores { margin-inline: auto; }
+  .dl-art { max-width: 480px; }
+}

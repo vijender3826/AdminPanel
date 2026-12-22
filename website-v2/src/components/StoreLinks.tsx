@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { APP_STORE_URL, appLink } from "../content";
 import { Arrow } from "./Icons";
 
@@ -30,19 +30,20 @@ export function StoreLinks({ placement, scan = false }: { placement: string; sca
   );
 }
 
-export function GetApp() {
+export function GetApp({ className = "header-cta" }: { className?: string }) {
+  const title = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const [role, setRole] = useState("Influencer");
   return (
     <>
-      <button type="button" className="btn btn-accent header-cta" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+      <button type="button" className={`btn btn-accent ${className}`} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
         Get the app <Arrow />
       </button>
-      <dialog ref={dialog} className="store-dialog" aria-labelledby="get-title"
+      <dialog ref={dialog} className="store-dialog" aria-labelledby={title}
         onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         <div className="dialog-body">
           <button className="close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
-          <h2 id="get-title" className="h2">Get CollabSkool</h2>
+          <h2 id={title} className="h2">Get CollabSkool</h2>
           <p className="role-label">Choose your role</p>
           <div className="role-options" role="group" aria-label="Choose your role">
             {["Influencer", "Brand", "Videographer", "User"].map((option) => (

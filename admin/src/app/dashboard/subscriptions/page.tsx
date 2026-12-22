@@ -66,6 +66,19 @@ const columns = [
     multiPurposeProps: {
       type: "select",
       options: ["active", "inactive", "archived"],
+      confirmNote: "Only active plans can be seen in the app and on the website.",
+    },
+  },
+  {
+    key: "showOnWebsite",
+    label: "On Website",
+    sortable: false,
+    isMultiPurpose: true,
+    multiPurposeProps: {
+      type: "select",
+      options: ["true", "false"],
+      optionLabels: { true: "Shown", false: "Hidden" },
+      confirmNote: "This changes the website pricing page only. The app keeps showing the plan.",
     },
   },
   {

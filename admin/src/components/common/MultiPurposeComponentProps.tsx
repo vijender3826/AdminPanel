@@ -148,6 +148,8 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
   text,
   onClick,
   options = [],
+  optionLabels,
+  confirmNote,
   onSelectChange,
   isMultiple = false,
   placeholder = "--Select--",
@@ -240,6 +242,8 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
                   value: event.target.value,
                   status: event.target.value,
                   field,
+                  optionLabels,
+                  confirmNote,
                 } satisfies MultiPurposeActionPayload);
               }
             }}
@@ -255,7 +259,7 @@ const MultiPurposeComponent: React.FC<MultiPurposeComponentProps> = ({
                 value={option}
                 disabled={!isMultiple && option === singleSelectValue}
               >
-                {option.split("_").join(" ")}
+                {optionLabels?.[option] ?? option.split("_").join(" ")}
               </option>
             ))}
           </select>

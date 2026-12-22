@@ -17,6 +17,7 @@ test("local showcase and images go to the loopback API without browser credentia
   const headers = { host, origin: "http://" + host, cookie: "fixture", authorization: "fixture", referer: "fixture" };
   assert.equal(localProxy.bypass({ url: showcase, method: "GET", headers }), undefined);
   assert.deepEqual(headers, { host });
+  assert.equal(check("/api/web/plans"), undefined);
   assert.equal(check("/uploads/avatar.jpg", "GET", { host: "127.0.0.1:5174" }), undefined);
 });
 
@@ -29,7 +30,7 @@ test("only same-origin JSON form submissions can reach the contact API", () => {
 });
 
 test("reject unrelated paths, other methods and foreign sites", () => {
-  for (const path of ["/api/admin", "/api/web/showcase/private", "/uploads/../api/admin", "/uploads/%2e%2e/api/admin"]) {
+  for (const path of ["/api/admin", "/api/web/showcase/private", "/api/web/plans/private", "/api/subscription/plans", "/uploads/../api/admin", "/uploads/%2e%2e/api/admin"]) {
     assert.equal(check(path), false);
   }
   assert.equal(check(showcase, "POST", json), false);

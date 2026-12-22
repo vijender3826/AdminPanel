@@ -12,10 +12,16 @@ export interface MultiPurposeActionPayload {
   status?: string | string[];
   /** Column key the value belongs to (e.g. "status" or "role"). */
   field?: string;
+  optionLabels?: Record<string, string>;
+  confirmNote?: string;
 }
 
 export type MultiPurposeProps = {
   options?: string[];
+  /** Text to show for an option when it differs from the stored value. */
+  optionLabels?: Record<string, string>;
+  /** What the change does, shown in the confirmation box. */
+  confirmNote?: string;
   type: "label" | "button" | "select";
   onClick?: (payload: MultiPurposeActionPayload) => void;
   onSelectChange?: (payload: MultiPurposeActionPayload) => void;

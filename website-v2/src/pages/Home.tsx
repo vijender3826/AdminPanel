@@ -2,8 +2,10 @@ import { Link } from "react-router-dom";
 import { Arrow } from "../components/Icons";
 import { PhoneDemo } from "../components/PhoneDemo";
 import { CampaignArt } from "../components/CampaignArt";
-import { FilmSection } from "../components/FilmSection";
+import { Hero } from "../components/Hero";
 import { Faq } from "../components/Faq";
+import { Plans } from "../components/Plans";
+import { LookingMascot, Mascot } from "../components/Mascot";
 import { Showcase } from "../components/Showcase";
 import { StoreLinks } from "../components/StoreLinks";
 import { ROLES } from "../content";
@@ -21,38 +23,15 @@ const roleIcons = {
   videographers: <><rect x="2" y="5" width="13" height="14" rx="3" /><path d="m15 10 7-4v12l-7-4Z" /></>,
 };
 
-function Orbit() {
-  return (
-    <div className="orbit" aria-hidden="true">
-      <div className="rings"><i /><i /><i /></div>
-      <svg className="stardust" viewBox="0 0 1260 540" preserveAspectRatio="xMidYMid slice">
-        {Array.from({ length: 100 }, (_, i) => (
-          <circle key={i} cx={(i * 193 + i ** 2 * 9) % 1260} cy={(i * 293 + i ** 3) % 540}
-            r={i % 6 === 0 ? 1.35 : .8} opacity={.18 + i % 5 * .085} />
-        ))}
-      </svg>
-      <span className="satellite collabs"><img src="/editorial/fashion.jpg" alt="" />Paid collabs</span>
-      <span className="satellite talent"><b>✦</b> Hire creators</span>
-      <span className="satellite barter"><b>⇄</b> Barter deals</span>
-      <span className="satellite shoots"><img src="/editorial/film.jpg" alt="" />Video shoots</span>
-    </div>
-  );
-}
-
 export default function Home() {
   usePageTitle("CollabSkool — Brand collabs for creators in India");
   return (
     <>
-      <section className="launch dark">
+      <Hero />
+      <section className="role-strip dark">
         <div className="wrap">
-          <div className="launch-copy">
-            <Orbit />
-            <p className="launch-label"><span aria-hidden="true">✦</span> Creator marketplace for India</p>
-            <h1 className="display">Where creators<br /><span>meet brands.</span></h1>
-            <p className="launch-sub">Find a campaign, hire a creator or book a shoot. All in one app.</p>
-            <FilmSection />
-          </div>
           <nav className="roles" aria-label="Explore by role">
+            <Mascot pose="peek" eager />
             {ROLES.map(r => (
               <Link to={`/${r.key}`} className="role-link" key={r.key}>
                 <svg className="role-icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor"
@@ -79,14 +58,16 @@ export default function Home() {
       </section>
       <Showcase dark roles={["influencers", "brands", "videographers"]} title="Featured profiles." />
       <PhoneDemo />
+      <Plans optional />
       <section className="upcoming dark" id="autodm">
-        <div className="wrap">
+        <div className="wrap mascot-row">
           <div className="section-head">
-            <p className="label eyebrow">Coming soon</p>
+            <p className="label eyebrow">Upcoming feature</p>
             <h2 className="h2">AutoDM</h2>
-            <p className="lead muted">Automated Instagram replies are planned for CollabSkool. This feature isn’t available yet.</p>
+            <p className="lead muted">Automated Instagram replies are planned for CollabSkool. This feature isn’t available yet. We’ll launch it later.</p>
             <Link to="/auto-dm" className="jump-link">What’s planned <Arrow /></Link>
           </div>
+          <Mascot pose="laptop" />
         </div>
       </section>
       <section className="section">
@@ -95,6 +76,7 @@ export default function Home() {
             <p className="label eyebrow">Questions</p>
             <h2 className="h2">Before you join.</h2>
             <Link to="/contact" className="btn btn-carbon faq-cta">Contact us <Arrow /></Link>
+            <LookingMascot />
           </div>
           <Faq />
         </div>
@@ -112,6 +94,7 @@ export function DownloadBand() {
         <h2 className="display download-title">Get CollabSkool.</h2>
         <StoreLinks placement="download" />
       </div>
+      <Mascot pose="thumbs" />
     </section>
   );
 }

@@ -3,23 +3,26 @@
 @font-face { font-family: "DM Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/DMMono_400Regular.ttf") format("truetype"); }
 
 :root {
-  --night: #0a0813;
-  --line: #e3d9ff29;
-  --mint: #c6aaff;
-  --halo: #492a87;
-  --tint: #be93ff1a;
-  --sub: #c5bfd7;
-  --accent: #cab4ff;
-  --accent-bright: #dccbff;
-  --accent-deep: #5f35b5;
-  --accent-soft: #ede7ff;
-  --carbon: #0a0813;
-  --carbon-2: #181523;
-  --carbon-3: #231c38;
-  --porcelain: #f9f8ff;
-  --porcelain-2: #ebe8f8;
-  --muted-dark: #bcb5ce;
-  --muted-light: #554e66;
+  --night: #061412;
+  --line: #c9f5ea26;
+  --mint: #6fe3d1;
+  --halo: #0e4f48;
+  --tint: #4fdcc81a;
+  --sub: #b3cbc6;
+  --accent: #6fe3d1;
+  --accent-bright: #b4f3e8;
+  --accent-deep: #0b6b61;
+  --accent-soft: #dcf5ee;
+  --carbon: #061412;
+  --carbon-2: #0e2320;
+  --carbon-3: #15332f;
+  --porcelain: #f4fbf8;
+  --porcelain-2: #e1f3ec;
+  --on-accent: #06211d; /* text on the mint accent, in both themes */
+  --badge: #12403a;
+  --badge-ink: #b4f3e8;
+  --muted-dark: #a8c2bc;
+  --muted-light: #465b57;
 
   --sans: "DM Sans", system-ui, Arial, sans-serif;
   --mono: "DM Mono", ui-monospace, monospace;
@@ -45,7 +48,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .dark { background: var(--carbon); color: var(--porcelain); }
-.accent-bg { background: var(--accent); color: var(--carbon); }
+.accent-bg { background: var(--accent); color: var(--on-accent); }
 .section { padding: clamp(56px, min(9vw, 14vh), 150px) 0; }
 
 .label { font: 400 13px/20px var(--mono); text-transform: uppercase; letter-spacing: .085em; }
@@ -59,7 +62,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* Buttons: 48 px minimum, main action in the accent colour */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: clamp(46px, 6.4vh, 54px); padding: 0 clamp(20px, 1.6vw, 28px); border-radius: 99px; border: 0; font: 700 clamp(16px, 0.25vw + 13px, 18px) var(--sans); letter-spacing: -.02em; text-decoration: none; cursor: pointer; transition: transform .2s ease, background .2s ease; }
 .btn:hover { transform: translateY(-2px); }
-.btn-accent { background: var(--accent); color: var(--carbon); }
+.btn-accent { background: var(--accent); color: var(--on-accent); }
 .btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 .btn-carbon { background: var(--carbon); color: var(--porcelain); }
 .arrow { width: 18px; height: 18px; flex: none; }
@@ -68,7 +71,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .grid { display: grid; gap: 20px; }
 .skip { position: absolute; left: -999px; top: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip:focus { left: 8px; z-index: 100; background: var(--accent); color: var(--carbon); padding: 10px 16px; border-radius: 99px; }
+.skip:focus { left: 8px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: 10px 16px; border-radius: 99px; }
 
 @media (max-width: 420px) {
   .h2 { font-size: 29px; }
@@ -77,7 +80,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .glow {
   position: relative; isolation: isolate; overflow: hidden;
-  background: radial-gradient(ellipse 68% 115% at 50% -12%, #5933a1, transparent 82%), var(--night);
+  background: radial-gradient(ellipse 68% 115% at 50% -12%, #0f5a52, transparent 82%), var(--night);
 }
 
 /* Content stays visible without IntersectionObserver and during keyboard jumps. */

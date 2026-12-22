@@ -25,6 +25,7 @@ const SubscriptionPlanForm: React.FC<SubscriptionPlanFormProps> = (props) => {
     : {
         status: "active",
         isVisible: true,
+        showOnWebsite: true,
         isDefault: false,
         canApplyToCampaigns: true,
         canEditProfile: true,
@@ -68,6 +69,7 @@ const SubscriptionPlanForm: React.FC<SubscriptionPlanFormProps> = (props) => {
         ...updatedData,
         status: updatedData?.status || "active",
         isVisible: updatedData?.isVisible ?? true,
+        showOnWebsite: updatedData?.showOnWebsite ?? true,
         isDefault: updatedData?.isDefault ?? false,
         canApplyToCampaigns: updatedData?.canApplyToCampaigns ?? true,
         canEditProfile: updatedData?.canEditProfile ?? true,
