@@ -20,14 +20,19 @@ const ConfirmModal = ({
 }) => {
   const [busy, setBusy] = useState(false);
   const field = data?.field as string | undefined;
-  const next = pretty(data?.value ?? data?.status);
-  const current = field ? pretty(data?.row?.[field]) : "";
+  const label = (v: any) => data?.optionLabels?.[String(v)] ?? pretty(v);
+  const next = label(data?.value ?? data?.status);
+  const current = field ? label(data?.row?.[field]) : "";
   const who =
     [data?.row?.firstName, data?.row?.lastName].filter(Boolean).join(" ") ||
     data?.row?.username ||
     data?.row?.name ||
     "";
-  const isAccountField = field === "role" || field === "status";
+  const note =
+    data?.confirmNote ??
+    (field === "role" || field === "status"
+      ? "The user gets a push notification and the app updates right away."
+      : "");
 
   return (
     <div className="flex w-full max-w-md flex-col items-center gap-4 px-2 pt-4 text-center">
@@ -48,9 +53,9 @@ const ConfirmModal = ({
           <p className="mt-2 text-sm text-muted">Please confirm you want to proceed.</p>
         )}
       </div>
-      {isAccountField && (
+      {note && (
         <p className="flex items-center gap-2 rounded-xl bg-accent-soft px-3 py-2 text-xs font-medium text-accent">
-          <FiBell /> The user gets a push notification and the app updates right away.
+          <FiBell className="shrink-0" /> {note}
         </p>
       )}
       <div className="mt-2 flex w-full justify-center gap-3">

@@ -120,6 +120,23 @@ const updateEntityAdminDirect = async (
 };
 
 export const functionList: Record<string, (data: any) => Promise<boolean>> = {
+  // Inline dropdowns on the Subscription Plans table. "status" switches the plan off
+  // everywhere (app + website); "showOnWebsite" only affects the website pricing page.
+  SubscriptionPlan: async (data: any) => {
+    if (!data?._id || !data?.value) return false;
+    const url = `/api/admin/subscription-plans/plans/${data._id}`;
+    try {
+      const response: any =
+        data.field === "showOnWebsite"
+          ? await Put(url, { showOnWebsite: data.value === "true" })
+          : await Patch(`${url}/status`, { status: data.value });
+      return response?.success ?? false;
+    } catch (error) {
+      console.log("Error updating subscription plan:", error);
+      return false;
+    }
+  },
+
   Users: async (data: any) => {
     if (!data?._id) return false;
     try {

@@ -41,6 +41,7 @@ export class SubscriptionAdminController {
             billingCycle: 1,
             status: 1,
             isVisible: 1,
+            showOnWebsite: { $ifNull: ["$showOnWebsite", true] },
             isDefault: 1,
             limitType: 1,
             applicationLimit: 1,
@@ -113,6 +114,7 @@ export class SubscriptionAdminController {
         premiumSupport,
         status = PlanStatus.ACTIVE,
         isVisible = true,
+        showOnWebsite = true,
         isDefault = false,
       } = req.body;
 
@@ -170,6 +172,7 @@ export class SubscriptionAdminController {
         premiumSupport: premiumSupport ?? false,
         status,
         isVisible,
+        showOnWebsite,
         isDefault,
         createdBy: (req as any).user?._id,
       });

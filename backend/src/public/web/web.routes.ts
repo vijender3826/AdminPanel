@@ -13,6 +13,7 @@ import {
   getWebHeroSection,
 } from "./web.controller";
 import { getWebShowcase } from "./showcase.controller";
+import { getWebPlans } from "./plans.controller";
 
 const router = Router();
 
@@ -32,5 +33,7 @@ router.get("/features", getWebFeatures);
 router.get("/hero", getWebHeroSection);
 // At most two members per role. Optional fictional examples have their own group.
 router.get("/showcase", getWebShowcase);
+// Creator plans for the pricing page. Admins switch each one on or off in the panel.
+router.get("/plans", getWebPlans);
 
 export default router;

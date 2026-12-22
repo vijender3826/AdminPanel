@@ -52,9 +52,9 @@ const Login: React.FC = () => {
   if (!hasMounted || token) return null;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#04060f] text-white">
+    <div className="relative min-h-screen overflow-hidden bg-app text-content">
       <div
-        className="pointer-events-none absolute inset-0 opacity-70"
+        className="pointer-events-none absolute inset-0 opacity-60 dark:opacity-70"
         style={{
           backgroundImage:
             "radial-gradient(circle at 5% 20%, rgba(135, 122, 255, 0.25), transparent 32%), radial-gradient(circle at 85% 15%, rgba(255, 125, 196, 0.3), transparent 30%), radial-gradient(circle at 40% 70%, rgba(42, 217, 255, 0.18), transparent 35%)",
@@ -62,12 +62,12 @@ const Login: React.FC = () => {
       />
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-12 sm:py-20">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 md:flex-row">
-          <div className="flex-1 space-y-8 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-3xl">
+          <div className="flex-1 space-y-8 rounded-3xl border border-line bg-surface/80 p-8 backdrop-blur-3xl">
             <div className="flex items-center gap-3">
-              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.32em] text-white/70">
+              <span className="rounded-full border border-line bg-surface-2 px-3 py-1 text-[11px] uppercase tracking-[0.32em] text-muted">
                 Collab Admin
               </span>
-              <span className="flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/70">
+              <span className="flex items-center gap-1 rounded-full border border-line bg-surface-2 px-3 py-1 text-xs text-muted">
                 <IoShieldCheckmark size={14} />
                 Device Trust Lock
               </span>
@@ -77,58 +77,58 @@ const Login: React.FC = () => {
               <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
                 Celebrity & Brand Collaboration Control Room
               </h1>
-              <p className="max-w-xl text-base text-white/70">
+              <p className="max-w-xl text-base text-muted">
                 Enter the command center that keeps influencer drops, VIP brand
                 campaigns, payouts, and backstage approvals synchronized in one
                 calm view. Purpose-built for producers who manage fast-moving
                 collabs.
               </p>
-              <div className="flex flex-wrap gap-3 text-sm text-white/70">
-                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-2">
+              <div className="flex flex-wrap gap-3 text-sm text-muted">
+                <span className="rounded-full border border-line bg-surface-2 px-3 py-2">
                   NDAs & clearances
                 </span>
-                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-2">
+                <span className="rounded-full border border-line bg-surface-2 px-3 py-2">
                   Talent response heatmaps
                 </span>
-                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-2">
+                <span className="rounded-full border border-line bg-surface-2 px-3 py-2">
                   Brand safety rules
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/15 via-white/5 to-transparent p-4 shadow-lg">
-                <div className="flex items-center justify-between text-sm text-white/70">
+              <div className="rounded-2xl border border-line bg-gradient-to-br from-surface-3 to-surface-2 p-4 shadow-lg">
+                <div className="flex items-center justify-between text-sm text-muted">
                   <span>Live Deals</span>
-                  <span className="text-emerald-300">+18%</span>
+                  <span className="text-emerald-600 dark:text-emerald-300">+18%</span>
                 </div>
                 <p className="mt-2 text-3xl font-semibold tracking-tight">
                   124
                 </p>
-                <p className="text-xs text-white/60">
+                <p className="text-xs text-muted">
                   Active drops across 42 cities
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#2ad9ff14] via-[#ff7dc41a] to-transparent p-4 shadow-lg">
-                <div className="flex items-center justify-between text-sm text-white/70">
+              <div className="rounded-2xl border border-line bg-gradient-to-br from-[#2ad9ff14] via-[#ff7dc41a] to-transparent p-4 shadow-lg">
+                <div className="flex items-center justify-between text-sm text-muted">
                   <span>Talent SLA</span>
-                  <span className="text-amber-200">22m median</span>
+                  <span className="text-amber-600 dark:text-amber-200">22m median</span>
                 </div>
                 <p className="mt-2 text-3xl font-semibold tracking-tight">
                   98.4%
                 </p>
-                <p className="text-xs text-white/60">
+                <p className="text-xs text-muted">
                   replies under the agreed response time
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.24em] text-white/60">
-              <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2">
+            <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.24em] text-muted">
+              <span className="flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
                 SSO + OTP enforced
               </span>
-              <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2">
+              <span className="flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
                 Audit-ready session trails
               </span>
@@ -137,25 +137,25 @@ const Login: React.FC = () => {
 
           <div className="relative flex-1">
             <div className="absolute inset-4 -z-10 rounded-3xl bg-gradient-to-br from-[#ff7dc4]/15 via-transparent to-[#2ad9ff]/25 blur-3xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/60 p-8 shadow-2xl backdrop-blur-2xl">
+            <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-8 shadow-2xl backdrop-blur-2xl">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_0%,rgba(255,255,255,0.08),transparent_35%),radial-gradient(circle_at_80%_20%,rgba(42,217,255,0.1),transparent_30%)]" />
 
               <div className="relative flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.28em] text-white/60">
+                    <p className="text-xs uppercase tracking-[0.28em] text-muted">
                       Log In
                     </p>
                     <h2 className="text-2xl font-semibold">
                       Access the Collab Console
                     </h2>
                   </div>
-                  <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
+                  <span className="flex items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-1 text-xs text-muted">
                     <IoSparkles size={14} />
                     VIP workflow
                   </span>
                 </div>
-                <p className="text-sm text-white/65">
+                <p className="text-sm text-muted">
                   Secure entry for producers and brand partners managing live
                   drops.
                 </p>
@@ -165,11 +165,11 @@ const Login: React.FC = () => {
                 <div className="space-y-2">
                   <label
                     htmlFor="email"
-                    className="text-xs font-semibold uppercase tracking-[0.3em] text-white/70"
+                    className="text-xs font-semibold uppercase tracking-[0.3em] text-muted"
                   >
                     Email
                   </label>
-                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition focus-within:border-white/40">
+                  <div className="rounded-2xl border border-line bg-surface-2 px-4 py-3 transition focus-within:border-accent">
                     <input
                       required
                       id="email"
@@ -178,7 +178,7 @@ const Login: React.FC = () => {
                       placeholder="producer@collab.studio"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-transparent text-white placeholder:text-white/50 focus:outline-none"
+                      className="w-full bg-transparent text-content placeholder:text-soft focus:outline-none"
                     />
                   </div>
                 </div>
@@ -186,11 +186,11 @@ const Login: React.FC = () => {
                 <div className="space-y-2">
                   <label
                     htmlFor="password"
-                    className="text-xs font-semibold uppercase tracking-[0.3em] text-white/70"
+                    className="text-xs font-semibold uppercase tracking-[0.3em] text-muted"
                   >
                     Password
                   </label>
-                  <div className="relative rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition focus-within:border-white/40">
+                  <div className="relative rounded-2xl border border-line bg-surface-2 px-4 py-3 transition focus-within:border-accent">
                     <input
                       required
                       id="password"
@@ -199,11 +199,11 @@ const Login: React.FC = () => {
                       placeholder="Enter your passphrase"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-transparent pr-10 text-white placeholder:text-white/50 focus:outline-none"
+                      className="w-full bg-transparent pr-10 text-content placeholder:text-soft focus:outline-none"
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-3 cursor-pointer text-white/70 transition hover:text-white"
+                      className="absolute right-3 top-3 cursor-pointer text-muted transition hover:text-content"
                     >
                       {showPassword ? (
                         <IoEye size={20} />
@@ -214,15 +214,15 @@ const Login: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
+                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
                   <label className="flex items-center gap-2">
                     <input
                       type="checkbox"
-                      className="h-4 w-4 rounded border-white/30 bg-transparent text-primary focus:ring-offset-0"
+                      className="h-4 w-4 rounded border-line bg-transparent text-primary focus:ring-offset-0"
                     />
                     Remember this device
                   </label>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+                  <span className="rounded-full border border-line bg-surface-2 px-3 py-1">
                     Session encrypted & mirrored
                   </span>
                 </div>
@@ -242,12 +242,12 @@ const Login: React.FC = () => {
                 </button>
               </form>
 
-              <div className="relative mt-6 flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-white/60">
+              <div className="relative mt-6 flex items-center justify-between rounded-2xl border border-line bg-surface-2 px-4 py-3 text-xs text-muted">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-300" />
                   Device fingerprint locked for this session.
                 </div>
-                <span className="hidden text-white/50 sm:block">
+                <span className="hidden text-muted sm:block">
                   Need access? Speak with the showrunner.
                 </span>
               </div>

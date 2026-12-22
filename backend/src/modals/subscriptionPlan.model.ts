@@ -62,6 +62,8 @@ export interface ISubscriptionPlan extends Document {
   // Status & Visibility
   status: PlanStatus;
   isVisible: boolean;
+  /** Website pricing page only. Plans saved before this field existed count as shown. */
+  showOnWebsite: boolean;
   isDefault: boolean;
   
   // Admin Info
@@ -170,6 +172,7 @@ const SubscriptionPlanSchema = new Schema<ISubscriptionPlan>(
       default: true,
       index: true,
     },
+    showOnWebsite: { type: Boolean, default: true },
     isDefault: {
       type: Boolean,
       default: false,

@@ -52,10 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f6f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1018" },
-  ],
+  themeColor: "#f3f6f9",
 };
 
 const lato = Lato({
