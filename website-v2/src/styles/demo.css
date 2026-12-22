@@ -28,8 +28,8 @@ dialog::backdrop { background: #010706ce; }
 .store-dialog .role-label { margin: 18px 0 8px; font-weight: 700; }
 .role-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .role-options button { border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
-.role-options button[aria-pressed="true"] { background: #50d5b2; border-color: #50d5b2; color: #11201e; }
-.role-options button:focus-visible { outline: 2px solid #50d5b2; outline-offset: 2px; }
+.role-options button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.role-options button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .store-dialog .role-options + .muted { margin: 12px auto 0; }
 .film-dialog { width: min(94vw,1000px); }
 .film-dialog .dialog-body { text-align: left; padding: 24px; }
@@ -54,10 +54,10 @@ dialog::backdrop { background: #010706ce; }
 .walk-heading { align-self: end; }
 .walk-heading .h2 { max-width: 15ch; text-wrap: balance; }
 .walk-controls { grid-column: 1; align-self: start; }
-.walk-step { border-top: 1px solid #04100f30; }
+.walk-step { border-top: 1px solid var(--line); }
 .walk-step button { padding: 15px 0; border: none; display: flex; align-items: center; gap: 18px; width: 100%; background: none; cursor: pointer; font-weight: 700; font-size: clamp(18px,1.6vw,24px); letter-spacing: -.03em; text-align: left; }
 .walk-step button span { font: 14px var(--mono); }
-.walk-step button[aria-pressed="true"] { color: #07665b; }
+.walk-step button[aria-pressed="true"] { color: var(--accent-deep); }
 .walk-step p { color: var(--muted-light); margin: 0 0 20px 36px; max-width: 32em; }
 .walk-controls a { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-weight: 700; text-underline-offset: 4px; }
 .walk-preview { grid-area: 1/2/3; display: grid; justify-items: center; padding: 42px 0 22px; border-radius: var(--radius); background: radial-gradient(ellipse at center, #5de2c1,transparent 70%), #c5f6e9; }
@@ -74,7 +74,7 @@ dialog::backdrop { background: #010706ce; }
 .otp { font-size: 23px; text-align: center; color: var(--accent); }
 .demo-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; }
 .brief small { color: var(--accent); display: block; margin-bottom: 12px; }
-.phone-action { margin-top: auto; padding: 12px; color: var(--carbon); background: var(--accent); text-align: center; border-radius: 12px; font-weight: 700; }
+.phone-action { margin-top: auto; padding: 12px; color: var(--on-accent); background: var(--accent); text-align: center; border-radius: 12px; font-weight: 700; }
 .demo-play { cursor: pointer; border: none; padding: 10px 15px; min-height: 44px; margin-top: 18px; background: transparent; color: var(--carbon); font-weight: 700; }
 @media (max-width: 760px) {
   .walk-grid { grid-template-columns: 1fr; gap: 24px; }

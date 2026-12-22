@@ -8,6 +8,9 @@ import "./styles/demo.css";
 import "./styles/theme.css";
 import "./styles/landing.css";
 import "./styles/roles.css";
+import "./styles/hero.css";
+import "./styles/pages.css";
+import "./styles/mascot.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

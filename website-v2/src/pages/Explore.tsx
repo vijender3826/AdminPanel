@@ -2,14 +2,16 @@ import { Link } from "react-router-dom";
 import { Arrow } from "../components/Icons";
 import { StoreLinks } from "../components/StoreLinks";
 import { Showcase } from "../components/Showcase";
+import { Plans } from "../components/Plans";
+import { Mascot } from "../components/Mascot";
 import { FilmSection } from "../components/FilmSection";
 import { ROLES } from "../content";
 import { usePageTitle } from "./usePageTitle";
 
 const pages = {
   "auto-dm": {
-    label: "Coming soon", title: "Instagram AutoDM.",
-    intro: "Automated Instagram replies are planned for CollabSkool. They’re not available yet. You can already discuss campaign details in the app’s chat.",
+    label: "Upcoming feature", title: "Instagram AutoDM.",
+    intro: "Automated Instagram replies are planned for CollabSkool. They’re not available yet and will launch later. You can already discuss campaign details in the app’s chat.",
     sections: [
       ["Available today", "Connect a professional Instagram account to share insights with brands. Use campaign chat to agree on deliverables and deadlines."],
       ["Planned for Instagram", "AutoDM would help creators respond to recurring questions. We haven’t announced a release date or pricing."],
@@ -17,7 +19,7 @@ const pages = {
   },
   pricing: {
     label: "Pricing", title: "What does it cost?",
-    intro: "CollabSkool is free to download. Some features require a paid plan. Open the app to check the current price and features for your role.",
+    intro: "CollabSkool is free to download. Creators can compare the plans below and subscribe in the app.",
     sections: [
       ["App subscriptions", "Before subscribing, review the features, usage limits, price and billing period shown in the app."],
       ["Campaign budgets", "Brands set the terms for each brief. A paid campaign offers money for agreed work. Barter offers a product or service in exchange for content."],
@@ -40,11 +42,6 @@ const pages = {
       ["Prepare for a shoot", "Confirm the location, access, timing and shot list in chat. Agree on aspect ratio, audio and captions. Set a review date and confirm whether the brand needs raw footage or only the final edit."],
     ],
   },
-  download: {
-    label: "Android & iPhone", title: "Get CollabSkool.",
-    intro: "Choose your store, install the app and pick your role when you sign up. Each mobile number is linked to one role.",
-    sections: ROLES.map(r => [r.name, r.intro]).concat([["User", "Browse creators and book personalised shoutouts."]]),
-  },
 };
 
 export default function Explore({ page }: { page: keyof typeof pages }) {
@@ -57,15 +54,18 @@ export default function Explore({ page }: { page: keyof typeof pages }) {
           <p className="launch-label"><span aria-hidden="true">✦</span> {label}</p>
           <h1 className="display page-title">{title}</h1>
           <p className="lead page-lead">{intro}</p>
+          {page === "auto-dm" && <Mascot pose="laptop" eager />}
           {page === "careers" ? <Link className="btn btn-accent" to="/contact">Contact the team <Arrow /></Link>
-            : page === "blog" ? <FilmSection /> : <StoreLinks placement={page} scan={page === "download"} />}
+            : page === "blog" ? <FilmSection /> : <StoreLinks placement={page} />}
         </div>
       </section>
+      {page === "pricing" && <Plans />}
       <section className="section role-benefits">
         <div className="wrap">
           <div className="perks guide-list">
+            {(page === "blog" || page === "careers") && <Mascot pose="peek" />}
             {sections.map(([heading, body], i) => {
-              const route = (page === "blog" || page === "download") && ROLES[i];
+              const route = page === "blog" && ROLES[i];
               return <article className="perk reveal" key={heading}>
                 <span className="label">0{i + 1}</span>
                 <h2 className="h3">{heading}</h2>

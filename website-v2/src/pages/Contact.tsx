@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Arrow } from "../components/Icons";
+import { Mascot } from "../components/Mascot";
 import { Showcase } from "../components/Showcase";
 import { API_URL, CONTACT_EMAIL, INSTAGRAM_URL } from "../content";
 import { usePageTitle } from "./usePageTitle";
@@ -87,6 +88,7 @@ export default function Contact() {
               @collabskool <Arrow />
             </a>
           </div>
+          <Mascot pose="envelope" eager />
         </div>
 
         <form className="form dark" onSubmit={onSubmit} noValidate>

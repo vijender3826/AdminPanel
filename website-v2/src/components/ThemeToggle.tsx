@@ -1,33 +1,36 @@
 import { useEffect, useState } from "react";
 
 export type Theme = "dark" | "light";
-const KEY = "cs-theme";
+const KEY = "cs-theme-v2";
 
 function current(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 /** Sun/moon switch. index.html sets data-theme before first paint, so there is no flash. */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => (typeof document === "undefined" ? "dark" : current()));
+  const [theme, setTheme] = useState<Theme>(() => (typeof document === "undefined" ? "light" : current()));
 
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#faf9ff" : "#0a0813");
-    try {
-      localStorage.setItem(KEY, theme);
-    } catch {
-      /* private mode: theme just won't be remembered */
-    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f4fbf8" : "#061412");
   }, [theme]);
 
   const next: Theme = theme === "dark" ? "light" : "dark";
+  const change = () => {
+    setTheme(next);
+    try {
+      localStorage.setItem(KEY, next); // only a real choice is remembered, not the default
+    } catch {
+      /* private mode: theme just won't be remembered */
+    }
+  };
   return (
     <button
       type="button"
       className="theme-toggle"
-      onClick={() => setTheme(next)}
+      onClick={change}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >

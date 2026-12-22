@@ -18,7 +18,7 @@ export const localProxy: ProxyOptions = {
     if (route === "/api/contact/create") {
       if (req.method !== "POST" || req.headers.origin !== "http://" + host ||
           !/^application\/json(?:\s*;|$)/i.test(req.headers["content-type"] ?? "")) return false;
-    } else if (req.method !== "GET" || !(route === "/api/web/showcase" || route.startsWith("/uploads/"))) {
+    } else if (req.method !== "GET" || !(route === "/api/web/showcase" || route === "/api/web/plans" || route.startsWith("/uploads/"))) {
       return false;
     }
     delete req.headers.origin;
@@ -65,7 +65,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
       ...(command === "serve" && !isPreview && {
         cors: false,
         proxy: {
-          "^/api/(web/showcase|contact/create)(\\?|$)": localProxy,
+          "^/api/(web/(showcase|plans)|contact/create)(\\?|$)": localProxy,
           "/uploads/": localProxy,
         },
       }),
