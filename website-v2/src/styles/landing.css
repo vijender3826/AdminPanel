@@ -120,6 +120,8 @@
 }
 @media (max-width: 1020px) {
   .header.dark { border-radius: 32px; }
+  .header-logo { display: flex; align-items: center; min-height: 44px; }
+  .header .logo img { height: 30px; }
   .header-row { height: 60px; padding-inline: 17px 16px; }
   .mobile-menu a { font-size: 17px; }
   .header:has(.mobile-menu:not([hidden])) { background: var(--night); }
@@ -147,8 +149,8 @@
   .store-dialog .role-options button { padding-inline: 4px; min-height: 44px; }
   .header.dark { top: 10px; }
   .header-row { height: 55px; padding-inline: 12px; gap: 6px; }
-  .header .logo img { height: clamp(18px,5.9vw,26px); }
-  .theme-toggle { width: 33px; }
+  .header .logo img { height: 26px; }
+  .theme-toggle { width: 40px; height: 40px; }
   .header-cta { padding: 0 12px; min-height: 40px; }
   .header-cta .arrow { display: none; }
   .menu-btn { width: 40px; }

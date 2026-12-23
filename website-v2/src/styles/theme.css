@@ -1,6 +1,7 @@
 /* Two themes in the logo's mint and teal: <html data-theme="light"> (default) and "dark".
    The phone demo and the film stay dark on purpose: they are a device screen and a video. */
 
+.logo-on-dark { display: block; }
 .logo-on-light { display: none; }
 [data-theme="light"] .logo-on-dark { display: none; }
 [data-theme="light"] .logo-on-light { display: block; }

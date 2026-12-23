@@ -15,9 +15,11 @@ export function formatDate(inputDate: any) {
 export const getFileCategory = (
   fileNameOrExt: string
 ): "image" | "video" | "document" | "other" => {
-  const ext = fileNameOrExt.startsWith(".")
-    ? fileNameOrExt.toLowerCase()
-    : "." + fileNameOrExt.split(".").pop()?.toLowerCase();
+  // Storage links end in "photo.jpg?alt=media&token=…": only the part before "?" names the file.
+  const path = fileNameOrExt.split(/[?#]/)[0];
+  const ext = path.startsWith(".")
+    ? path.toLowerCase()
+    : "." + path.split(".").pop()?.toLowerCase();
 
   const imageExts = [".png", ".jpg", ".jpeg", ".gif", ".avif", ".webp"];
   const videoExts = [".mp4", ".mov", ".webm", ".avi"];

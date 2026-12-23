@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script async src="/brand/loader.js"></script>
     <title>Instagram Data Deletion | CollabSkool</title>
     <link rel="canonical" href="https://collabskool.com/data-deletion" />
     <meta
@@ -193,11 +194,10 @@
         class="fixed top-4 left-1/2 -translate-x-1/2 z-50 relative flex w-[90vw] max-w-[1680px] items-center justify-between rounded-full border border-white/10 bg-[#0a1f1c]/70 px-6 py-3 backdrop-blur"
       >
         <a href="/" class="flex items-center gap-3">
-          <img
-            src="/brand/logo-dark.svg"
-            alt="Collab Skool"
-            class="h-6 w-auto sm:h-9"
-          />
+          <picture>
+            <source media="(max-width: 1020px)" srcset="/brand/logo-mark.svg" />
+            <img src="/brand/logo-dark.svg" alt="CollabSkool" class="h-6 w-auto sm:h-9" />
+          </picture>
         </a>
         <nav class="hidden items-center gap-8 text-sm text-white/80 md:flex">
           <a href="/" class="transition hover:text-white">Home</a>

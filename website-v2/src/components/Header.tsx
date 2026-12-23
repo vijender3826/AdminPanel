@@ -52,7 +52,7 @@ export function Header() {
     <header className="header dark">
       <div className="wrap header-row">
         <Link to="/" className="header-logo" aria-label="CollabSkool home" onClick={() => setOpen(false)}>
-          <Logo />
+          <Logo compactOnMobile />
         </Link>
         <nav className="header-nav" aria-label="Main">
           {links}

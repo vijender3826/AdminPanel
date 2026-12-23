@@ -22,16 +22,17 @@ Use case: photorealistic-natural. Create a precise square contact sheet of 36 di
 ## Logo
 The brand owner's originals are in `brand-src/`: the wordmark, the flat mark and the gradient mark, all on white. They are not published. The files the website uses were traced from them, cropped to the drawing, with no background:
 - `public/brand/logo.svg` and `logo-dark.svg`: mark and name, for the light and the dark theme. Same shapes, only the `fill` differs.
-- `public/brand/logo-mark.svg`: the gradient mark alone (phone demo, download page).
+- `public/brand/logo-mark.svg`: the mint symbol for dark headers and the dark phone illustrations. `logo-mark-light.svg` is the teal version. Mobile headers use the symbol alone up to 1020px.
 - `public/brand/logo-mark.png`: 512 px on white, for search engines. `app-icon.png` and `public/favicon.ico`: white mark on green.
 - `public/brand/og-image.jpg`: the 1200x630 picture shown when a link is shared.
 - `tools/mascot/logo-light.png` and `logo-green.png` (rabbit, laptop, sleigh) and `video-src/logo/` (tour film): cut-outs for the renders. Render again after changing them.
 
+The 3.2-second ribbon loader in `public/brand/loader.js` uses paired points from the symbol and an animated SVG gradient. Vite inlines it in the React shell. The standalone policy pages load the same script asynchronously. It runs only during slow document loads, respects reduced motion and stops after five seconds at most.
+
 ## Mascot
-The CollabSkool rabbit is an original 3D character modelled in code for this website: `tools/mascot/rabbit.py`. No image generator, stock model or third-party character was used. `public/mascot/<pose>.webp` are transparent renders shared by both themes, and `look.webp` is a sheet of 13 frames of the head turning.
-To render a pose again or add one, install Blender's Python module in a Python 3.11 environment (`pip install "bpy==4.5.18"`) and run `python tools/mascot/rabbit.py wave wave.png 760 110`. Then convert the PNG to WebP and list its size in `src/components/Mascot.tsx`. Shared modelling helpers are in `tools/mascot/kit.py`.
+The website uses the supplied WebP poses from `rabbit all images/WebP-withut-costume`. The FAQ uses six separate look frames, with the front view in `look.webp`. Touch and reduced motion keep that view. The old Blender character is no longer used.
 
 ## Christmas theme
 Code: `src/christmas/`. It switches itself on from 1 December to 6 January by the visitor's clock; preview any day with `?xmas=on` or `?xmas=off`. To remove it, delete that folder, `public/christmas/`, `public/mascot/christmas/` and the `XMAS` lines in `main.tsx`, `App.tsx` and `Mascot.tsx`.
-Santa, the sleigh and the reindeer are original models: `tools/mascot/santa.py`. `public/christmas/deer.webp` and `rudolph.webp` hold 8 gallop frames each (`santa.py deer out.png 300 90 <frame/8>`). `public/mascot/christmas/` is the normal rabbit rendered with the last argument set to 1 (`rabbit.py wave wave.png 760 110 1 0 1`), which adds the hat and the snow.
+Santa, the sleigh and the reindeer are original models: `tools/mascot/santa.py`. `public/christmas/deer.webp` and `rudolph.webp` hold 8 gallop frames each (`santa.py deer out.png 300 90 <frame/8>`). The envelope, megaphone and phone poses in `public/mascot/christmas/` use the supplied seasonal WebPs.
 The bells are synthesised in the browser (`bells.ts`); no recording is used. The tune is the chorus of "Jingle Bells" (James Pierpont, 1857), which is in the public domain.

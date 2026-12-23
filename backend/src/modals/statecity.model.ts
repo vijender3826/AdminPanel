@@ -57,13 +57,15 @@ const State: Model<IState> = mongoose.model<IState>("State", StateSchema);
 export interface ICity extends Document {
   name: string;
   isCapital?: boolean;
+  population?: number;
+  aliases?: string[];
   stateId: mongoose.Types.ObjectId;
   countryId: mongoose.Types.ObjectId;
 }
 
 const CitySchema: Schema<ICity> = new Schema(
   {
-    name: { type: String, required: true, trim: true, unique: true },
+    name: { type: String, required: true, trim: true },
     stateId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "State",
@@ -75,9 +77,17 @@ const CitySchema: Schema<ICity> = new Schema(
       required: true,
     },
     isCapital: { type: Boolean, default: false },
+    // Bigger cities are suggested first; aliases are other names people type (Allahabad -> Prayagraj).
+    population: { type: Number, default: 0 },
+    aliases: { type: [String], default: undefined },
   },
-  { timestamps: true }
+  // The index below replaces an old unique index on `name` alone. `npm run seed:locations -- --apply` swaps them,
+  // so a server start never changes the indexes of the live collection.
+  { timestamps: true, autoIndex: false }
 );
+
+// The same name exists in several states (Aurangabad in Bihar and Maharashtra), so it is unique per state only.
+CitySchema.index({ stateId: 1, name: 1 }, { unique: true });
 
 const City: Model<ICity> = mongoose.model<ICity>("City", CitySchema);
 

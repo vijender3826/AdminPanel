@@ -2,57 +2,67 @@ import { useEffect, useRef } from "react";
 import { XMAS } from "../christmas/season";
 import { useClientValue } from "./useClientValue";
 
-// The Christmas set is the same poses with a Santa hat and settled snow.
-const useDir = () => useClientValue(XMAS ? "/mascot/christmas" : "/mascot", "/mascot");
+export type Pose = "wave" | "point" | "phone" | "camera" | "megaphone" |
+  "envelope" | "thumbs" | "laptop" | "sleep" | "peek";
 
-// Pixel sizes of public/mascot/<pose>.webp. The renders are transparent and shared by both themes.
-const SIZES = {
-  wave: [512, 760], point: [560, 760], phone: [480, 760], camera: [464, 760], megaphone: [560, 760],
-  envelope: [464, 760], thumbs: [480, 760], laptop: [542, 760], sleep: [542, 760], peek: [604, 700],
-} as const;
-export type Pose = keyof typeof SIZES;
+const seasonal: Partial<Record<Pose, [number, number]>> = {
+  envelope: [1105, 1423], megaphone: [1199, 1312], phone: [1199, 1312],
+};
 
-/** The CollabSkool rabbit. Decorative: the text next to it always carries the meaning. */
 export function Mascot({ pose, className = "", eager = false }: { pose: Pose; className?: string; eager?: boolean }) {
-  const [width, height] = SIZES[pose], dir = useDir();
+  const festive = useClientValue(XMAS, false) && seasonal[pose];
+  const [width, height] = festive || [627, 627];
   return (
     <span className={`mascot mascot-${pose} ${className}`} aria-hidden="true">
-      <img src={`${dir}/${pose}.webp`} alt="" width={width} height={height}
+      <img src={`/mascot/${festive ? "christmas/" : ""}${pose}.webp`} alt="" width={width} height={height}
         loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />
     </span>
   );
 }
 
-const FRAMES = 13;
-
-/** The rabbit turning its head towards the pointer. One sheet of 13 frames, left to right. */
+// Keep a static, lazy-loaded front view for touch screens and reduced motion.
+// Fetch the other poses only when someone actually moves near the FAQ.
 export function LookingMascot({ className = "" }: { className?: string }) {
-  const box = useRef<HTMLElement>(null), dir = useDir();
+  const box = useRef<HTMLImageElement>(null);
   useEffect(() => {
-    const el = box.current!;
-    if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
-    const middle = (FRAMES - 1) / 2;
-    let current = middle, target = middle, raf = 0;
-    const step = () => {
-      current += (target - current) * .16;
-      if (Math.abs(target - current) < .05) current = target;
-      el.style.setProperty("--frame", String(Math.round(current)));
-      raf = current === target ? 0 : requestAnimationFrame(step);
+    const image = box.current!;
+    const media = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+    const frames = new Map<number, HTMLImageElement>();
+    let target = 3;
+    const show = (index: number) => {
+      target = index;
+      let frame = frames.get(index);
+      if (!frame) {
+        frame = new Image();
+        frames.set(index, frame);
+        frame.onload = () => {
+          if (target === index && image.isConnected) image.src = frame!.src;
+        };
+        frame.src = index === 3 ? "/mascot/look.webp" : `/mascot/look-${index}.webp`;
+      }
+      if (frame.complete && frame.naturalWidth && image.src !== frame.src) image.src = frame.src;
     };
-    const look = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
+    const look = (event: PointerEvent) => {
+      const r = image.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
-      const dx = (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2);
-      target = middle + Math.max(-1, Math.min(1, dx)) * middle;
-      raf ||= requestAnimationFrame(step);
+      const dx = (event.clientX - r.left - r.width / 2) / (innerWidth * .42);
+      show(Math.max(1, Math.min(6, Math.round(3.4 + 2.6 * dx))));
     };
-    addEventListener("pointermove", look, { passive: true });
-    return () => { removeEventListener("pointermove", look); cancelAnimationFrame(raf); };
+    const sync = () => {
+      if (media.matches) addEventListener("pointermove", look, { passive: true });
+      else { removeEventListener("pointermove", look); if (target !== 3) show(3); }
+    };
+    sync();
+    media.addEventListener("change", sync);
+    return () => {
+      media.removeEventListener("change", sync);
+      removeEventListener("pointermove", look);
+      frames.forEach(frame => { frame.onload = null; });
+    };
   }, []);
   return (
-    <picture ref={box} className={`mascot mascot-look ${className}`} aria-hidden="true">
-      <source media="(hover: none), (prefers-reduced-motion: reduce)" srcSet={`${dir}/wave.webp`} />
-      <img src={`${dir}/look.webp`} alt="" width={431} height={640} loading="lazy" decoding="async" draggable={false} />
-    </picture>
+    <span className={`mascot mascot-look ${className}`} aria-hidden="true">
+      <img ref={box} src="/mascot/look.webp" alt="" width={512} height={512} loading="lazy" decoding="async" draggable={false} />
+    </span>
   );
 }

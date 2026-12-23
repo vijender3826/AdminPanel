@@ -10,6 +10,7 @@
     "seed:web-cms": "ts-node src/scripts/seed-web-cms.ts",
     "seed:marketplace": "ts-node src/scripts/seed-marketplace-profiles.ts",
     "seed:marketplace:shoutout-pricing": "ts-node src/scripts/seed-marketplace-profiles.ts --update-shoutout-pricing",
+    "seed:locations": "ts-node --require ./scripts/dev-atlas-dns.cjs src/scripts/seed-india-locations.ts",
     "seed:banks": "ts-node scripts/seed-banks.ts",
     "cleanup:orphans": "ts-node src/scripts/cleanup-orphans.ts",
     "seed:test-users": "ts-node src/scripts/seed-test-users.ts",

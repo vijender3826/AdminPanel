@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, loadEnv, type ProxyOptions } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -35,6 +35,14 @@ export default defineConfig(({ mode, command, isPreview }) => {
   return {
     plugins: [
       react(),
+      {
+        // Inline the ribbon before CSS and React so slow loads need no extra request.
+        name: "inline-site-loader",
+        transformIndexHtml(html) {
+          const loader = readFileSync("public/brand/loader.js", "utf8");
+          return html.replace("<!--site-loader-->", () => `<script>${loader}</script>`);
+        },
+      },
       {
         // Vercel serves public/privacy-policy.html as /privacy-policy (cleanUrls). Do the same locally.
         name: "clean-policy-urls",

@@ -9,10 +9,9 @@ import TableComponent from "@/components/common/Table";
 
 // ----------------- USER MODEL COLUMNS -----------------
 const columns = [
-  { key: "_id", label: "User ID" },
+  { key: "username", label: "User ID", image: true, imageWithKey: "avatar" },
   { key: "firstName", label: "First Name" },
   { key: "lastName", label: "Last Name" },
-  { key: "username", label: "Username" },
   { key: "email", label: "Email" },
   { key: "mobile", label: "Mobile" },
   { key: "countryCode", label: "Country Code" },
@@ -22,7 +21,6 @@ const columns = [
   { key: "headline", label: "Headline" },
   { key: "location", label: "Location" },
   { key: "website", label: "Website" },
-  { key: "avatar", label: "Avatar", isImage: true },
 
   // SOCIAL
   { key: "social.instagram", label: "Instagram" },

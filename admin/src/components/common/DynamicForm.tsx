@@ -1,6 +1,7 @@
 import Button from "./Button";
 import Date from "../input/Date";
 import Text from "../input/Text";
+import LocationText from "../input/LocationText";
 import Email from "../input/Email";
 import Radio from "../input/Radio";
 import Number from "../input/Number";
@@ -217,7 +218,17 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
               />
             )}
 
-            {(field.type === "text" || field.type === "url") && (
+            {field.type === "text" && (field.name === "state" || field.name === "city") && (
+              <LocationText
+                kind={field.name}
+                state={String(formData?.state || "")}
+                field={{ ...field, value: formData[field?.name] || "" }}
+                handleInputChange={handleInputChange}
+              />
+            )}
+
+            {(field.type === "url" ||
+              (field.type === "text" && field.name !== "state" && field.name !== "city")) && (
               <Text
                 field={{ ...field, value: formData[field?.name] || "" }}
                 handleInputChange={handleInputChange}

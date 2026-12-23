@@ -1,40 +1,47 @@
-# CollabSkool website v2 (React, Vite build) on Hostinger / Apache
+# CollabSkool website on Hostinger (LiteSpeed / Apache). Same addresses as vercel.json: change both together.
 Options -Indexes
+# /about and /blog are pages and also folders: show the page
+DirectorySlash Off
+ErrorDocument 404 /404.html
 RewriteEngine On
 
-# Force HTTPS
-RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-# Old v1 page URLs -> new routes (keeps links in emails, stores and Meta working)
-RewriteRule ^index\.html$ / [L,R=301]
-RewriteRule ^about-us\.html$ /about [L,R=301]
-RewriteRule ^(contact-us|enquiry)\.html$ /contact [L,R=301]
-RewriteRule ^(blogs|blog-detail)\.html$ / [L,R=301]
-RewriteRule ^data-deletion$ /data-deletion.html [L,R=301]
-RewriteRule ^delete-account$ /delete-account.html [L,R=301]
-
-# Never serve repo/editor folders
-RewriteRule (^|/)\.(git|vscode)(/|$) - [F]
-
-# Serve verified-link metadata directly, never with the SPA fallback.
+# Links the phone apps verify
 <Files "apple-app-site-association">
   ForceType application/json
 </Files>
 RewriteRule ^\.well-known/ - [L]
-RewriteRule ^(privacy-policy|terms-and-conditions|refund-policy)$ /$1.html [L,R=301]
 
-# Real files (legal .html pages, assets) are served as-is; everything else is the React app
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^ - [L]
-RewriteRule ^ /index.html [L]
+# One address for each page: no www, no .html, no slash at the end
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+# Pages of the previous website
+RewriteRule ^about-us(\.html)?/?$ /about [R=301,L]
+RewriteRule ^(contact-us|enquiry)(\.html)?/?$ /contact [R=301,L]
+RewriteRule ^(blogs|blog-detail)(\.html)?/?$ /blog [R=301,L]
+RewriteRule ^creator(\.html)?/?$ /influencers [R=301,L]
+RewriteRule ^brand(\.html)?/?$ /brands [R=301,L]
+RewriteRule ^videographer(\.html)?/?$ /videographers [R=301,L]
+RewriteRule ^best-auto-dm-tool(\.html)?/?$ /auto-dm [R=301,L]
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Profile links shared from the app
+RewriteRule ^p/[^/]+/[^/]+/?$ /app-link.html [L]
+
+# /pricing shows pricing.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ /$1.html [L]
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(js|css|ttf|svg|woff2?)$">
+  Header set Cache-Control "public, max-age=86400"
+  <FilesMatch "\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "index\.html$">
+  <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
