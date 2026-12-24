@@ -1,0 +1,95 @@
+/* Home hero: headline over a curved row of reels. --u scales the whole screen from a 1440 x 980 frame. */
+@font-face { font-family: "Caveat"; font-weight: 400 700; font-style: normal; font-display: swap; src: url("/fonts/Caveat.woff2") format("woff2"); }
+
+.hero.dark {
+  --u: min(100vw / 1440, 100svh / 980);
+  position: relative; overflow: hidden; text-align: center;
+  padding: calc(80px + 26 * var(--u)) 0 calc(34 * var(--u));
+  background: radial-gradient(ellipse 60% 70% at 50% 0, var(--halo), transparent 75%), var(--night);
+}
+.hero-copy { position: relative; z-index: 1; pointer-events: none; padding-inline: var(--gutter); }
+.hero-badge {
+  display: inline-flex; align-items: center; margin: 0 0 calc(22 * var(--u)); padding: 0 18px;
+  min-height: max(32px, 37 * var(--u)); border-radius: 99px; border: 1px solid var(--rim); background: var(--badge); color: var(--badge-ink);
+  font-weight: 700; font-size: max(13px, 16 * var(--u)); letter-spacing: -.01em;
+}
+.hero-title {
+  margin: 0; font: 700 calc(96 * var(--u))/1.02 var(--sans); letter-spacing: -.055em;
+}
+.hero-title span { display: block; }
+.hero-title span + span {
+  width: fit-content; margin: 0 auto; padding: 0 .06em .1em; color: var(--mint);
+  background: var(--title-ink); background-clip: text; -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) { .hero-title span + span { -webkit-text-fill-color: currentColor; } }
+.hero-sub { margin: calc(11 * var(--u)) auto 0; color: var(--sub); font-size: max(16px, 20.8 * var(--u)); line-height: 1.5; text-wrap: balance; }
+
+.reel-row { position: relative; height: calc(400 * var(--u)); margin-top: calc(4 * var(--u)); }
+.reel-row canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.reel-row canvas:active { cursor: grabbing; }
+/* Drawn to the canvas; kept in the page (not display:none) so Safari keeps decoding frames. */
+.reel-row video { position: absolute; left: 0; bottom: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }
+.reel-pause {
+  position: absolute; right: var(--gutter); bottom: -44px; z-index: 2; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--rim);
+  background: var(--nav-glass); color: var(--mint); cursor: pointer;
+}
+.reel-pause svg { width: 18px; }
+
+.hero-cta {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center;
+  width: fit-content; margin: calc(-6 * var(--u)) auto 0; gap: 6px;
+}
+.hero-ring { position: relative; padding: 8px; border: 1.5px dashed var(--mint); border-radius: 99px; }
+.hero-btn { min-height: max(50px, 58 * var(--u)); padding-inline: 30px; }
+.hero .watch { margin: 0; }
+
+.hero-notes {
+  position: absolute; inset: 0 auto 0 50%; width: calc(1440 * var(--u)); transform: translateX(-50%);
+  pointer-events: none; color: var(--mint);
+}
+.note { font: 600 calc(34 * var(--u))/.95 "Caveat", cursive; }
+.doodle { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.doodle path { stroke-dasharray: 1; }
+.seen, .swoop, .dashes { position: absolute; }
+.seen { left: calc(1196 * var(--u)); top: calc(80px + 104 * var(--u)); rotate: 12deg; }
+.swoop { left: calc(1232 * var(--u)); top: calc(80px + 188 * var(--u)); width: calc(96 * var(--u)); }
+.dashes { left: calc(268 * var(--u)); top: calc(80px + 176 * var(--u)); width: calc(52 * var(--u)); }
+.free { position: absolute; right: calc(100% + 8px); top: 50%; translate: 0 -50%; display: flex; align-items: center; gap: 8px; color: var(--mint); pointer-events: none; }
+.free .note { rotate: -8deg; white-space: nowrap; }
+.free .doodle { flex: none; max-width: none; width: calc(60 * var(--u)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-badge { animation: hero-pop .5s .1s both cubic-bezier(.2,1.4,.4,1); }
+  .hero-title span { animation: hero-rise .8s .2s both cubic-bezier(.2,.8,.2,1); }
+  .hero-title span + span { animation-delay: .32s; }
+  .hero-sub { animation: hero-rise .7s .48s both cubic-bezier(.2,.8,.2,1); }
+  .reel-row { animation: hero-up .9s .5s both cubic-bezier(.2,.8,.2,1); }
+  .hero-ring { animation: hero-pop .55s .95s both cubic-bezier(.2,1.4,.4,1); }
+  .hero .watch, .note { animation: hero-fade .6s 1.2s both; }
+  .doodle path { animation: hero-draw .8s 1.25s both ease-out; }
+  .doodle path + path { animation-delay: 1.7s; animation-duration: .35s; }
+}
+@keyframes hero-pop { from { opacity: 0; transform: scale(.85); } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(26px); filter: blur(12px); } }
+@keyframes hero-up { from { opacity: 0; transform: translateY(50px); } }
+@keyframes hero-fade { from { opacity: 0; } }
+/* visibility hides the round line cap before the stroke starts */
+@keyframes hero-draw { from { stroke-dashoffset: 1; visibility: hidden; } }
+
+@media (max-width: 820px) {
+  .hero.dark { --u: calc(100vw / 640); padding: 104px 0 34px; }
+  .hero-badge { margin-bottom: 18px; min-height: 32px; font-size: 14px; }
+  .hero-btn { min-height: 52px; }
+  .hero-title { font-size: clamp(38px, 11.6vw, 72px); }
+  .hero-sub { max-width: 24em; font-size: clamp(16px, 2.6vw, 20px); }
+  .reel-row { height: clamp(230px, 400 * var(--u), 420px); margin-top: 14px; }
+  .hero-cta { margin-top: 12px; }
+  .hero-sub { margin-top: 8px; }
+  .reel-pause { bottom: -66px; }
+  .hero-notes, .free .doodle { display: none; }
+  .free .note { font-size: 21px; }
+}
+
+/* Role cards, directly under the hero */
+.role-strip { background: var(--night); padding-top: clamp(34px, 4.2vw, 62px); }

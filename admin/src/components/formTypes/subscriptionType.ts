@@ -140,6 +140,12 @@ export const subscriptionPlanType: FormField[] = [
   },
   {
     type: "checkbox",
+    name: "showOnWebsite",
+    label: "Show on Website Pricing Page",
+    required: false,
+  },
+  {
+    type: "checkbox",
     name: "isDefault",
     label: "Default Plan",
     required: false,

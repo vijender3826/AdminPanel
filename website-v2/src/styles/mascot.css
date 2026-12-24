@@ -1,0 +1,60 @@
+/* The CollabSkool rabbit (components/Mascot.tsx). Heights are set per place; width follows the picture. */
+.mascot { position: relative; display: block; width: fit-content; pointer-events: none; user-select: none; }
+.mascot img { position: relative; width: auto; height: var(--mascot-h, 320px); max-width: none; transform-origin: 50% 100%; }
+/* contact shadow */
+.mascot:not(.mascot-peek)::before {
+  content: ""; position: absolute; left: 14%; right: 14%; bottom: -1.5%; height: 6%;
+  background: radial-gradient(closest-side,#00110e59,transparent);
+}
+.mascot-look img { aspect-ratio: 431 / 640; object-fit: cover; object-position: calc(var(--frame,6) / 12 * 100%) 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot img { animation: mascot-breathe 3.4s ease-in-out infinite; }
+  .mascot-peek img { animation: mascot-peek 6s ease-in-out infinite; }
+  .mascot-sleep img { animation-duration: 5s; }
+}
+@keyframes mascot-breathe { 50% { transform: scale(1.012,.985); } }
+@keyframes mascot-peek { 0%, 62%, 100% { transform: none; } 70% { transform: rotate(-3deg); } 80% { transform: rotate(2.5deg); } 88% { transform: rotate(-1deg); } }
+
+/* ---------- places ---------- */
+.mascot-row { display: flex; align-items: center; justify-content: space-between; gap: 5%; }
+.mascot-row > .mascot { flex: none; margin-right: 6%; }
+/* stands on the step cards */
+.process-head { align-items: end; }
+.process-head > .section-head { padding-bottom: 6px; }
+.process-head > .mascot { --mascot-h: clamp(230px,20vw,280px); margin-bottom: -3px; }
+
+/* The ledge in the peek picture sits 9% above its lower edge, so the paws hang over the card. */
+.role-strip { position: relative; z-index: 1; }
+.roles, .guide-list { position: relative; }
+.mascot.mascot-peek { position: absolute; z-index: 1; right: 26px; bottom: 100%; margin-bottom: calc(var(--mascot-h) * -.09); --mascot-h: clamp(120px,11vw,160px); }
+.upcoming .mascot { --mascot-h: clamp(220px,21vw,300px); }
+.faq-grid .mascot-look { --mascot-h: clamp(260px,25vw,350px); margin-top: 18px; }
+.plans .wrap { position: relative; }
+.plans .mascot { position: absolute; right: calc(var(--gutter) + 1%); top: -46px; --mascot-h: 270px; }
+.plans .section-head { min-height: 178px; align-content: start; }
+.download { position: relative; }
+.download > .mascot { position: absolute; right: max(2.5%,calc(50% - 680px)); bottom: 14px; --mascot-h: clamp(210px,20vw,290px); }
+.about-grid .mascot { --mascot-h: 330px; margin-top: 26px; }
+.contact .mascot { --mascot-h: 330px; margin: 34px 0 0 8%; }
+.info-stage .mascot { margin: 0 auto 30px; --mascot-h: clamp(230px,24vw,310px); }
+.notfound .btn { margin-top: 28px; }
+.notfound .mascot { --mascot-h: clamp(260px,30vw,430px); }
+.dl-scene { position: relative; width: 100%; max-width: 620px; justify-self: center; }
+.dl-hero .dl-scene .mascot { position: absolute; left: -5%; bottom: -3%; margin: 0; --mascot-h: clamp(170px,21vw,300px); }
+
+@media (max-width: 1100px) { .download > .mascot { display: none; } }
+@media (max-width: 900px) {
+  .plans .mascot { position: relative; right: auto; top: auto; margin: -8px auto -6px; --mascot-h: 210px; }
+  .plans .section-head { min-height: 0; margin-bottom: 14px; }
+  .about-grid .mascot, .faq-grid .mascot-look, .contact .mascot { --mascot-h: 240px; margin-inline: auto; }
+}
+@media (max-width: 720px) {
+  .mascot-row { flex-direction: column; align-items: start; gap: 30px; }
+  .mascot-row > .mascot { margin: 0 auto; }
+  .process-head { align-items: start; gap: 0; }
+  .process-head > .section-head { margin-bottom: 8px; }
+  .role-strip { padding-top: 58px; }
+  .mascot.mascot-peek { right: 14px; --mascot-h: 96px; }
+  .dl-hero .dl-scene .mascot { left: -3%; --mascot-h: 43vw; }
+}

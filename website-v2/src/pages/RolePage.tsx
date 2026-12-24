@@ -6,6 +6,7 @@ import { DownloadBand } from "./Home";
 import { Showcase } from "../components/Showcase";
 import { usePageTitle } from "./usePageTitle";
 import { Faq } from "../components/Faq";
+import { Mascot } from "../components/Mascot";
 import { useState } from "react";
 
 const stories = {
@@ -90,9 +91,12 @@ export default function RolePage({ role }: { role: RoleKey }) {
 
       <section className="section dark process">
         <div className="wrap">
+          <div className="mascot-row process-head">
           <div className="section-head reveal">
             <p className="label muted">Get started</p>
             <h2 className="h2">{role === "brands" ? "Launch a campaign." : role === "influencers" ? "Apply for a collab." : "Apply for a shoot."}</h2>
+          </div>
+          <Mascot pose={({ influencers: "phone", brands: "megaphone", videographers: "camera" } as const)[role]} />
           </div>
           <ol className="steps">
             {r.steps.map((s, i) => (
