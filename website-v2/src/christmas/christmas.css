@@ -10,6 +10,8 @@
 [data-xmas] .hero.dark { background: radial-gradient(ellipse 70% 78% at 50% 0,#0d4a5c,transparent 78%),var(--night); }
 [data-xmas][data-theme="light"] .hero.dark { background: linear-gradient(#a9dcea,#d6f0f3 48%,var(--night) 92%); }
 
+[data-xmas][data-theme="lavender"] .hero.dark { background: linear-gradient(#e2d4ff,#f4efff 48%,#fdfbff 92%); }
+
 /* ---------- Santa: 1em = one tenth of the drawing's 70 x 22 layout ---------- */
 .santa {
   position: absolute; left: 0; top: 0; width: 70em; height: 22em; font-size: clamp(5.4px, .74vw, 12px);

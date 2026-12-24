@@ -1,7 +1,9 @@
 import express from "express";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { StateCityController } from "./statecity.controller";
-import { authenticateToken } from "../../middlewares/authMiddleware";
+import { authenticateToken, authorize } from "../../middlewares/authMiddleware";
+import { AdminRole } from "../../modals/admin.model";
+import { suggestCities, suggestStates } from "./statecity.suggest";
 import {
   dynamicUpload,
   s3UploaderMiddleware,
@@ -49,6 +51,27 @@ const {
 } = StateCityController;
 
 const router = express.Router();
+
+// ==============================
+// 🔎 Suggestions while typing (public: used by the app's forms and filters)
+// ==============================
+router.get("/suggest/states", asyncHandler(suggestStates));
+router.get("/suggest/cities", asyncHandler(suggestCities));
+
+// Everybody sees these lists, so only admin accounts may change them.
+const adminOnly = authorize(
+  AdminRole.ADMIN,
+  AdminRole.SUPER_ADMIN,
+  AdminRole.SUB_ADMIN,
+  AdminRole.SUPPORT_ADMIN
+);
+router.use((req, res, next) =>
+  req.method === "GET"
+    ? next()
+    : authenticateToken(req, res, (err?: any) =>
+        err ? next(err) : adminOnly(req, res, next)
+      )
+);
 
 // ==============================
 // 🌍 Country Routes

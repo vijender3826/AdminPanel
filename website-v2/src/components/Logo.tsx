@@ -1,21 +1,17 @@
-/** CollabSkool logo — the same CS mark the admin panel and app use (public/brand/logo-mark.png). */
-export function Mark({ size = 40 }: { size?: number }) {
-  // Two versions: the original (white highlights) for dark surfaces, a darkened one for the light theme.
-  return (
-    <>
-      <img src="/brand/logo-mark.png" width={size} height={size} alt="" className="logo-mark logo-on-dark" />
-      <img src="/brand/logo-mark-light.png" width={size} height={size} alt="" className="logo-mark logo-on-light" />
-    </>
-  );
-}
-
-export function Logo() {
+/** The header switches to the standalone symbol when navigation collapses. */
+export function Logo({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
   return (
     <span className="logo">
-      <Mark />
-      <span className="logo-word">
-        Collab<span>Skool</span>
-      </span>
+      {(["lavender", "light", "dark"] as const).map(theme => (
+        <picture key={theme} className={`logo-on-${theme}`}>
+          {compactOnMobile && (
+            <source media="(max-width: 1020px)" width="68" height="34"
+              srcSet={theme === "lavender" ? "/brand/logo-mark-lavender.svg" : theme === "dark" ? "/brand/logo-mark.svg" : "/brand/logo-mark-light.svg"} />
+          )}
+          <img src={theme === "lavender" ? "/brand/logo-lavender.svg" : theme === "dark" ? "/brand/logo-dark.svg" : "/brand/logo.svg"}
+            width="233" height="36" alt="CollabSkool" />
+        </picture>
+      ))}
     </span>
   );
 }

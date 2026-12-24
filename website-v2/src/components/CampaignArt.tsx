@@ -29,7 +29,7 @@ export function CampaignArt() {
           const position = ["front", "right", "left"][(i - current + slides.length) % slides.length];
           return (
             <div key={item.image} className={`portrait ${position}`} aria-hidden={i !== current}>
-              <img src={`/editorial/${item.image}.jpg`} alt="" width="582" height="878" draggable={false} />
+              <img src={`/editorial/${item.image}.webp`} loading="lazy" decoding="async" alt="" width="582" height="878" draggable={false} />
               <span className="portrait-info"><strong>{item.title}</strong></span>
             </div>
           );

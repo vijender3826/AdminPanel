@@ -35,6 +35,7 @@ export function ReelRow() {
     let scroll = 0, velocity = 0, videoAlpha = 0;
     let dragging = false, lastX = 0, lastMove = 0;
     let frame = 0, before = 0, visible = true;
+    let pageReady = false; // the 1.3 MB clip and the movement wait until the text and pictures are in
 
     const card = (index: number, mid: number, half: number) => {
       const t = index * PITCH - scroll;
@@ -121,7 +122,8 @@ export function ReelRow() {
 
     const run = () => {
       cancelAnimationFrame(frame);
-      if (visible && !document.hidden) {
+      if (!pageReady) draw(); // one still picture until the page has loaded
+      else if (visible && !document.hidden) {
         before = performance.now();
         frame = requestAnimationFrame(tick);
         if (clip.src && !pausedRef.current) clip.play().catch(() => { /* the poster stays */ });
@@ -134,7 +136,7 @@ export function ReelRow() {
         clip.pause();
         clip.removeAttribute("src");
         videoAlpha = 0;
-      } else if (!clip.src) {
+      } else if (pageReady && !clip.src) {
         clip.muted = true; // React does not reliably write the attribute autoplay needs
         clip.src = "/hero/reels.mp4";
       }
@@ -177,6 +179,7 @@ export function ReelRow() {
       if (e.timeStamp - lastMove > 90 || motion.matches) velocity = 0; // held still before letting go
     };
 
+    poster.onload = () => { if (!pageReady) draw(); };
     poster.src = "/hero/reels.webp";
     const sizes = new ResizeObserver(resize);
     sizes.observe(el);
@@ -190,7 +193,13 @@ export function ReelRow() {
     el.addEventListener("pointercancel", up);
     resize();
     applyMotion();
+    let wait = 0;
+    const loaded = () => { wait = window.setTimeout(() => { pageReady = true; applyMotion(); }, 600); };
+    if (document.readyState === "complete") loaded();
+    else window.addEventListener("load", loaded, { once: true });
     return () => {
+      clearTimeout(wait);
+      window.removeEventListener("load", loaded);
       cancelAnimationFrame(frame);
       sizes.disconnect();
       io.disconnect();

@@ -10,7 +10,7 @@
   --title-ink: linear-gradient(100deg,#b4f3e8,#4fd3c0);
   --cta-ink: var(--on-accent);
 }
-[data-theme="light"] {
+:is([data-theme="light"], [data-theme="lavender"]) {
   --panel: #fff;
   --cta: #0c7f72;
   --title-ink: linear-gradient(100deg,#0b6b61,#14988a);
@@ -42,8 +42,6 @@
   color: var(--cta-ink); box-shadow: inset 0 0 0 1px #fff3,0 3px 18px #0b6b6130;
 }
 .header-cta:hover, .hero-btn:hover { box-shadow: inset 0 0 0 1px #fff8,0 3px 20px #0b6b6160; }
-.logo-word { font-size: 23px; }
-.logo-mark { width: 34px; height: 34px; }
 .theme-toggle { width: 42px; height: 42px; }
 .theme-icon { width: 18px; height: 18px; }
 
@@ -111,10 +109,10 @@
 .store-dialog .role-options button:focus-visible { outline-color: var(--mint); }
 .eyebrow { color: var(--accent-deep); }
 .walk-preview { background: radial-gradient(ellipse at 50% 52%,var(--walk-glow),transparent 68%); }
-[data-theme="light"] .card-action .arrow { color: var(--mint); }
-[data-theme="light"] .role-link:hover .arrow { color: #fff; }
-[data-theme="light"] .campaigns, [data-theme="light"] .hero .watch { background: var(--porcelain); }
-[data-theme="light"] .roles { color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) .card-action .arrow { color: var(--mint); }
+:is([data-theme="light"], [data-theme="lavender"]) .role-link:hover .arrow { color: #fff; }
+:is([data-theme="light"], [data-theme="lavender"]) .campaigns, :is([data-theme="light"], [data-theme="lavender"]) .hero .watch { background: var(--porcelain); }
+:is([data-theme="light"], [data-theme="lavender"]) .roles { color: var(--carbon); }
 
 @media (max-width: 1100px) {
   .role-link { padding: 19px; }
@@ -122,6 +120,8 @@
 }
 @media (max-width: 1020px) {
   .header.dark { border-radius: 32px; }
+  .header-logo { display: flex; align-items: center; min-height: 44px; }
+  .header .logo img { height: 30px; }
   .header-row { height: 60px; padding-inline: 17px 16px; }
   .mobile-menu a { font-size: 17px; }
   .header:has(.mobile-menu:not([hidden])) { background: var(--night); }
@@ -149,9 +149,8 @@
   .store-dialog .role-options button { padding-inline: 4px; min-height: 44px; }
   .header.dark { top: 10px; }
   .header-row { height: 55px; padding-inline: 12px; gap: 6px; }
-  .logo-mark { width: 27px; height: 27px; }
-  .logo-word { font-size: clamp(16px,4.7vw,22px); }
-  .theme-toggle { width: 33px; }
+  .header .logo img { height: 26px; }
+  .theme-toggle { width: 40px; height: 40px; }
   .header-cta { padding: 0 12px; min-height: 40px; }
   .header-cta .arrow { display: none; }
   .menu-btn { width: 40px; }

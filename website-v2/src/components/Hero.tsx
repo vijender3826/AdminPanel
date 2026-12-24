@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section className="hero dark">
       <div className="hero-copy">
-        <p className="hero-badge">Creator marketplace for India</p>
+        <p className="hero-badge">Influencer marketing app for India</p>
         <h1 className="hero-title">
           <span>Where creators</span> <span>meet brands.</span>
         </h1>

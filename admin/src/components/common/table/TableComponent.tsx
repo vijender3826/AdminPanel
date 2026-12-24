@@ -1,8 +1,8 @@
 import dayjs from "dayjs";
 import Link from "next/link";
 import Modal from "../Modal";
-import Image from "next/image";
 import Actions from "./Actions";
+import RowImage from "./RowImage";
 import { useRef, useState } from "react";
 import { FiInbox } from "react-icons/fi";
 import { ColConfig } from "@/hooks/types";
@@ -12,7 +12,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import ConfirmModal from "@/components/crud/ConfirmModal";
 import { FaSort, FaSortUp, FaSortDown } from "react-icons/fa";
 import AdvancedPrintComponent from "../AdvancedPrintComponent";
-import { formatCurrency, getFileCategory } from "@/hooks/general";
+import { formatCurrency } from "@/hooks/general";
 import MultiPurposeComponent from "../MultiPurposeComponentProps";
 
 interface Column extends ColConfig {
@@ -263,21 +263,9 @@ const Table: React.FC<TableProps> = ({
     // Image + text display
     if (col.imageWithKey) {
       const text = getFormattedValue(row, col);
-      const imageValue = getNestedValue(row, col.imageWithKey);
-      let imgSrc =
-        col.image && imageValue ? imageValue : "/assets/bg/placeholder.avif";
-      if (getFileCategory(imgSrc) === "image") imgSrc = imgSrc;
-      else imgSrc = "/assets/bg/placeholder.avif";
       return (
         <div className="flex min-w-48 max-w-64 items-center gap-3">
-          <Image
-            width={100}
-            height={100}
-            alt="Image"
-            unoptimized
-            className="aspect-square w-9 rounded-xl border border-line object-cover"
-            src={imgSrc}
-          />
+          <RowImage src={col.image ? getNestedValue(row, col.imageWithKey) : ""} />
           <div className="flex min-w-0 flex-col">
             <p className="line-clamp-1 text-sm font-semibold text-content">{text}</p>
             <p className="font-mono text-[10px] uppercase text-soft">#{String(row["_id"] || "").slice(-8)}</p>

@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, loadEnv, type ProxyOptions } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -35,8 +36,27 @@ export default defineConfig(({ mode, command, isPreview }) => {
     plugins: [
       react(),
       {
+        // Inline the ribbon before CSS and React so slow loads need no extra request.
+        name: "inline-site-loader",
+        transformIndexHtml(html) {
+          const loader = readFileSync("public/brand/loader.js", "utf8");
+          return html.replace("<!--site-loader-->", () => `<script>${loader}</script>`);
+        },
+      },
+      {
+        // Vercel serves public/privacy-policy.html as /privacy-policy (cleanUrls). Do the same locally.
+        name: "clean-policy-urls",
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            const path = req.url?.split("?", 1)[0] ?? "";
+            if (/^\/[a-z-]+$/.test(path) && existsSync(`public${path}.html`)) req.url = `${path}.html`;
+            next();
+          });
+        },
+      },
+      {
         name: "android-app-links",
-        apply: "build",
+        apply: (_, env) => env.command === "build" && !env.isSsrBuild,
         buildStart() {
           if (!fingerprint) {
             this.warn("ANDROID_APP_SHA256 missing: Android app links will use the web fallback.");

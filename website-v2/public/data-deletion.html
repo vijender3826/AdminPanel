@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta name="theme-color" content="#faf8ff" />
+    <link rel="icon" href="/brand/logo-mark-lavender.svg" />
+    <script src="/brand/theme.js"></script>
+    <link rel="stylesheet" href="/brand/policy-theme.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Instagram Data Deletion | Collab Skool</title>
+    <script async src="/brand/loader.js"></script>
+    <title>Instagram Data Deletion | CollabSkool</title>
+    <link rel="canonical" href="https://collabskool.com/data-deletion" />
     <meta
       name="description"
       content="How to remove CollabSkool's access to your Instagram account and delete the Instagram data CollabSkool stores."
@@ -12,7 +18,7 @@
       name="keywords"
       content="Collab Skool privacy policy, data protection, personal information, creator platform"
     />
-    <link rel="icon" href="favcion.ico" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -168,11 +174,6 @@
         transform: translateY(-1px);
         color: #00ffd9;
       }
-      footer img {
-        margin-left: 0 !important;
-        margin-top: 0 !important;
-        height: 70px !important;
-      }
 
       footer .grid {
         gap: 40px !important;
@@ -196,27 +197,26 @@
       <header
         class="fixed top-4 left-1/2 -translate-x-1/2 z-50 relative flex w-[90vw] max-w-[1680px] items-center justify-between rounded-full border border-white/10 bg-[#0a1f1c]/70 px-6 py-3 backdrop-blur"
       >
-        <a href="index.html" class="flex items-center gap-3">
-          <img
-            src="public/images/logo2.png"
-            alt="Collab Skool"
-            class="h-16 w-auto object-contain"
-          />
+        <a href="/" class="flex items-center gap-3">
+          <picture>
+            <source media="(max-width: 1020px)" srcset="/brand/logo-mark.svg" />
+            <img src="/brand/logo-dark.svg" alt="CollabSkool" class="h-6 w-auto sm:h-9" />
+          </picture>
         </a>
         <nav class="hidden items-center gap-8 text-sm text-white/80 md:flex">
-          <a href="index.html" class="transition hover:text-white">Home</a>
-          <a href="about-us.html" class="transition hover:text-white"
+          <a href="/" class="transition hover:text-white">Home</a>
+          <a href="/about" class="transition hover:text-white"
             >About Us</a
           >
-          <a href="blogs.html" class="transition hover:text-white">Blogs</a>
-          <a href="enquiry.html" class="transition hover:text-white">Enquiry</a>
+          <a href="/blog" class="transition hover:text-white">Blogs</a>
+          <a href="/contact" class="transition hover:text-white">Enquiry</a>
           <button
             class="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition hover:border-white/30"
           >
             <span class="text-lg">&#128241;</span> Get The Mobile App
           </button>
           <a
-            href="contact-us.html"
+            href="/contact"
             class="rounded-full bg-accent px-5 py-2 text-xs font-semibold text-ink shadow-lg shadow-emerald-400/30 transition hover:bg-accentDark"
           >
             Contact Us
@@ -236,42 +236,42 @@
             class="js-nav-panel absolute right-0 mt-3 hidden w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#071c18]/95 p-4 text-sm text-white/80 shadow-glow backdrop-blur"
           >
             <a
-              href="index.html"
+              href="/"
               class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
               >Home</a
             >
             <a
-              href="about-us.html"
+              href="/about"
               class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
               >About Us</a
             >
             <a
-              href="blogs.html"
+              href="/blog"
               class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
               >Blogs</a
             >
             <a
-              href="enquiry.html"
+              href="/contact"
               class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
               >Enquiry</a
             >
             <a
-              href="privacy-policy.html"
+              href="/privacy-policy"
               class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
               >Privacy Policy</a
             >
             <a
-              href="terms-and-conditions.html"
+              href="/terms-and-conditions"
               class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
               >Terms &amp; Conditions</a
             >
             <a
-              href="refund-policy.html"
+              href="/refund-policy"
               class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
               >Refund Policy</a
             >
             <a
-              href="contact-us.html"
+              href="/contact"
               class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white"
               >Contact Us</a
             >
@@ -334,8 +334,8 @@
             <div class="flex items-center gap-3">
               <img
                 alt="Collab Skool"
-                src="public/images/logo2.png"
-                class="h-20 -mt-4 -ml-10 w-auto object-contain"
+                src="/brand/logo-dark.svg"
+                class="h-9 w-auto"
               />
             </div>
             <p class="mt-3 text-lg text-white/80">
@@ -351,16 +351,16 @@
                 Quick Links
               </p>
               <div class="mt-6 flex flex-col text-base gap-2">
-                <a href="index.html" class="footer-link">Home</a>
-                <a href="about-us.html" class="footer-link">About Us</a>
-                <a href="contact-us.html" class="footer-link">Contact Us</a>
-                <a href="privacy-policy.html" class="footer-link"
+                <a href="/" class="footer-link">Home</a>
+                <a href="/about" class="footer-link">About Us</a>
+                <a href="/contact" class="footer-link">Contact Us</a>
+                <a href="/privacy-policy" class="footer-link"
                   >Privacy Policy</a
                 >
-                <a href="terms-and-conditions.html" class="footer-link"
+                <a href="/terms-and-conditions" class="footer-link"
                   >Terms &amp; Conditions</a
                 >
-                <a href="refund-policy.html" class="footer-link"
+                <a href="/refund-policy" class="footer-link"
                   >Refund Policy</a
                 >
               </div>

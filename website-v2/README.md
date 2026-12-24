@@ -10,16 +10,38 @@ React 18, TypeScript, React Router and Vite 5. The marketing site is separate fr
 - Cards expose the role document ID, role, display name, public logo or avatar, city, up to two tags and optional verified Instagram figures. No owner IDs, contacts, portfolio items or verification secrets are needed. Broken images use initials. Loading, empty and failure states are distinct. Retry never fills gaps with samples. See [demo migration review](../docs/08-demo-portrait-review.md).
 - Profile links are real anchors to `/p/{influencer|brand|videographer}/{24 lowercase hex characters}`. Both hosts must serve the same content. Production links alternate between the apex and www to support a cross-host tap in Safari. A preview stays on its own host. The OS determines whether an associated installed app opens. The fallback sends Android and iPhone visitors to the [Play Store](https://play.google.com/store/apps/details?id=com.collabskool) and [App Store](https://apps.apple.com/in/app/collabskool/id6837226237) respectively. Desktop offers both choices. Store URLs carry no profile ID. Tap the original link again after installing. There is no deferred install attribution to a person.
 - The website and app use the same role ID for the public detail request at `/api/{role}/public/{id}`. The Flutter changes are in the separate `collabskool-app` checkout. The signed app release and host association files must work together.
-- The role aliases `/creator`, `/brand` and `/videographer` open the existing plural routes. The More menu includes About, guides (`/blog`), `/pricing`, `/auto-dm` (upcoming) and `/download`. The footer links to `/careers` for enquiries. The contact page, POST to `/api/contact/create`, five static policy pages and legacy redirects are retained. Review server-only paths before migrating hosts.
+- The role aliases `/creator`, `/brand` and `/videographer` redirect to the plural routes. The More menu includes About, guides (`/blog`), `/pricing`, `/auto-dm` (upcoming) and `/download`. The footer links to `/careers` for enquiries. The contact page, POST to `/api/contact/create`, six static policy pages and legacy redirects are retained. Review server-only paths before migrating hosts.
+
+## Search engines
+
+- `src/seo.ts` holds the title and description of every page, the schema.org facts, the sitemap and robots.txt. A new route needs an entry there, or it counts as "not found" and gets `noindex`.
+- `npm run build` renders each page to HTML, so its text and tags are readable without JavaScript. The first render in the browser must match: read browser-only values (theme, season, storage) after mounting or with `useClientValue`.
+- Guides are written in `src/guides.ts` and appear at `/blog/<slug>`. Change `updated` only after a real edit.
+- The canonical host is `https://collabskool.com` (`VITE_SITE_DOMAIN`). `*.vercel.app` addresses send `noindex`, so the preview never competes with the real domain.
+- `vercel.json` uses clean URLs (`/privacy-policy`, not `.html`) and permanently redirects the addresses Google knows from the old site: `/about-us`, `/contact-us`, `/enquiry`, `/blogs` and `/blog-detail`.
+- `/p/<role>/<id>` serves the empty `app-link.html` with `noindex`.
+- The SEO form in the admin panel feeds only the old `website/` pages.
 
 ## Local checks and preview diagnosis
+
+### Start the public catalog preview on Windows
+
+From the AdminPanel repository root with Node 24, dependencies installed in both folders and the existing private backend/.env configured, run these commands in separate terminals. Keep both open.
+
+1. Run `npm --prefix backend run dev:web` and wait for the ready message.
+2. Run `npm --prefix website-v2 run dev` and open http://localhost:5173/ and http://localhost:5173/pricing.
+
+The preview binds only 127.0.0.1:5030 and runs the backend's existing public GET controllers for plans and showcase. It reads the database configured in backend/.env. Prefer a read-only account. It skips the full server's startup writes, automatic collections and indexes. No seed, migration or production HTTP fallback runs. Contact submissions, uploads, admin and mobile functions need the full backend with a dedicated development database. Stop the preview with Ctrl+C before starting the full backend. Never start both on port 5030.
+
+If Vite reports ECONNREFUSED, first check http://127.0.0.1:5030/api/web/plans and then http://localhost:5173/api/web/plans. Both should return JSON with success true. Check database connectivity and the preview terminal if the first fails. If the full API is already listening, use it instead of starting a second copy.
+
 
 From `backend/` run `node --test scripts/promotion.test.cjs scripts/showcase-flow.test.cjs ../website-v2/tests/local-proxy.test.mjs` with Node 24 for network-free regression checks. See the [review guide](../docs/08-demo-portrait-review.md) for migration tests. The following Vite commands run from `website-v2/`.
 
 | Mode | Expected behavior |
 | --- | --- |
 | `npm run dev` | Open `http://localhost:5173`. With the default loopback API, Vite forwards same-origin browser requests to `http://127.0.0.1:5030`. |
-| `npm run build` | TypeScript and Vite produce `dist/` with production API and store settings. |
+| `npm run build` | TypeScript and Vite produce `dist/` with production API and store settings, then `tools/prerender.mjs` writes one finished HTML file per page. |
 | `npm run preview` | Serves the built files. Changing backend availability on port 5030 does not override a compiled production URL. |
 
 For local development, check `http://localhost:5173/api/web/showcase?limit=2&examples=1` in the browser. Expect HTTP 200 with JSON when the API is running. Omit `&examples=1` to check the members-only response. The browser should request port 5173 for local data. A direct browser fetch from 5173 to 5030 previously triggered a CORS rejection with HTTP 500. Hard refresh a stale tab if it still calls 5030. The dev proxy handles only showcase and upload reads plus same-origin JSON contact submissions. It strips browser credentials and does not change the backend origin list. Production and built previews use the configured API directly. Run `node --test tests/local-proxy.test.mjs` on Node 24 for offline proxy checks.

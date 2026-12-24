@@ -48,4 +48,7 @@ Logs: `docker logs -f collab-backend`. The VPS also hosts an unrelated project (
 - A global middleware in `src/app.ts` opens a MongoDB **transaction for every request** → MongoDB must be a replica set (Atlas is fine; a plain local `mongod` is not).
 - Routes are mounted in `src/routes/index.ts` under `/api`. Admin routes are under `/api/admin/...`.
 - Models live in `src/modals/` (folder name is "modals", not "models").
+- States and cities live in the database (admin: State / Cities pages) and are suggested by `GET /api/location/suggest/{states,cities}`.
+  `npm run seed:locations` shows what the full India list (`src/config/indiaCities.ts`) would add; `-- --apply` writes it. Deploy the
+  backend before applying: older code expects the unique index on the city name alone. Test: `scripts/location-suggest.test.cjs`.
 - Admin panel is built on an old ERP/CRM template: many pages (products, orders, dispatch, sales, beat-plans…) have **no backend** and are unrelated to CollabSkool.

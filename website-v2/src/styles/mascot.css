@@ -1,12 +1,12 @@
 /* The CollabSkool rabbit (components/Mascot.tsx). Heights are set per place; width follows the picture. */
 .mascot { position: relative; display: block; width: fit-content; pointer-events: none; user-select: none; }
-.mascot img { position: relative; width: auto; height: var(--mascot-h, 320px); max-width: none; transform-origin: 50% 100%; }
+.mascot img { position: relative; width: auto; height: min(var(--mascot-h, 320px), 88vw); max-width: none; transform-origin: 50% 100%; }
 /* contact shadow */
 .mascot:not(.mascot-peek)::before {
-  content: ""; position: absolute; left: 14%; right: 14%; bottom: -1.5%; height: 6%;
+  content: ""; position: absolute; left: 14%; right: 14%; bottom: 1%; height: 6%;
   background: radial-gradient(closest-side,#00110e59,transparent);
 }
-.mascot-look img { aspect-ratio: 431 / 640; object-fit: cover; object-position: calc(var(--frame,6) / 12 * 100%) 0; }
+.mascot-look img { aspect-ratio: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
   .mascot img { animation: mascot-breathe 3.4s ease-in-out infinite; }
@@ -24,24 +24,24 @@
 .process-head > .section-head { padding-bottom: 6px; }
 .process-head > .mascot { --mascot-h: clamp(230px,20vw,280px); margin-bottom: -3px; }
 
-/* The ledge in the peek picture sits 9% above its lower edge, so the paws hang over the card. */
+/* The ledge in the peek picture sits 28% above its lower edge, so the paws hang over the card. */
 .role-strip { position: relative; z-index: 1; }
 .roles, .guide-list { position: relative; }
-.mascot.mascot-peek { position: absolute; z-index: 1; right: 26px; bottom: 100%; margin-bottom: calc(var(--mascot-h) * -.09); --mascot-h: clamp(120px,11vw,160px); }
+.mascot.mascot-peek { position: absolute; z-index: 1; right: 26px; bottom: 100%; margin-bottom: calc(var(--mascot-h) * -.28); --mascot-h: clamp(120px,11vw,160px); }
 .upcoming .mascot { --mascot-h: clamp(220px,21vw,300px); }
 .faq-grid .mascot-look { --mascot-h: clamp(260px,25vw,350px); margin-top: 18px; }
 .plans .wrap { position: relative; }
 .plans .mascot { position: absolute; right: calc(var(--gutter) + 1%); top: -46px; --mascot-h: 270px; }
 .plans .section-head { min-height: 178px; align-content: start; }
 .download { position: relative; }
-.download > .mascot { position: absolute; right: max(2.5%,calc(50% - 680px)); bottom: 14px; --mascot-h: clamp(210px,20vw,290px); }
+.download > .mascot { position: absolute; right: max(2.5%,calc(50% - 680px)); bottom: 14px; --mascot-h: clamp(170px,16vw,256px); }
 .about-grid .mascot { --mascot-h: 330px; margin-top: 26px; }
 .contact .mascot { --mascot-h: 330px; margin: 34px 0 0 8%; }
 .info-stage .mascot { margin: 0 auto 30px; --mascot-h: clamp(230px,24vw,310px); }
 .notfound .btn { margin-top: 28px; }
 .notfound .mascot { --mascot-h: clamp(260px,30vw,430px); }
 .dl-scene { position: relative; width: 100%; max-width: 620px; justify-self: center; }
-.dl-hero .dl-scene .mascot { position: absolute; left: -5%; bottom: -3%; margin: 0; --mascot-h: clamp(170px,21vw,300px); }
+.dl-hero .dl-scene .mascot { position: absolute; left: -5%; bottom: -3%; margin: 0; --mascot-h: clamp(150px,18vw,255px); }
 
 @media (max-width: 1100px) { .download > .mascot { display: none; } }
 @media (max-width: 900px) {

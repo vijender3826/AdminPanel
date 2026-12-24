@@ -13,9 +13,11 @@ interface TextProps {
   };
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
+  /** id of a <datalist> with suggestions */
+  list?: string;
 }
 
-const Text: FC<TextProps> = ({ field, handleInputChange, className }) => {
+const Text: FC<TextProps> = ({ field, handleInputChange, className, list }) => {
   return (
     <div className="relative">
       <label
@@ -27,6 +29,8 @@ const Text: FC<TextProps> = ({ field, handleInputChange, className }) => {
       </label>
       <input
         type="text"
+        list={list}
+        autoComplete={list ? "off" : undefined}
         id={field.name}
         name={field.name}
         value={field?.value}

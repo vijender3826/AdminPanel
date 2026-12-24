@@ -19,7 +19,7 @@ dialog {
 }
 dialog[open] { animation: lift .28s ease both; }
 dialog::backdrop { background: #010706ce; }
-[data-theme="light"] dialog { color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) dialog { color: var(--carbon); }
 .dialog-body { padding: 30px; text-align: center; }
 .dialog-body .close { position: absolute; top: 12px; right: 12px; font-size: 30px; line-height: 1; }
 .dialog-body .muted, .dialog-body details { color: var(--sub); margin: 12px auto 24px; }

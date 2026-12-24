@@ -4,7 +4,6 @@ import { Arrow } from "../components/Icons";
 import { ROLES, type RoleKey } from "../content";
 import { DownloadBand } from "./Home";
 import { Showcase } from "../components/Showcase";
-import { usePageTitle } from "./usePageTitle";
 import { Faq } from "../components/Faq";
 import { Mascot } from "../components/Mascot";
 import { useState } from "react";
@@ -33,7 +32,7 @@ function BriefPreview({ role }: { role: RoleKey }) {
   return (
     <div className="brief-preview">
       <div className="brief-photo">
-        <img src={`/editorial/${image}.jpg`} alt="" width="582" height="878" />
+        <img src={`/editorial/${image}.webp`} alt="" width="582" height="878" />
         <span className="brief-category"><span aria-hidden="true">✦</span> {category}</span>
       </div>
       <div className="brief-note">
@@ -52,7 +51,6 @@ function BriefPreview({ role }: { role: RoleKey }) {
 export default function RolePage({ role }: { role: RoleKey }) {
   const r = ROLES.find((x) => x.key === role)!;
   const others = ROLES.filter((x) => x.key !== role);
-  usePageTitle(`For ${r.name.toLowerCase()}s — CollabSkool`);
 
   return (
     <>
