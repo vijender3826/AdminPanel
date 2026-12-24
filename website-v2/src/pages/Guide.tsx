@@ -1,3 +1,4 @@
+import { GuideCover } from "../components/GuideCover";
 import { Link, useParams } from "react-router-dom";
 import { Arrow } from "../components/Icons";
 import { GUIDES } from "../guides";
@@ -18,6 +19,7 @@ export default function Guide() {
           <h1 className="display page-title">{guide.title}</h1>
           <p className="lead page-lead">{guide.intro}</p>
           <p className="label muted">By CollabSkool · <time dateTime={guide.updated}>{day(guide.updated)}</time> · {guide.minutes} min read</p>
+          <GuideCover guide={guide} hero />
         </div>
       </section>
       <section className="section guide-body">
@@ -50,6 +52,7 @@ export function GuideList({ skip }: { skip?: string }) {
       {GUIDES.filter(g => g.slug !== skip).map(g => (
         <li key={g.slug}>
           <Link to={`/blog/${g.slug}`}>
+            <GuideCover guide={g} />
             <strong className="h3">{g.title}</strong>
             <span className="muted">{g.description}</span>
             <span className="label">{g.minutes} min read <Arrow /></span>

@@ -1,5 +1,6 @@
 export interface Guide {
   slug: string;
+  cover: "portfolio" | "exchange" | "brief" | "camera" | "disclosure";
   title: string;       // h1
   metaTitle: string;   // browser tab and search result
   description: string;
@@ -13,6 +14,7 @@ export interface Guide {
 
 export const GUIDES: Guide[] = [
   {
+    cover: "portfolio",
     slug: "how-to-get-brand-collaborations",
     title: "How to get brand collaborations as a creator in India.",
     metaTitle: "How to Get Brand Collaborations in India (Creator Guide)",
@@ -46,6 +48,7 @@ export const GUIDES: Guide[] = [
     next: { to: "/influencers", label: "See how CollabSkool works for creators" },
   },
   {
+    cover: "exchange",
     slug: "paid-vs-barter-collaboration",
     title: "Paid or barter collaboration: which should you choose?",
     metaTitle: "Paid vs Barter Collaboration: Meaning and How to Choose",
@@ -77,6 +80,7 @@ export const GUIDES: Guide[] = [
     next: { to: "/influencers", label: "Explore paid and barter campaigns" },
   },
   {
+    cover: "brief",
     slug: "influencer-campaign-brief-template",
     title: "How to write an influencer campaign brief.",
     metaTitle: "Influencer Campaign Brief Template for Brands (Free)",
@@ -115,6 +119,7 @@ export const GUIDES: Guide[] = [
     next: { to: "/brands", label: "Post a brief on CollabSkool" },
   },
   {
+    cover: "camera",
     slug: "hire-videographer-for-reels",
     title: "How to hire a videographer for reels and product shoots.",
     metaTitle: "How to Hire a Videographer for Reels and Product Shoots",
@@ -145,6 +150,7 @@ export const GUIDES: Guide[] = [
     next: { to: "/brands", label: "Find a videographer on CollabSkool" },
   },
   {
+    cover: "disclosure",
     slug: "influencer-ad-disclosure-rules-india",
     title: "Ad labels for influencers in India, explained simply.",
     metaTitle: "Influencer Ad Disclosure Rules in India (ASCI) Explained",

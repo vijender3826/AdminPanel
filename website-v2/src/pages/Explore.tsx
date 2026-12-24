@@ -1,3 +1,5 @@
+import { GuideCover } from "../components/GuideCover";
+import { GUIDES } from "../guides";
 import { Link } from "react-router-dom";
 import { Arrow } from "../components/Icons";
 import { StoreLinks } from "../components/StoreLinks";
@@ -45,9 +47,26 @@ const pages = {
 };
 
 export default function Explore({ page }: { page: keyof typeof pages }) {
+  const featured = GUIDES[0];
   const { label, title, intro, sections } = pages[page];
   return (
     <>
+      {page === "blog" ? (
+        <section className="page-hero dark glow blog-mast">
+          <div className="wrap">
+            <div>
+              <p className="launch-label"><span aria-hidden="true">✦</span> {label}</p>
+              <h1 className="display page-title">{title}</h1>
+              <p className="lead page-lead">{intro}</p>
+              <FilmSection />
+            </div>
+            <Link className="blog-feature" to={`/blog/${featured.slug}`}>
+              <GuideCover guide={featured} hero />
+              <strong>{featured.title} <Arrow /></strong>
+            </Link>
+          </div>
+        </section>
+      ) : (
       <section className="page-hero dark glow info-stage">
         <div className="wrap">
           <p className="launch-label"><span aria-hidden="true">✦</span> {label}</p>
@@ -55,15 +74,16 @@ export default function Explore({ page }: { page: keyof typeof pages }) {
           <p className="lead page-lead">{intro}</p>
           {page === "auto-dm" && <Mascot pose="laptop" eager />}
           {page === "careers" ? <Link className="btn btn-accent" to="/contact">Contact the team <Arrow /></Link>
-            : page === "blog" ? <FilmSection /> : <StoreLinks placement={page} />}
+            : <StoreLinks placement={page} />}
         </div>
       </section>
+      )}
       {page === "pricing" && <Plans />}
       {page === "blog" && (
-        <section className="section dark">
+        <section className="section dark blog-index">
           <div className="wrap">
             <h2 className="h2">Guides for creators and brands.</h2>
-            <GuideList />
+            <GuideList skip={featured.slug} />
           </div>
         </section>
       )}

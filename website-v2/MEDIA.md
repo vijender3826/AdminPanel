@@ -36,3 +36,7 @@ The website uses the supplied WebP poses from `rabbit all images/WebP-withut-cos
 Code: `src/christmas/`. It switches itself on from 1 December to 6 January by the visitor's clock; preview any day with `?xmas=on` or `?xmas=off`. To remove it, delete that folder, `public/christmas/`, `public/mascot/christmas/` and the `XMAS` lines in `main.tsx`, `App.tsx` and `Mascot.tsx`.
 Santa, the sleigh and the reindeer are original models: `tools/mascot/santa.py`. `public/christmas/deer.webp` and `rudolph.webp` hold 8 gallop frames each (`santa.py deer out.png 300 90 <frame/8>`). The envelope, megaphone and phone poses in `public/mascot/christmas/` use the supplied seasonal WebPs.
 The bells are synthesised in the browser (`bells.ts`); no recording is used. The tune is the chorus of "Jingle Bells" (James Pierpont, 1857), which is in the public domain.
+
+## Campaign guides
+
+The five original 1920 × 1080 SVG covers in `public/guides/` layer with supplied transparent rabbit poses via `GuideCover.tsx`. The open-eyed thumbs-up WebP is also used on the Flutter startup screen. The text remains HTML.
