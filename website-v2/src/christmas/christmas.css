@@ -1,0 +1,46 @@
+/* Christmas layer. Everything here is scoped to html[data-xmas] or to its own elements. */
+.snowfall, .sky { position: fixed; z-index: 9; inset: 0; width: 100%; height: 100%; pointer-events: none; } /* just under the header */
+.sky { overflow: hidden; contain: strict; } /* Santa waits outside the window without widening the page */
+
+.snow-host { position: relative; }
+.snow-cap { position: absolute; z-index: 0; width: 0; height: 0; max-width: none; pointer-events: none; } /* sized when first drawn */
+[data-xmas] main { overflow-x: clip; }
+
+/* a cold winter sky behind the hero */
+[data-xmas] .hero.dark { background: radial-gradient(ellipse 70% 78% at 50% 0,#0d4a5c,transparent 78%),var(--night); }
+[data-xmas][data-theme="light"] .hero.dark { background: linear-gradient(#a9dcea,#d6f0f3 48%,var(--night) 92%); }
+
+/* ---------- Santa: 1em = one tenth of the drawing's 70 x 22 layout ---------- */
+.santa {
+  position: absolute; left: 0; top: 0; width: 70em; height: 22em; font-size: clamp(5.4px, .74vw, 12px);
+  animation: santa-cross linear both; will-change: transform;
+}
+.santa-path { position: absolute; inset: 0; animation: santa-path ease-in-out both; }
+.sleigh { position: absolute; left: 0; bottom: 0; width: 23em; animation: santa-bob 1.7s ease-in-out infinite; }
+.sleigh img { width: 100%; height: auto; }
+.deer { position: absolute; bottom: 4.6em; width: 15em; aspect-ratio: 317 / 300; background: url("/christmas/deer.webp") 0 0 / 800% 100%; animation: deer-run .62s steps(8) infinite; }
+.deer.far { bottom: 6.8em; scale: .9; filter: brightness(.86); }
+.deer.rudolph { bottom: 5.8em; background-image: url("/christmas/rudolph.webp"); }
+.reins { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #c22a36; stroke-width: 2.4; stroke-linecap: round; }
+
+@keyframes santa-cross { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+@keyframes santa-path {
+  0% { transform: translateY(44vh) rotate(-7deg); }
+  35% { transform: translateY(17vh) rotate(-3deg); }
+  62% { transform: translateY(21vh) rotate(2deg); }
+  100% { transform: translateY(2vh) rotate(-9deg); }
+}
+@keyframes santa-bob { 50% { transform: translateY(.5em) rotate(1.2deg); } }
+/* 8 pictures side by side; 114.2857% is one full sheet for a background 8 times as wide */
+@keyframes deer-run { to { background-position-x: 114.2857%; } }
+
+.xmas-controls { position: fixed; z-index: 11; left: max(14px,env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; gap: 8px; }
+.xmas-controls button {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff59; border-radius: 50%;
+  background: #b3202c; color: #fff; cursor: pointer; box-shadow: 0 6px 18px #00110e40;
+}
+.xmas-controls button[aria-pressed="false"] { background: #3c5450; }
+.xmas-controls button[aria-pressed="false"]::after { content: ""; position: absolute; width: 27px; height: 2.4px; border-radius: 2px; background: #fff; rotate: -45deg; }
+.xmas-controls button:focus-visible { outline-color: #b3202c; border-radius: 50%; }
+.xmas-controls svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media print { .snowfall, .sky, .xmas-controls { display: none; } }

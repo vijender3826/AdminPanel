@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -11,6 +11,9 @@ import ProfileDownload from "./pages/ProfileDownload";
 import NotFound from "./pages/NotFound";
 import Explore from "./pages/Explore";
 import Download from "./pages/Download";
+import { XMAS } from "./christmas/season";
+
+const Christmas = lazy(() => import("./christmas/Christmas"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -56,6 +59,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      {XMAS && <Suspense fallback={null}><Christmas /></Suspense>}
     </>
   );
 }
