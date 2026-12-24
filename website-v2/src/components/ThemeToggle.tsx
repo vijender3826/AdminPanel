@@ -1,22 +1,31 @@
 import { useEffect, useState } from "react";
 
-export type Theme = "dark" | "light";
+export type Theme = "dark" | "light" | "lavender";
 const KEY = "cs-theme-v2";
+const labels = { lavender: "Soft Lavender", light: "Green Light", dark: "Green Dark" };
+const cycle: Record<Theme, Theme> = { lavender: "light", light: "dark", dark: "lavender" };
 
-function current(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+export function useTheme() {
+  const [theme, setTheme] = useState<Theme>("lavender");
+  useEffect(() => {
+    const read = () => setTheme(document.documentElement.dataset.theme as Theme);
+    read();
+    window.addEventListener("cs-theme-change", read);
+    return () => window.removeEventListener("cs-theme-change", read);
+  }, []);
+  return theme;
 }
 
-/** Sun/moon switch. index.html sets data-theme before first paint, so there is no flash. */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light"); // same as the prerendered page; the real one follows below
-  useEffect(() => setTheme(current()), []);
-
-  const next: Theme = theme === "dark" ? "light" : "dark";
+  const theme = useTheme();
+  const next = cycle[theme];
   const change = () => {
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f4fbf8" : "#061412");
+    window.dispatchEvent(new CustomEvent("cs-select-theme", { detail: next }));
+    const url = new URL(location.href);
+    if (url.searchParams.has("theme")) {
+      url.searchParams.delete("theme");
+      history.replaceState(history.state, "", url);
+    }
     try {
       localStorage.setItem(KEY, next); // only a real choice is remembered, not the default
     } catch {
@@ -28,12 +37,14 @@ export function ThemeToggle() {
       type="button"
       className="theme-toggle"
       onClick={change}
-      aria-label={`Switch to ${next} theme`}
-      title={`Switch to ${next} theme`}
+      aria-label={`${labels[theme]} · Switch to ${labels[next]} theme`}
+      title={`${labels[theme]} · Switch to ${labels[next]} theme`}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="theme-icon">
         {theme === "dark" ? (
-          // sun: shown in dark mode, switches to light
+          <circle cx="12" cy="12" r="8" fill="#d5c2ff" />
+        ) : theme === "lavender" ? (
+          // sun: shown in Lavender, switches to light
           <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
             <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />

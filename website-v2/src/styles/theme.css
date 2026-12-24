@@ -1,15 +1,14 @@
-/* Two themes in the logo's mint and teal: <html data-theme="light"> (default) and "dark".
-   The phone demo and the film stay dark on purpose: they are a device screen and a video. */
-
+/* Green themes and shared light surface rules for Lavender. */
+.logo-on-lavender { display:none; }
 .logo-on-dark { display: block; }
 .logo-on-light { display: none; }
-[data-theme="light"] .logo-on-dark { display: none; }
-[data-theme="light"] .logo-on-light { display: block; }
+:is([data-theme="light"], [data-theme="lavender"]) .logo-on-dark { display: none; }
+:is([data-theme="light"], [data-theme="lavender"]) .logo-on-light { display: block; }
 
 html { color-scheme: dark; }
-html[data-theme="light"] { color-scheme: light; }
+html:is([data-theme="light"], [data-theme="lavender"]) { color-scheme: light; }
 
-[data-theme="light"] {
+:is([data-theme="light"], [data-theme="lavender"]) {
   --mint: #0b6b61;
   --night: #f4fbf8;
   --sub: #465b57;
@@ -28,45 +27,45 @@ body, .dark, .glow, .header, .footer, .form, .field input, .field textarea, .the
 }
 
 /* ---------- surfaces ---------- */
-[data-theme="light"] .dark { background: var(--surface-tint); color: var(--carbon); }
-[data-theme="light"] .dark .muted { color: var(--muted-light); }
+:is([data-theme="light"], [data-theme="lavender"]) .dark { background: var(--surface-tint); color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) .dark .muted { color: var(--muted-light); }
 
-[data-theme="light"] .glow {
+:is([data-theme="light"], [data-theme="lavender"]) .glow {
   background: radial-gradient(ellipse at 50% 0,#bdeee2,transparent 68%),#edf9f5;
 }
-[data-theme="light"] .glow::after {
+:is([data-theme="light"], [data-theme="lavender"]) .glow::after {
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 2px, rgba(4, 16, 15, .035) 2px 9px, rgba(255, 255, 255, 0) 9px 14px);
   mix-blend-mode: normal;
 }
 
-[data-theme="light"] .header.dark { color: var(--carbon); }
-[data-theme="light"] .step-num,
-[data-theme="light"] .footer-mail:hover,
-[data-theme="light"] .footer-cols a:hover { color: var(--accent-ink); }
+:is([data-theme="light"], [data-theme="lavender"]) .header.dark { color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) .step-num,
+:is([data-theme="light"], [data-theme="lavender"]) .footer-mail:hover,
+:is([data-theme="light"], [data-theme="lavender"]) .footer-cols a:hover { color: var(--accent-ink); }
 
 /* ---------- lines that were tuned for dark ---------- */
-[data-theme="light"] .footer .rule { opacity: .25; }
+:is([data-theme="light"], [data-theme="lavender"]) .footer .rule { opacity: .25; }
 
 /* ---------- contact form ---------- */
-[data-theme="light"] .form.dark { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 80px -40px rgba(4, 16, 15, .35); }
-[data-theme="light"] .topic { box-shadow: inset 0 0 0 1.5px rgba(4, 16, 15, .28); }
-[data-theme="light"] .topic:focus-within { outline-color: var(--carbon); }
-[data-theme="light"] .field input,
-[data-theme="light"] .field textarea { background: var(--porcelain); box-shadow: inset 0 0 0 1.5px rgba(4, 16, 15, .14); }
-[data-theme="light"] .field input:focus-visible,
-[data-theme="light"] .field textarea:focus-visible { outline-color: var(--carbon); }
-[data-theme="light"] .field-err,
-[data-theme="light"] .form-status.error { color: #b3261e; }
-[data-theme="light"] .form-status.ok { color: #137333; }
+:is([data-theme="light"], [data-theme="lavender"]) .form.dark { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 80px -40px rgba(4, 16, 15, .35); }
+:is([data-theme="light"], [data-theme="lavender"]) .topic { box-shadow: inset 0 0 0 1.5px rgba(4, 16, 15, .28); }
+:is([data-theme="light"], [data-theme="lavender"]) .topic:focus-within { outline-color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) .field input,
+:is([data-theme="light"], [data-theme="lavender"]) .field textarea { background: var(--porcelain); box-shadow: inset 0 0 0 1.5px rgba(4, 16, 15, .14); }
+:is([data-theme="light"], [data-theme="lavender"]) .field input:focus-visible,
+:is([data-theme="light"], [data-theme="lavender"]) .field textarea:focus-visible { outline-color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) .field-err,
+:is([data-theme="light"], [data-theme="lavender"]) .form-status.error { color: #b3261e; }
+:is([data-theme="light"], [data-theme="lavender"]) .form-status.ok { color: #137333; }
 
 /* ---------- showcase cards ---------- */
-[data-theme="light"] .dark .sc-card:not(.sc-join) { background: #fff; color: var(--carbon); }
-[data-theme="light"] .dark .sc-join { color: var(--carbon); }
-[data-theme="light"] .dark .sc-meta { color: var(--muted-light); }
-[data-theme="light"] .dark .sc-chip:not(.is-stat) { background: rgba(4, 16, 15, .07); }
-[data-theme="light"] .sc-open,
-[data-theme="light"] .dark .sc-open { color: var(--accent-ink); }
-[data-theme="light"] .sc-avatar { box-shadow: 0 0 0 3px #fff; }
+:is([data-theme="light"], [data-theme="lavender"]) .dark .sc-card:not(.sc-join) { background: #fff; color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) .dark .sc-join { color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) .dark .sc-meta { color: var(--muted-light); }
+:is([data-theme="light"], [data-theme="lavender"]) .dark .sc-chip:not(.is-stat) { background: rgba(4, 16, 15, .07); }
+:is([data-theme="light"], [data-theme="lavender"]) .sc-open,
+:is([data-theme="light"], [data-theme="lavender"]) .dark .sc-open { color: var(--accent-ink); }
+:is([data-theme="light"], [data-theme="lavender"]) .sc-avatar { box-shadow: 0 0 0 3px #fff; }
 
 /* ---------- dark theme: the plain (non .dark) sections follow it too ---------- */
 html[data-theme="dark"] body { background: var(--night); }

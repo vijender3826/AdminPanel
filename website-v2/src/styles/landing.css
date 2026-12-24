@@ -10,7 +10,7 @@
   --title-ink: linear-gradient(100deg,#b4f3e8,#4fd3c0);
   --cta-ink: var(--on-accent);
 }
-[data-theme="light"] {
+:is([data-theme="light"], [data-theme="lavender"]) {
   --panel: #fff;
   --cta: #0c7f72;
   --title-ink: linear-gradient(100deg,#0b6b61,#14988a);
@@ -109,10 +109,10 @@
 .store-dialog .role-options button:focus-visible { outline-color: var(--mint); }
 .eyebrow { color: var(--accent-deep); }
 .walk-preview { background: radial-gradient(ellipse at 50% 52%,var(--walk-glow),transparent 68%); }
-[data-theme="light"] .card-action .arrow { color: var(--mint); }
-[data-theme="light"] .role-link:hover .arrow { color: #fff; }
-[data-theme="light"] .campaigns, [data-theme="light"] .hero .watch { background: var(--porcelain); }
-[data-theme="light"] .roles { color: var(--carbon); }
+:is([data-theme="light"], [data-theme="lavender"]) .card-action .arrow { color: var(--mint); }
+:is([data-theme="light"], [data-theme="lavender"]) .role-link:hover .arrow { color: #fff; }
+:is([data-theme="light"], [data-theme="lavender"]) .campaigns, :is([data-theme="light"], [data-theme="lavender"]) .hero .watch { background: var(--porcelain); }
+:is([data-theme="light"], [data-theme="lavender"]) .roles { color: var(--carbon); }
 
 @media (max-width: 1100px) {
   .role-link { padding: 19px; }

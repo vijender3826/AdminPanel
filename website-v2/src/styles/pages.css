@@ -95,7 +95,7 @@
 .dl-stage .dl-card text { fill: var(--dl-ink); }
 .dl-stage .dl-chat text { font-size: 13px; text-anchor: start; }
 .dl-hero { --dl-ink: #f4fbf8; }
-[data-theme="light"] .dl-hero { --dl-ink: #061412; }
+:is([data-theme="light"], [data-theme="lavender"]) .dl-hero { --dl-ink: #061412; }
 .dl-card .dl-line { fill: var(--tint); }
 .dl-tick { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .dl-stage .dl-coin > circle:first-child { fill: #ffd25e; stroke: #fff6d8; stroke-width: 2; }

@@ -1,3 +1,4 @@
+import { useTheme } from "./ThemeToggle";
 import { useState } from "react";
 
 const chips = [
@@ -11,15 +12,20 @@ const sparks = [[92, 96, 1], [520, 150, .75], [66, 402, .7], [488, 500, 1], [300
 /** The app installing on a phone: the arrow drops in, the ring fills and the logo lights up.
     Without animation it rests on the finished frame. */
 export function DownloadArt() {
+  const lavender = useTheme() === "lavender";
   const [paused, setPaused] = useState(false);
   return (
     <div className={paused ? "dl-art is-paused" : "dl-art"}>
       <div className="dl-stage" aria-hidden="true">
         <svg viewBox="0 0 600 600">
           <defs>
+            <linearGradient id="dl-pastel">
+              <stop stopColor="#ffd0a2" /><stop offset=".333" stopColor="#f8a1bc" />
+              <stop offset=".667" stopColor="#f5b0d9" /><stop offset="1" stopColor="#c3a8f0" />
+            </linearGradient>
             <radialGradient id="dl-glow"><stop offset="0" stopColor="var(--walk-glow)" /><stop offset="1" stopColor="var(--walk-glow)" stopOpacity="0" /></radialGradient>
-            <linearGradient id="dl-screen" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stopColor="#13665c" /><stop offset=".6" stopColor="#082522" /><stop offset="1" stopColor="#061412" /></linearGradient>
-            <linearGradient id="dl-frame" x1="0" x2="1" y2="1"><stop offset="0" stopColor="#a9cfc6" /><stop offset=".5" stopColor="#3f665e" /><stop offset="1" stopColor="#93bdb3" /></linearGradient>
+            <linearGradient id="dl-screen" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stopColor={lavender ? "#67479b" : "#13665c"} /><stop offset=".6" stopColor={lavender ? "#392453" : "#082522"} /><stop offset="1" stopColor={lavender ? "#281e3d" : "#061412"} /></linearGradient>
+            <linearGradient id="dl-frame" x1="0" x2="1" y2="1"><stop offset="0" stopColor={lavender ? "#e2d9f3" : "#a9cfc6"} /><stop offset=".5" stopColor={lavender ? "#625775" : "#3f665e"} /><stop offset="1" stopColor={lavender ? "#a492c3" : "#93bdb3"} /></linearGradient>
             <clipPath id="dl-clip"><rect x="207" y="87" width="186" height="406" rx="32" /></clipPath>
           </defs>
           <circle cx="300" cy="300" r="290" fill="url(#dl-glow)" opacity=".75" />
@@ -46,7 +52,7 @@ export function DownloadArt() {
             <text className="dl-wait" x="300" y="381">Installing…</text>
             <text className="dl-ready" x="300" y="381">Ready to collab</text>
             <g className="dl-open">
-              <rect x="240" y="408" width="120" height="42" rx="21" fill="#6fe3d1" />
+              <rect x="240" y="408" width="120" height="42" rx="21" fill={lavender ? "#d5c2ff" : "#6fe3d1"} />
               <text x="300" y="434">Open</text>
             </g>
           </g>
@@ -55,7 +61,7 @@ export function DownloadArt() {
             {chips.map(({ angle, tone, icon }) => (
               <g key={angle} transform={`rotate(${angle} 300 300) translate(550 300) rotate(${-angle})`}>
                 <g className="dl-upright">
-                  <rect className="dl-chip" x="-31" y="-31" width="62" height="62" rx="19" fill={tone} />
+                  <rect className="dl-chip" x="-31" y="-31" width="62" height="62" rx="19" fill={lavender ? "url(#dl-pastel)" : tone} />
                   <g className="dl-icon">{icon}</g>
                 </g>
               </g>
@@ -64,7 +70,7 @@ export function DownloadArt() {
 
           <g transform="translate(-22 -26)"><g className="dl-card dl-chat">
             <rect x="80" y="196" width="168" height="66" rx="20" />
-            <circle cx="112" cy="229" r="14" fill="#2fc7b6" />
+            <circle cx="112" cy="229" r="14" fill={lavender ? "#f5b0d9" : "#2fc7b6"} />
             <path className="dl-tick" d="m106 229 4 5 8-9" />
             <text x="136" y="225">Brief accepted</text>
             <rect className="dl-line" x="136" y="235" width="62" height="7" rx="3.5" />
@@ -73,7 +79,7 @@ export function DownloadArt() {
             <rect x="366" y="318" width="112" height="140" rx="20" />
             <image href="/editorial/fashion.webp" x="374" y="326" width="96" height="124" preserveAspectRatio="xMidYMin slice" clipPath="inset(0 round 14px)" />
             <circle cx="422" cy="388" r="20" fill="#fff" />
-            <path d="m416 378 16 10-16 10Z" fill="#0b6b61" />
+            <path d="m416 378 16 10-16 10Z" fill={lavender ? "#67479b" : "#0b6b61"} />
           </g></g>
           <g className="dl-card dl-coin">
             <circle cx="404" cy="150" r="31" />
@@ -81,7 +87,7 @@ export function DownloadArt() {
             <text x="404" y="160">₹</text>
           </g>
         </svg>
-        <div className="dl-logo"><img src="/brand/logo-mark.svg" alt="" width="220" height="110" /></div>
+        <div className="dl-logo"><img src={lavender ? "/brand/logo-mark-lavender.svg" : "/brand/logo-mark.svg"} alt="" width="220" height="110" /></div>
       </div>
       <button type="button" className="reel-pause dl-pause" onClick={() => setPaused(p => !p)}
         aria-label={paused ? "Play the animation" : "Pause the animation"}>

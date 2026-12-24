@@ -1,0 +1,20 @@
+/* Standalone policies share the site preference without a React dependency. */
+html[data-theme="lavender"] body {
+  background: #faf8ff !important;
+  color: #281e3d !important;
+}
+html[data-theme="lavender"] :is(header,nav.fixed,footer,[class*="bg-[#0"],.glass,.glass-card,.card,.policy-card,.fixed.rounded-full) {
+  background: #fdfbfff5 !important;
+  border-color: #e2d9f3 !important;
+}
+html[data-theme="lavender"] :is(h1,h2,h3,h4,p,li,td,th,a,[class*="text-white"],[class*="text-gray"],[class*="text-slate"]) { color: #281e3d !important; }
+html[data-theme="lavender"] :is(a:hover,.text-accent,.text-muted,.fa-solid,.fas,.fab,strong,.highlight) { color: #67479b !important; }
+html[data-theme="lavender"] :is(.bg-accent,.bg-panel,.bg-card,.bg-deep,.bg-ink) { background-color: #eee7ff !important; color: #392453 !important; }
+html[data-theme="lavender"] img[src="/brand/logo-dark.svg"] { content: url("/brand/logo-lavender.svg"); }
+@media (max-width:1020px) {
+  html[data-theme="lavender"] picture img[src="/brand/logo-dark.svg"] { content: url("/brand/logo-mark-lavender.svg"); }
+}
+
+html[data-theme="lavender"] :is([class*="bg-emerald"],[class*="bg-teal"]) { background-color: #d5c2ff55 !important; }
+html[data-theme="lavender"] :is([class*="text-emerald"],[class*="text-teal"],.toc-link.active,.social-icon:hover) { color: #67479b !important; }
+html[data-theme="lavender"] :is(.bg-grid,.glow) { background-image: radial-gradient(#c7afff55,transparent 72%) !important; }

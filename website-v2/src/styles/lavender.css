@@ -1,0 +1,67 @@
+/* Soft Lavender uses the same surface, ink and control tokens as Flutter. */
+html[data-theme="lavender"] {
+  --night: #faf8ff;
+  --porcelain: #faf8ff;
+  --panel: #fff;
+  --porcelain-2: #eee7ff;
+  --surface-tint: #f4efff;
+  --carbon: #281e3d;
+  --carbon-2: #392453;
+  --carbon-3: #47305f;
+  --sub: #625775;
+  --muted-light: #625775;
+  --muted-dark: #ded4f0;
+  --mint: #67479b;
+  --accent-deep: #67479b;
+  --accent-ink: #67479b;
+  --accent: #d5c2ff;
+  --accent-bright: #e2d5ff;
+  --accent-soft: #eee7ff;
+  --on-accent: #392453;
+  --badge: #fdfbff;
+  --badge-ink: #67479b;
+  --tint: #754cb214;
+  --line: #e2d9f3;
+  --rim: #754cb22e;
+  --ring: #754cb222;
+  --halo: #e2d4ff;
+  --walk-glow: #c7afff;
+  --nav-glass: #fdfbfff0;
+  --cta: #d5c2ff;
+  --cta-ink: #392453;
+  --title-ink: linear-gradient(100deg,#67479b,#91458b);
+}
+[data-theme="lavender"] .logo-on-light { display: none; }
+[data-theme="lavender"] .logo-on-lavender { display: block; }
+[data-theme="lavender"] .logo img { filter: drop-shadow(0 1px 1px #39245335); }
+[data-theme="lavender"] .header.dark { background: var(--nav-glass); box-shadow: 0 7px 35px #754cb216; }
+[data-theme="lavender"] :is(.header-cta,.hero-btn) {
+  background: linear-gradient(105deg,#e2d5ff,#c7afff);
+  color: var(--on-accent);
+  box-shadow: 0 5px 18px #754cb225;
+}
+[data-theme="lavender"] :is(.header-cta,.hero-btn):hover { box-shadow: 0 6px 24px #754cb245; }
+[data-theme="lavender"] :is(.glow,.role-hero,.process,.walk-preview,.showcase,.upcoming) {
+  background: radial-gradient(ellipse at 58% 0,#e2d4ff,transparent 72%),#f4efff;
+}
+[data-theme="lavender"] .hero { background: radial-gradient(ellipse 67% 74% at 50% 0,#e2d4ff,#f4efff 70%,#faf8ff); }
+[data-theme="lavender"] :is(.hero,.info-stage) .watch > span { background: var(--mint); }
+[data-theme="lavender"] .role-link { --role-glow: #b28aee; --end: #67479b; }
+[data-theme="lavender"] .role-link:nth-child(2) { --role-glow: #efaacb; --end: #854577; }
+[data-theme="lavender"] .role-link:nth-child(3) { --role-glow: #a7a1fa; --end: #554799; }
+[data-theme="lavender"] .dl-hero { --dl-ink: var(--carbon); }
+[data-theme="lavender"] .dpiit { background: var(--carbon); color: var(--accent-bright); }
+[data-theme="lavender"] .device {
+  background: linear-gradient(155deg,#47305f,#201630 60%);
+  box-shadow: 0 18px 30px #39245333,0 0 0 2px #a492c3;
+}
+[data-theme="lavender"] .screen span { color: #e2d9f3; }
+[data-theme="lavender"] .option.selected { background: var(--tint); }
+[data-theme="lavender"] .field :is(input,textarea) { border-color: #a492c3; }
+[data-theme="lavender"] :is(.dl-ring,.dl-wave) { stroke: var(--accent); }
+[data-theme="lavender"] .dl-drop { stroke: var(--accent-bright); }
+[data-theme="lavender"] :is(.dl-icon,.dl-tick) { stroke: var(--on-accent); }
+[data-theme="lavender"] .dl-stage :is(.dl-wait,.dl-ready) { fill: var(--accent-bright); }
+[data-theme="lavender"] .dl-stage .dl-open text { fill: var(--on-accent); }
+[data-theme="lavender"] .plan.is-pro { box-shadow: 0 22px 60px -20px #754cb245; }
+[data-theme="lavender"] .xmas-controls button[aria-pressed="false"] { background: #625775; }

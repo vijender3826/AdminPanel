@@ -24,6 +24,18 @@ React 18, TypeScript, React Router and Vite 5. The marketing site is separate fr
 
 ## Local checks and preview diagnosis
 
+### Start the public catalog preview on Windows
+
+From the AdminPanel repository root with Node 24, dependencies installed in both folders and the existing private backend/.env configured, run these commands in separate terminals. Keep both open.
+
+1. Run `npm --prefix backend run dev:web` and wait for the ready message.
+2. Run `npm --prefix website-v2 run dev` and open http://localhost:5173/ and http://localhost:5173/pricing.
+
+The preview binds only 127.0.0.1:5030 and runs the backend's existing public GET controllers for plans and showcase. It reads the database configured in backend/.env. Prefer a read-only account. It skips the full server's startup writes, automatic collections and indexes. No seed, migration or production HTTP fallback runs. Contact submissions, uploads, admin and mobile functions need the full backend with a dedicated development database. Stop the preview with Ctrl+C before starting the full backend. Never start both on port 5030.
+
+If Vite reports ECONNREFUSED, first check http://127.0.0.1:5030/api/web/plans and then http://localhost:5173/api/web/plans. Both should return JSON with success true. Check database connectivity and the preview terminal if the first fails. If the full API is already listening, use it instead of starting a second copy.
+
+
 From `backend/` run `node --test scripts/promotion.test.cjs scripts/showcase-flow.test.cjs ../website-v2/tests/local-proxy.test.mjs` with Node 24 for network-free regression checks. See the [review guide](../docs/08-demo-portrait-review.md) for migration tests. The following Vite commands run from `website-v2/`.
 
 | Mode | Expected behavior |

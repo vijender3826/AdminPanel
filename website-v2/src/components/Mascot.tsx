@@ -1,3 +1,4 @@
+import { useTheme } from "./ThemeToggle";
 import { useEffect, useRef } from "react";
 import { XMAS } from "../christmas/season";
 import { useClientValue } from "./useClientValue";
@@ -10,11 +11,12 @@ const seasonal: Partial<Record<Pose, [number, number]>> = {
 };
 
 export function Mascot({ pose, className = "", eager = false }: { pose: Pose; className?: string; eager?: boolean }) {
+  const lavender = useTheme() === "lavender";
   const festive = useClientValue(XMAS, false) && seasonal[pose];
   const [width, height] = festive || [627, 627];
   return (
     <span className={`mascot mascot-${pose} ${className}`} aria-hidden="true">
-      <img src={`/mascot/${festive ? "christmas/" : ""}${pose}.webp`} alt="" width={width} height={height}
+      <img src={`/mascot/${festive ? (lavender ? "christmas/lavender/" : "christmas/") : ""}${pose}.webp`} alt="" width={width} height={height}
         loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />
     </span>
   );

@@ -12,6 +12,7 @@ import "./styles/roles.css";
 import "./styles/hero.css";
 import "./styles/pages.css";
 import "./styles/mascot.css";
+import "./styles/lavender.css";
 
 if (XMAS) document.documentElement.dataset.xmas = "on";
 
